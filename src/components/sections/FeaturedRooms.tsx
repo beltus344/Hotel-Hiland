@@ -46,14 +46,14 @@ export default function FeaturedRooms() {
             <p className="mb-1 font-sans text-xs font-bold uppercase tracking-[0.28em] text-accent">
               Stay With Comfort
             </p>
-            <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
               Our Rooms
             </h2>
           </div>
 
           <Link
             href="/rooms"
-            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary transition-colors hover:text-accent"
+            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
           >
             <span>View All Rooms</span>
             <ArrowRight
@@ -101,10 +101,10 @@ export default function FeaturedRooms() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-heading text-2xl font-semibold text-primary transition-colors group-hover:text-accent">
+                      <h3 className="font-heading text-2xl font-semibold text-primary dark:text-[#80C99A] transition-colors group-hover:text-accent">
                         {room.name}
                       </h3>
-                      <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary dark:text-[#80C99A]">
                         Contact for Rates
                       </span>
                     </div>
@@ -140,7 +140,7 @@ export default function FeaturedRooms() {
                           key={feat}
                           className="inline-flex items-center gap-1 text-xs text-muted"
                         >
-                          <Check size={12} className="text-primary" />
+                          <Check size={12} className="text-primary dark:text-[#80C99A]" />
                           {feat}
                         </span>
                       ))}
@@ -162,7 +162,7 @@ export default function FeaturedRooms() {
 
                     <a
                       href="tel:+919903242407"
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 font-sans text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:border-accent hover:text-accent"
                     >
                       <Phone size={14} className="text-accent" />
                       <span>Call Now</span>

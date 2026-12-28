@@ -56,15 +56,15 @@ export default function RoomGallery({
 
   if (validImages.length === 0) {
     return (
-      <div className="flex h-[350px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#E4E1D8] bg-white text-[#68736B] shadow-sm sm:h-[480px]">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F7F5EF] text-[#B8955A]">
+      <div className="flex h-[350px] flex-col items-center justify-center gap-3 rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] text-[#68736B] dark:text-[#A6B2A8] shadow-sm sm:h-[480px]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F7F5EF] dark:bg-[#111A15] text-[#B8955A]">
           <ImageOff size={28} />
         </div>
         <div className="text-center">
-          <p className="font-heading text-lg font-semibold text-[#084C2B]">
+          <p className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             Photos coming soon
           </p>
-          <p className="mt-0.5 font-sans text-xs text-[#68736B]">
+          <p className="mt-0.5 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
             Hotel Hiland • Room #{roomNumber}
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function RoomGallery({
     <>
       <div className="space-y-3.5">
         {/* Main Image Frame */}
-        <div className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-[#1A211C] shadow-md">
+        <div className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#1A211C] shadow-md">
           <Image
             src={validImages[selectedImage]}
             alt={`Hotel Hiland Room ${roomNumber} - Photo ${selectedImage + 1}`}
@@ -121,7 +121,7 @@ export default function RoomGallery({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous photo"
-                className="absolute left-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 text-[#084C2B] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#084C2B] hover:text-white"
+                className="absolute left-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 dark:bg-[#19251E]/90 text-[#084C2B] dark:text-[#E7EFE9] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#084C2B] hover:text-white"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -130,7 +130,7 @@ export default function RoomGallery({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next photo"
-                className="absolute right-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 text-[#084C2B] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#084C2B] hover:text-white"
+                className="absolute right-3.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 dark:bg-[#19251E]/90 text-[#084C2B] dark:text-[#E7EFE9] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-[#084C2B] hover:text-white"
               >
                 <ChevronRight size={20} />
               </button>
@@ -154,7 +154,7 @@ export default function RoomGallery({
                   className={`relative h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-200 sm:h-24 sm:w-28 ${
                     isActive
                       ? "border-[#B8955A] ring-2 ring-[#084C2B]/20"
-                      : "border-[#E4E1D8] opacity-70 hover:border-[#B8955A]/70 hover:opacity-100"
+                      : "border-[#E4E1D8] dark:border-[#34453A] opacity-70 hover:border-[#B8955A]/70 hover:opacity-100"
                   }`}
                 >
                   <Image
@@ -189,13 +189,13 @@ export default function RoomGallery({
             type="button"
             onClick={() => setIsLightboxOpen(false)}
             aria-label="Close photo viewer"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/25"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 dark:bg-[#19251E]/10 text-white transition-colors hover:bg-white/25 dark:hover:bg-[#19251E]/25"
           >
             <X size={20} />
           </button>
 
           {/* Counter */}
-          <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-sans text-xs font-semibold text-white">
+          <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-white/10 dark:bg-[#19251E]/10 px-3.5 py-1.5 font-sans text-xs font-semibold text-white">
             Room #{roomNumber} • {selectedImage + 1} / {validImages.length}
           </div>
 
@@ -205,7 +205,7 @@ export default function RoomGallery({
               type="button"
               onClick={handlePrev}
               aria-label="Previous photo"
-              className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-[#B8955A]"
+              className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 dark:bg-[#19251E]/10 text-white transition-colors hover:bg-[#B8955A]"
             >
               <ChevronLeft size={24} />
             </button>
@@ -227,7 +227,7 @@ export default function RoomGallery({
               type="button"
               onClick={handleNext}
               aria-label="Next photo"
-              className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-[#B8955A]"
+              className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 dark:bg-[#19251E]/10 text-white transition-colors hover:bg-[#B8955A]"
             >
               <ChevronRight size={24} />
             </button>

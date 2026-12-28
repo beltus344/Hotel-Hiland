@@ -23,19 +23,19 @@ async function RoomsContent() {
 
 function RoomsLoadingFallback() {
   return (
-    <section className="bg-[#F7F5EF] px-5 py-14 sm:py-16 lg:px-8">
+    <section className="bg-[#F7F5EF] dark:bg-[#111A15] px-5 py-14 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm"
+              className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm"
             >
-              <div className="h-60 animate-pulse bg-[#E4E1D8]/60" />
+              <div className="h-60 animate-pulse bg-[#E4E1D8]/60 dark:bg-[#34453A]/60" />
               <div className="space-y-3 p-5">
-                <div className="h-5 w-1/2 animate-pulse rounded bg-[#E4E1D8]/60" />
-                <div className="h-4 w-full animate-pulse rounded bg-[#E4E1D8]/40" />
-                <div className="h-10 w-full animate-pulse rounded-full bg-[#E4E1D8]/60" />
+                <div className="h-5 w-1/2 animate-pulse rounded bg-[#E4E1D8]/60 dark:bg-[#34453A]/60" />
+                <div className="h-4 w-full animate-pulse rounded bg-[#E4E1D8]/40 dark:bg-[#34453A]/40" />
+                <div className="h-10 w-full animate-pulse rounded-full bg-[#E4E1D8]/60 dark:bg-[#34453A]/60" />
               </div>
             </div>
           ))}
@@ -47,7 +47,7 @@ function RoomsLoadingFallback() {
 
 export default function RoomsPage() {
   return (
-    <main className="min-h-screen bg-[#F7F5EF]">
+    <main className="min-h-screen bg-[#F7F5EF] dark:bg-[#111A15]">
       <RoomsHero />
 
       <Suspense fallback={<RoomsLoadingFallback />}>

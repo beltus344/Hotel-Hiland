@@ -9,7 +9,7 @@ export default function OurStory() {
         <div className="relative">
           <div className="pointer-events-none absolute -bottom-3 -right-3 hidden h-full w-full rounded-2xl border-2 border-[#B8955A]/50 sm:block" />
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E4E1D8] shadow-sm">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] shadow-sm">
             <Image
               src="/images/about-hotel.png"
               alt="Hotel Hiland"
@@ -27,7 +27,7 @@ export default function OurStory() {
             Our Story
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold leading-tight text-[#084C2B] sm:text-4xl lg:text-[42px]">
+          <h2 className="font-heading text-3xl font-semibold leading-tight text-[#084C2B] dark:text-[#E7EFE9] sm:text-4xl lg:text-[42px]">
             A Place Where Comfort Meets Hospitality
           </h2>
 

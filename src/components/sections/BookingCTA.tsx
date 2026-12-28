@@ -6,7 +6,7 @@ export default function BookingCTA() {
     <section className="relative overflow-hidden bg-background px-6 py-12 md:py-14 lg:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#E2C18C]/30 bg-primary px-6 py-12 text-center shadow-lg md:py-14">
         {/* Subtle decorative glow */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/5 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/5 dark:bg-[#19251E]/5 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-[#E2C18C]/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-3xl">
@@ -30,7 +30,7 @@ export default function BookingCTA() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/rooms"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-sans text-sm font-semibold text-primary shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E2C18C]"
+              className="group inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#19251E] px-7 py-3 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E2C18C]"
             >
               <span>Explore Rooms</span>
               <ArrowRight
@@ -41,14 +41,14 @@ export default function BookingCTA() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full border border-white/70 bg-white/10 px-7 py-3 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-primary"
+              className="inline-flex items-center rounded-full border border-white/70 bg-white/10 dark:bg-[#19251E]/10 px-7 py-3 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white dark:hover:bg-[#19251E] hover:text-primary dark:hover:text-[#80C99A]"
             >
               Contact Us
             </Link>
 
             <a
               href="tel:+919903242407"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E2C18C]/50 px-6 py-3 font-sans text-sm font-semibold text-[#E2C18C] transition-colors hover:border-[#E2C18C] hover:bg-[#E2C18C] hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E2C18C]/50 px-6 py-3 font-sans text-sm font-semibold text-[#E2C18C] transition-colors hover:border-[#E2C18C] hover:bg-[#E2C18C] hover:text-primary dark:hover:text-[#80C99A]"
             >
               <Phone size={15} />
               <span>99032 42407</span>

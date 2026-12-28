@@ -55,19 +55,19 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-[75vh] items-center justify-center bg-[#F7F5EF] px-5 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#E4E1D8] bg-white p-8 shadow-xl">
+    <main className="flex min-h-[75vh] items-center justify-center bg-[#F7F5EF] dark:bg-[#111A15] px-5 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-8 shadow-xl">
 
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#084C2B] text-[#E2C18C]">
             <Hotel size={27} />
           </div>
 
-          <h1 className="font-heading text-3xl font-semibold text-[#084C2B]">
+          <h1 className="font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             Hotel Hiland
           </h1>
 
-          <p className="mt-2 text-sm text-[#68736B]">
+          <p className="mt-2 text-sm text-[#68736B] dark:text-[#A6B2A8]">
             Administrator Login
           </p>
         </div>
@@ -75,12 +75,12 @@ export default function AdminLoginPage() {
         <form onSubmit={handleLogin} className="space-y-5">
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-[#202923]">
+            <label className="mb-2 block text-sm font-semibold text-[#202923] dark:text-[#F1F0E8]">
               Email Address
             </label>
 
-            <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] px-4 focus-within:border-[#0B6E3D]">
-              <Mail size={18} className="text-[#68736B]" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 focus-within:border-[#0B6E3D] dark:focus-within:border-[#3F7354]">
+              <Mail size={18} className="text-[#68736B] dark:text-[#A6B2A8]" />
               <input
                 type="email"
                 required
@@ -94,12 +94,12 @@ export default function AdminLoginPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-[#202923]">
+            <label className="mb-2 block text-sm font-semibold text-[#202923] dark:text-[#F1F0E8]">
               Password
             </label>
 
-            <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] px-4 focus-within:border-[#0B6E3D]">
-              <LockKeyhole size={18} className="text-[#68736B]" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 focus-within:border-[#0B6E3D] dark:focus-within:border-[#3F7354]">
+              <LockKeyhole size={18} className="text-[#68736B] dark:text-[#A6B2A8]" />
 
               <input
                 type={showPassword ? "text" : "password"}
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="text-[#68736B]"
+                className="text-[#68736B] dark:text-[#A6B2A8]"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-950 p-3 text-sm text-red-600 dark:text-red-400">
               {error}
             </p>
           )}
@@ -138,7 +138,7 @@ export default function AdminLoginPage() {
 
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#68736B]">
+        <p className="mt-6 text-center text-xs text-[#68736B] dark:text-[#A6B2A8]">
           Authorized Hotel Hiland administrators only.
         </p>
       </div>

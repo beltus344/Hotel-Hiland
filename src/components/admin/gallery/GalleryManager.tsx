@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import GalleryImage from "@/components/gallery/GalleryImage";
 import { createClient } from "@/lib/supabase/client";
+import Pagination from "@/components/shared/Pagination";
 import {
   ImagePlus,
   Trash2,
@@ -31,6 +32,11 @@ export default function GalleryManager() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
+  const totalPages = Math.ceil(images.length / pageSize);
+  const page = Math.min(currentPage, Math.max(totalPages, 1));
+  const visibleImages = images.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     let active = true;
@@ -234,8 +240,8 @@ export default function GalleryManager() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#E4E1D8] bg-white py-16 font-sans text-sm text-[#68736B]">
-        <Loader2 size={18} className="animate-spin text-[#0B6E3D]" />
+      <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] py-16 font-sans text-sm text-[#68736B] dark:text-[#A6B2A8]">
+        <Loader2 size={18} className="animate-spin text-[#0B6E3D] dark:text-[#80C99A]" />
         Loading gallery...
       </div>
     );
@@ -249,10 +255,10 @@ export default function GalleryManager() {
           <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-[#B8955A]">
             Website Media
           </p>
-          <h2 className="mt-1 font-heading text-3xl font-semibold text-[#084C2B]">
+          <h2 className="mt-1 font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             Gallery Images
           </h2>
-          <p className="mt-0.5 font-sans text-xs text-[#68736B] sm:text-sm">
+          <p className="mt-0.5 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8] sm:text-sm">
             Click any row to preview the image on the right. Select up to 4 for
             the homepage.
           </p>
@@ -276,16 +282,16 @@ export default function GalleryManager() {
       </div>
 
       {/* Homepage Selection Counter */}
-      <div className="flex items-center justify-between rounded-2xl border border-[#E4E1D8] bg-white px-5 py-3.5 shadow-sm">
+      <div className="flex items-center justify-between rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-5 py-3.5 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#B8955A]/15 text-[#B8955A]">
             <Star size={17} />
           </div>
           <div>
-            <p className="font-sans text-sm font-semibold text-[#084C2B]">
+            <p className="font-sans text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               Homepage Selection
             </p>
-            <p className="font-sans text-xs text-[#68736B]">
+            <p className="font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
               Selected images will appear in the homepage gallery preview.
             </p>
           </div>
@@ -295,7 +301,7 @@ export default function GalleryManager() {
           className={`rounded-full px-3.5 py-1 font-sans text-xs font-bold ${
             selectedCount === 4
               ? "bg-[#B8955A] text-white"
-              : "bg-[#0B6E3D]/10 text-[#0B6E3D]"
+              : "bg-[#0B6E3D]/10 text-[#0B6E3D] dark:text-[#80C99A]"
           }`}
         >
           {selectedCount} / 4
@@ -304,25 +310,25 @@ export default function GalleryManager() {
 
       {/* Empty State OR Table + Right Preview Split */}
       {images.length === 0 ? (
-        <div className="rounded-2xl border-2 border-dashed border-[#E4E1D8] bg-white py-16 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F7F5EF] text-[#68736B]">
+        <div className="rounded-2xl border-2 border-dashed border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] py-16 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] text-[#68736B] dark:text-[#A6B2A8]">
             <ImagePlus size={26} />
           </div>
-          <p className="font-heading text-xl font-semibold text-[#084C2B]">
+          <p className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             No gallery images yet
           </p>
-          <p className="mt-1 font-sans text-xs text-[#68736B]">
+          <p className="mt-1 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
             Upload your first hotel photo to get started.
           </p>
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* LEFT: Table View */}
-          <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm lg:col-span-8">
+          <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm lg:col-span-8">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E4E1D8] bg-[#F7F5EF] font-sans text-[11px] font-bold uppercase tracking-wider text-[#68736B]">
+                  <tr className="border-b border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] font-sans text-[11px] font-bold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
                     <th className="px-4 py-3.5">Image</th>
                     <th className="px-4 py-3.5">Title &amp; Subtitle</th>
                     <th className="px-4 py-3.5 text-center">Home</th>
@@ -331,7 +337,7 @@ export default function GalleryManager() {
                 </thead>
 
                 <tbody className="divide-y divide-[#E4E1D8]">
-                  {images.map((image) => {
+                  {visibleImages.map((image) => {
                     const isSelected = activeImage?.id === image.id;
 
                     return (
@@ -341,13 +347,13 @@ export default function GalleryManager() {
                         className={`cursor-pointer transition-colors ${
                           isSelected
                             ? "bg-[#0B6E3D]/5"
-                            : "hover:bg-[#F7F5EF]/70"
+                            : "hover:bg-[#F7F5EF]/70 dark:hover:bg-[#111A15]/70"
                         }`}
                       >
                         {/* Thumbnail */}
                         <td className="px-4 py-3">
                           <div
-                            className={`relative h-14 w-20 overflow-hidden rounded-lg border-2 bg-[#F7F5EF] ${
+                            className={`relative h-14 w-20 overflow-hidden rounded-lg border-2 bg-[#F7F5EF] dark:bg-[#111A15] ${
                               isSelected
                                 ? "border-[#B8955A]"
                                 : "border-transparent"
@@ -380,7 +386,7 @@ export default function GalleryManager() {
                                 )
                               }
                               placeholder="Image Title"
-                              className="w-full rounded-lg border border-[#E4E1D8] bg-white px-2.5 py-1.5 font-sans text-xs font-semibold text-[#084C2B] outline-none focus:border-[#B8955A]"
+                              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-2.5 py-1.5 font-sans text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9] outline-none focus:border-[#B8955A]"
                             />
                             <input
                               value={image.subtitle}
@@ -394,7 +400,7 @@ export default function GalleryManager() {
                                 )
                               }
                               placeholder="Subtitle"
-                              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF]/60 px-2.5 py-1 font-sans text-xs text-[#68736B] outline-none focus:border-[#B8955A] focus:bg-white"
+                              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/60 dark:bg-[#111A15]/60 px-2.5 py-1 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                             />
                           </div>
                         </td>
@@ -415,7 +421,7 @@ export default function GalleryManager() {
                               className={`font-sans text-[10px] font-semibold ${
                                 image.showOnHome
                                   ? "text-[#B8955A]"
-                                  : "text-[#68736B]"
+                                  : "text-[#68736B] dark:text-[#A6B2A8]"
                               }`}
                             >
                               {image.showOnHome ? "Shown" : "Hidden"}
@@ -431,7 +437,7 @@ export default function GalleryManager() {
                           <button
                             type="button"
                             onClick={() => deleteImage(image.id)}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-red-600 transition-colors hover:bg-red-50"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-red-600 dark:text-red-400 transition-colors hover:bg-red-50 dark:hover:bg-red-950"
                             aria-label="Delete image"
                           >
                             <Trash2 size={16} />
@@ -443,15 +449,23 @@ export default function GalleryManager() {
                 </tbody>
               </table>
             </div>
+            <div className="p-4">
+              <Pagination
+                currentPage={page}
+                pageSize={pageSize}
+                totalItems={images.length}
+                onPageChange={setCurrentPage}
+              />
+            </div>
           </div>
 
           {/* RIGHT: Sticky Live Preview Panel */}
           <div className="lg:sticky lg:top-24 lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm">
-              <div className="flex items-center justify-between border-b border-[#E4E1D8] px-4 py-3">
+            <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm">
+              <div className="flex items-center justify-between border-b border-[#E4E1D8] dark:border-[#34453A] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <Eye size={15} className="text-[#0B6E3D]" />
-                  <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#084C2B]">
+                  <Eye size={15} className="text-[#0B6E3D] dark:text-[#80C99A]" />
+                  <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#084C2B] dark:text-[#E7EFE9]">
                     Live Preview
                   </h3>
                 </div>
@@ -466,7 +480,7 @@ export default function GalleryManager() {
 
               {activeImage ? (
                 <div>
-                  <div className="relative aspect-[4/3] bg-[#F7F5EF]">
+                  <div className="relative aspect-[4/3] bg-[#F7F5EF] dark:bg-[#111A15]">
                     <GalleryImage
                       src={activeImage.src}
                       alt={activeImage.title}
@@ -479,16 +493,16 @@ export default function GalleryManager() {
                   </div>
 
                   <div className="space-y-1.5 p-4">
-                    <h4 className="font-heading text-xl font-semibold text-[#084C2B]">
+                    <h4 className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                       {activeImage.title || "Untitled Image"}
                     </h4>
-                    <p className="font-sans text-xs text-[#68736B]">
+                    <p className="font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
                       {activeImage.subtitle || "Hotel Hiland"}
                     </p>
                   </div>
                 </div>
               ) : (
-                <div className="py-12 text-center font-sans text-xs text-[#68736B]">
+                <div className="py-12 text-center font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
                   Select an image row to preview
                 </div>
               )}
@@ -498,7 +512,7 @@ export default function GalleryManager() {
       )}
 
       {/* Save Footer */}
-      <div className="flex justify-end border-t border-[#E4E1D8] pt-5">
+      <div className="flex justify-end border-t border-[#E4E1D8] dark:border-[#34453A] pt-5">
         <button
           type="button"
           onClick={saveGallery}

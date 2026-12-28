@@ -13,7 +13,7 @@ export default function FaqSection() {
             Need Some Help?
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold leading-tight text-primary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold leading-tight text-primary dark:text-[#80C99A] sm:text-4xl">
             Frequently Asked Questions
           </h2>
 
@@ -26,7 +26,7 @@ export default function FaqSection() {
 
           {/* Compact Support Card to fill left space naturally */}
           <div className="mt-6 rounded-2xl border border-border bg-background p-5 shadow-sm">
-            <h3 className="font-heading text-lg font-semibold text-primary">
+            <h3 className="font-heading text-lg font-semibold text-primary dark:text-[#80C99A]">
               Still have a question?
             </h3>
             <p className="mt-1 font-sans text-xs leading-5 text-muted">
@@ -56,7 +56,7 @@ export default function FaqSection() {
 
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2.5 font-sans text-xs font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2.5 font-sans text-xs font-semibold text-primary dark:text-[#80C99A] transition-colors hover:border-accent hover:text-accent"
               >
                 <span>Contact Us</span>
                 <ArrowRight

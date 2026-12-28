@@ -80,62 +80,62 @@ export default function BookingForm() {
 
   if (bookingId) {
     const reference = `HH-${bookingId.slice(0, 8).toUpperCase()}`;
-    return <section className="flex min-h-screen items-center justify-center bg-[#F7F5EF] px-4 py-12"><div className="w-full max-w-lg rounded-2xl border border-[#E4E1D8] bg-white p-8 text-center shadow-sm"><CheckCircle2 size={38} className="mx-auto text-[#0B6E3D]" /><h1 className="mt-4 font-heading text-3xl font-semibold text-[#084C2B]">Request Submitted!</h1><p className="mt-2 text-sm text-[#68736B]">Thank you for choosing Hotel Hiland. Our team will contact you shortly.</p><div className="mt-5 rounded-xl bg-[#F7F5EF] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-[#68736B]">Booking Reference</p><p className="mt-1 font-mono text-lg font-bold text-[#084C2B]">{reference}</p></div></div></section>;
+    return <section className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#111A15] px-4 py-12"><div className="w-full max-w-lg rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-8 text-center shadow-sm"><CheckCircle2 size={38} className="mx-auto text-[#0B6E3D] dark:text-[#80C99A]" /><h1 className="mt-4 font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">Request Submitted!</h1><p className="mt-2 text-sm text-[#68736B] dark:text-[#A6B2A8]">Thank you for choosing Hotel Hiland. Our team will contact you shortly.</p><div className="mt-5 rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">Booking Reference</p><p className="mt-1 font-mono text-lg font-bold text-[#084C2B] dark:text-[#E7EFE9]">{reference}</p></div></div></section>;
   }
 
   return (
-    <section className="min-h-screen bg-[#F7F5EF] px-4 py-12 sm:px-6">
+    <section className="min-h-screen bg-[#F7F5EF] dark:bg-[#111A15] px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-4xl">
 
         <div className="mb-8 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B8955A]">
             HOTEL HILAND
           </p>
-          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#084C2B]">
+          <h1 className="mt-2 font-heading text-4xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             Book Your Stay
           </h1>
-          <p className="mt-3 text-sm text-[#68736B]">
+          <p className="mt-3 text-sm text-[#68736B] dark:text-[#A6B2A8]">
             Share your stay details and our team will contact you.
           </p>
         </div>
 
-        <div className="space-y-6 rounded-2xl border border-[#E4E1D8] bg-white p-5 shadow-sm sm:p-8">
+        <div className="space-y-6 rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-5 shadow-sm sm:p-8">
 
           {/* Stay Details */}
           <div>
-            <h2 className="mb-4 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B]">
+            <h2 className="mb-4 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               <CalendarDays size={20} className="text-[#B8955A]" />
               Stay Details
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="space-y-2 text-sm font-medium text-[#202923]">
+              <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Check-in Date *
                 <input
                   type="date"
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 />
               </label>
 
-              <label className="space-y-2 text-sm font-medium text-[#202923]">
+              <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Check-out Date *
                 <input
                   type="date"
                   min={checkIn || undefined}
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 />
               </label>
 
-              <label className="space-y-2 text-sm font-medium text-[#202923]">
+              <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Adults *
                 <select
                   value={adults}
                   onChange={(e) => setAdults(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 >
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <option key={n} value={n}>{n} Adults</option>
@@ -143,12 +143,12 @@ export default function BookingForm() {
                 </select>
               </label>
 
-              <label className="space-y-2 text-sm font-medium text-[#202923]">
+              <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Children
                 <select
                   value={children}
                   onChange={(e) => setChildren(e.target.value)}
-                  className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 >
                   {[0, 1, 2, 3, 4].map((n) => (
                     <option key={n} value={n}>{n} Children</option>
@@ -158,93 +158,93 @@ export default function BookingForm() {
             </div>
           </div>
 
-          <div className="border-t border-[#E4E1D8]" />
+          <div className="border-t border-[#E4E1D8] dark:border-[#34453A]" />
 
           {/* Optional Room */}
           <div>
-            <h2 className="mb-2 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B]">
+            <h2 className="mb-2 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               <BedDouble size={20} className="text-[#B8955A]" />
               Select a Room
-              <span className="text-xs font-normal text-[#68736B]">(Optional)</span>
+              <span className="text-xs font-normal text-[#68736B] dark:text-[#A6B2A8]">(Optional)</span>
             </h2>
 
-            <p className="mb-4 text-sm text-[#68736B]">
+            <p className="mb-4 text-sm text-[#68736B] dark:text-[#A6B2A8]">
               You can choose a room after checking availability, or skip this step.
             </p>
 
             <button
               type="button"
-              className="rounded-full border border-[#084C2B] px-5 py-2.5 text-sm font-semibold text-[#084C2B] hover:bg-[#084C2B] hover:text-white"
+              className="rounded-full border border-[#084C2B] dark:border-[#3F7354] px-5 py-2.5 text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9] hover:bg-[#084C2B] hover:text-white"
             >
               Check Available Rooms
             </button>
 
             {selectedRoom && (
-              <p className="mt-3 text-sm text-[#0B6E3D]">
+              <p className="mt-3 text-sm text-[#0B6E3D] dark:text-[#80C99A]">
                 Selected room: {selectedRoom}
               </p>
             )}
           </div>
 
-          <div className="border-t border-[#E4E1D8]" />
+          <div className="border-t border-[#E4E1D8] dark:border-[#34453A]" />
 
           {/* Guest Details */}
           <div>
-            <h2 className="mb-4 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B]">
+            <h2 className="mb-4 flex items-center gap-2 font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               <Users size={20} className="text-[#B8955A]" />
               Guest Details
             </h2>
 
             <div className="space-y-4">
-              <label className="block space-y-2 text-sm font-medium text-[#202923]">
+              <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Full Name *
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 />
               </label>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                   Mobile Number *
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Enter mobile number"
-                    className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                    className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                   />
                 </label>
 
-                <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                   Email Address
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter email address"
-                    className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                    className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                   />
                 </label>
               </div>
 
-              <label className="block space-y-2 text-sm font-medium text-[#202923]">
+              <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Special Request (Optional)
                 <textarea
                   rows={3}
                   value={request}
                   onChange={(e) => setRequest(e.target.value)}
                   placeholder="Any special request?"
-                  className="w-full rounded-xl border border-[#E4E1D8] px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                  className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                 />
               </label>
             </div>
           </div>
 
-          {submitError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
+          {submitError && <p role="alert" className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-3 text-sm text-red-700 dark:text-red-300">{submitError}</p>}
 
           <button
             type="button"
@@ -255,7 +255,7 @@ export default function BookingForm() {
             {isSubmitting ? "Submitting Request..." : "Submit Booking Request"}
           </button>
 
-          <p className="text-center text-xs text-[#68736B]">
+          <p className="text-center text-xs text-[#68736B] dark:text-[#A6B2A8]">
             No online payment required. Our team will contact you to confirm your booking.
           </p>
         </div>

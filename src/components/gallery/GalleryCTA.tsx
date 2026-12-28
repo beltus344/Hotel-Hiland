@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function GalleryCTA() {
   return (
-    <section className="border-t border-border bg-white px-6 py-14 lg:px-8">
+    <section className="border-t border-border bg-white dark:bg-[#19251E] px-6 py-14 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-2xl border border-[#B8955A]/30 bg-[#084C2B] px-8 py-10 text-center text-white shadow-sm sm:flex-row sm:text-left">
         <div>
           <p className="font-sans text-xs font-bold uppercase tracking-[0.24em] text-[#E2C18C]">
@@ -20,7 +20,7 @@ export default function GalleryCTA() {
         <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
           <Link
             href="/rooms"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#B8955A] px-6 py-3 font-sans text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#084C2B]"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#B8955A] px-6 py-3 font-sans text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:hover:bg-[#19251E] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
           >
             <span>Explore Rooms</span>
             <ArrowRight
@@ -31,7 +31,7 @@ export default function GalleryCTA() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center rounded-full border border-white/40 bg-white/10 px-6 py-3 font-sans text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#084C2B]"
+            className="inline-flex items-center rounded-full border border-white/40 bg-white/10 dark:bg-[#19251E]/10 px-6 py-3 font-sans text-sm font-semibold text-white transition-colors hover:bg-white dark:hover:bg-[#19251E] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
           >
             Contact Us
           </Link>

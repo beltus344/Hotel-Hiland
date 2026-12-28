@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -41,7 +42,7 @@ export default function Header() {
               className="h-9 w-9 object-contain sm:h-10 sm:w-10"
             />
             <div className="flex flex-col leading-none">
-              <span className="font-heading text-lg font-bold tracking-[0.06em] text-primary transition-colors group-hover:text-accent sm:text-xl">
+              <span className="font-heading text-lg font-bold tracking-[0.06em] text-primary dark:text-[#80C99A] transition-colors group-hover:text-accent sm:text-xl">
                 HOTEL HILAND
               </span>
               <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.26em] text-accent sm:text-[9px]">
@@ -64,8 +65,8 @@ export default function Header() {
                   href={item.href}
                   className={`group relative py-1 text-sm font-medium tracking-wide transition-colors ${
                     isActive
-                      ? "text-primary"
-                      : "text-foreground/80 hover:text-primary"
+                      ? "text-primary dark:text-[#80C99A]"
+                      : "text-foreground/80 hover:text-primary dark:hover:text-[#80C99A]"
                   }`}
                 >
                   {item.name}
@@ -81,17 +82,20 @@ export default function Header() {
           </nav>
 
           {/* Book Now (Desktop + Compact Mobile) */}
-          <button
-            type="button"
-            onClick={() => setIsBookingOpen(true)}
-            className="group flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent sm:px-5 sm:text-sm"
-          >
-            <span>Book Now</span>
-            <ArrowRight
-              size={14}
-              className="transition-transform duration-300 group-hover:translate-x-0.5"
-            />
-          </button>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsBookingOpen(true)}
+              className="group flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent sm:px-5 sm:text-sm"
+            >
+              <span>Book Now</span>
+              <ArrowRight
+                size={14}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </button>
+          </div>
         </div>
       </header>
 

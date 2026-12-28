@@ -40,13 +40,13 @@ function formatDate(value: string) {
 function getStatusStyle(status: string) {
   switch (status) {
     case "CONFIRMED":
-      return "bg-emerald-50 text-emerald-700";
+      return "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300";
 
     case "CANCELLED":
-      return "bg-red-50 text-red-700";
+      return "bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300";
 
     default:
-      return "bg-amber-50 text-amber-700";
+      return "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300";
   }
 }
 
@@ -55,19 +55,19 @@ export default function CustomerTable({
   loading,
 }: CustomerTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm">
-      <div className="border-b border-[#E4E1D8] bg-[#F7F5EF]/50 px-5 py-4">
-        <h2 className="font-heading text-xl font-semibold text-[#084C2B]">
+    <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm">
+      <div className="border-b border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/50 dark:bg-[#111A15]/50 px-5 py-4">
+        <h2 className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
           All Customers
         </h2>
 
-        <p className="mt-1 text-xs text-[#68736B]">
+        <p className="mt-1 text-xs text-[#68736B] dark:text-[#A6B2A8]">
           Customer details and their complete booking history.
         </p>
       </div>
 
       {loading ? (
-        <div className="p-12 text-center text-sm text-[#68736B]">
+        <div className="p-12 text-center text-sm text-[#68736B] dark:text-[#A6B2A8]">
           Loading customers...
         </div>
       ) : customers.length === 0 ? (
@@ -77,18 +77,18 @@ export default function CustomerTable({
             className="mx-auto mb-3 text-[#B8955A]"
           />
 
-          <h3 className="font-heading text-xl font-semibold text-[#084C2B]">
+          <h3 className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             No customers found
           </h3>
 
-          <p className="mt-1 text-sm text-[#68736B]">
+          <p className="mt-1 text-sm text-[#68736B] dark:text-[#A6B2A8]">
             Customers will appear after submitting a booking request.
           </p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="border-b border-[#E4E1D8] bg-[#F7F5EF] text-[11px] font-bold uppercase tracking-wider text-[#68736B]">
+            <thead className="border-b border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] text-[11px] font-bold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
               <tr>
                 <th className="px-5 py-4">Customer</th>
                 <th className="px-5 py-4">Contact</th>
@@ -104,18 +104,18 @@ export default function CustomerTable({
                 <tr key={customer.id} className="group">
                   <td colSpan={6} className="p-0">
                     <details className="group/details">
-                      <summary className="grid cursor-pointer list-none grid-cols-[1.3fr_1.5fr_0.8fr_0.8fr_1fr_50px] items-center gap-3 px-5 py-4 transition hover:bg-[#F7F5EF]/60">
+                      <summary className="grid cursor-pointer list-none grid-cols-[1.3fr_1.5fr_0.8fr_0.8fr_1fr_50px] items-center gap-3 px-5 py-4 transition hover:bg-[#F7F5EF]/60 dark:hover:bg-[#111A15]/60">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#084C2B]/5 text-[#084C2B]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#084C2B]/5 text-[#084C2B] dark:text-[#E7EFE9]">
                             <UserRound size={19} />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-[#084C2B]">
+                            <p className="truncate font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                               {customer.customer_name}
                             </p>
 
-                            <p className="text-[10px] text-[#68736B]">
+                            <p className="text-[10px] text-[#68736B] dark:text-[#A6B2A8]">
                               {customer.totalBookings > 1
                                 ? "Returning customer"
                                 : "New customer"}
@@ -124,28 +124,28 @@ export default function CustomerTable({
                         </div>
 
                         <div className="min-w-0 space-y-1">
-                          <p className="flex items-center gap-1.5 text-xs text-[#68736B]">
+                          <p className="flex items-center gap-1.5 text-xs text-[#68736B] dark:text-[#A6B2A8]">
                             <Phone size={12} />
                             {customer.customer_phone}
                           </p>
 
                           {customer.customer_email && (
-                            <p className="flex items-center gap-1.5 truncate text-xs text-[#68736B]">
+                            <p className="flex items-center gap-1.5 truncate text-xs text-[#68736B] dark:text-[#A6B2A8]">
                               <Mail size={12} />
                               {customer.customer_email}
                             </p>
                           )}
                         </div>
 
-                        <p className="font-semibold text-[#084C2B]">
+                        <p className="font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                           {customer.totalBookings}
                         </p>
 
-                        <p className="font-semibold text-emerald-700">
+                        <p className="font-semibold text-emerald-700 dark:text-emerald-300">
                           {customer.confirmedBookings}
                         </p>
 
-                        <p className="text-xs text-[#68736B]">
+                        <p className="text-xs text-[#68736B] dark:text-[#A6B2A8]">
                           {new Date(customer.lastBookingAt).toLocaleDateString(
                             "en-IN"
                           )}
@@ -164,22 +164,22 @@ export default function CustomerTable({
                       </summary>
 
                       {/* Expanded Booking History */}
-                      <div className="border-t border-[#E4E1D8] bg-[#F7F5EF]/50 px-5 py-4">
+                      <div className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/50 dark:bg-[#111A15]/50 px-5 py-4">
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="font-heading font-semibold text-[#084C2B]">
+                          <h4 className="font-heading font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                             Booking History
                           </h4>
 
                           <div className="flex flex-wrap gap-2 text-[10px]">
-                            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-700">
+                            <span className="rounded-full bg-amber-50 dark:bg-amber-950 px-2.5 py-1 text-amber-700 dark:text-amber-300">
                               Pending: {customer.pendingBookings}
                             </span>
 
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700">
+                            <span className="rounded-full bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">
                               Confirmed: {customer.confirmedBookings}
                             </span>
 
-                            <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700">
+                            <span className="rounded-full bg-red-50 dark:bg-red-950 px-2.5 py-1 text-red-700 dark:text-red-300">
                               Cancelled: {customer.cancelledBookings}
                             </span>
                           </div>
@@ -189,20 +189,20 @@ export default function CustomerTable({
                           {customer.bookings.map((booking) => (
                             <div
                               key={booking.id}
-                              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E1D8] bg-white p-3"
+                              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-3"
                             >
                               <div>
-                                <p className="text-xs font-semibold text-[#084C2B]">
+                                <p className="text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                                   {formatDate(booking.check_in)} –{" "}
                                   {formatDate(booking.check_out)}
                                 </p>
 
-                                <p className="mt-1 text-[10px] text-[#68736B]">
+                                <p className="mt-1 text-[10px] text-[#68736B] dark:text-[#A6B2A8]">
                                   {booking.adults} Adults ·{" "}
                                   {booking.children} Children
                                 </p>
 
-                                <p className="mt-1 font-mono text-[10px] text-[#68736B]">
+                                <p className="mt-1 font-mono text-[10px] text-[#68736B] dark:text-[#A6B2A8]">
                                   {booking.id.slice(0, 8).toUpperCase()}
                                 </p>
                               </div>
@@ -235,8 +235,8 @@ export default function CustomerTable({
       )}
 
       {!loading && customers.length > 0 && (
-        <div className="border-t border-[#E4E1D8] bg-[#F7F5EF]/50 px-5 py-3">
-          <p className="text-xs text-[#68736B]">
+        <div className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/50 dark:bg-[#111A15]/50 px-5 py-3">
+          <p className="text-xs text-[#68736B] dark:text-[#A6B2A8]">
             Showing {customers.length} customers
           </p>
         </div>

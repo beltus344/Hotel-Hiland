@@ -104,7 +104,7 @@ export default async function HeroSection() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full border border-white/75 bg-white/10 px-6 py-3 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-primary"
+              className="inline-flex items-center rounded-full border border-white/75 bg-white/10 dark:bg-[#19251E]/10 px-6 py-3 font-sans text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white dark:hover:bg-[#19251E] hover:text-primary dark:hover:text-[#80C99A]"
             >
               Contact Us
             </Link>

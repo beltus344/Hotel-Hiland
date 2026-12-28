@@ -229,10 +229,10 @@ export default function BookingModal({ onClose }: BookingModalProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="booking-title"
-          className="relative flex h-full w-full max-w-3xl flex-col overflow-hidden bg-[#F7F5EF] shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-2xl"
+          className="relative flex h-full w-full max-w-3xl flex-col overflow-hidden bg-[#F7F5EF] dark:bg-[#111A15] shadow-2xl sm:h-auto sm:max-h-[90vh] sm:rounded-2xl"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-[#E4E1D8] bg-white px-5 py-4 sm:px-7">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-5 py-4 sm:px-7">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B8955A]">
                 HOTEL HILAND
@@ -240,7 +240,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
 
               <h2
                 id="booking-title"
-                className="mt-1 font-heading text-2xl font-semibold text-[#084C2B]"
+                className="mt-1 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]"
               >
                 Book Your Stay
               </h2>
@@ -250,7 +250,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close booking form"
-              className="rounded-full border border-[#E4E1D8] p-2 text-[#084C2B] transition hover:bg-[#F7F5EF]"
+              className="rounded-full border border-[#E4E1D8] dark:border-[#34453A] p-2 text-[#084C2B] dark:text-[#E7EFE9] transition hover:bg-[#F7F5EF] dark:hover:bg-[#111A15]"
             >
               <X size={20} />
             </button>
@@ -260,29 +260,29 @@ export default function BookingModal({ onClose }: BookingModalProps) {
           {bookingId ? (
             <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-10 text-center">
               {/* Perfect Circle Icon */}
-              <div className="mb-5 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-[#0B6E3D] ring-4 ring-emerald-50/70">
+              <div className="mb-5 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950 text-[#0B6E3D] dark:text-[#80C99A] ring-4 ring-emerald-50/70">
                 <CheckCircle2 size={34} />
               </div>
 
-              <h3 className="font-heading text-2xl font-semibold text-[#084C2B] sm:text-3xl">
+              <h3 className="font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-3xl">
                 Request Submitted!
               </h3>
 
-              <p className="mt-2.5 max-w-md text-sm leading-6 text-[#68736B]">
+              <p className="mt-2.5 max-w-md text-sm leading-6 text-[#68736B] dark:text-[#A6B2A8]">
                 Thank you for choosing Hotel Hiland. We have received your
                 booking request and our team will contact you shortly to confirm
                 your stay.
               </p>
 
               {/* Clean Reference & Summary Card */}
-              <div className="mt-6 w-full max-w-sm rounded-2xl border border-[#E4E1D8] bg-white p-5 text-left shadow-sm">
+              <div className="mt-6 w-full max-w-sm rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-5 text-left shadow-sm">
                 {/* Reference + Copy */}
-                <div className="flex items-center justify-between border-b border-[#E4E1D8] pb-3.5">
+                <div className="flex items-center justify-between border-b border-[#E4E1D8] dark:border-[#34453A] pb-3.5">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#68736B]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
                       Booking Reference
                     </p>
-                    <p className="mt-0.5 font-mono text-base font-bold tracking-wider text-[#084C2B]">
+                    <p className="mt-0.5 font-mono text-base font-bold tracking-wider text-[#084C2B] dark:text-[#E7EFE9]">
                       {shortRef}
                     </p>
                   </div>
@@ -292,10 +292,10 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                     onClick={handleCopyRef}
                     title="Copy reference ID"
                     aria-label="Copy booking reference"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E1D8] text-[#084C2B] transition hover:border-[#B8955A] hover:bg-[#F7F5EF]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E1D8] dark:border-[#34453A] text-[#084C2B] dark:text-[#E7EFE9] transition hover:border-[#B8955A] hover:bg-[#F7F5EF] dark:hover:bg-[#111A15]"
                   >
                     {copied ? (
-                      <Check size={14} className="text-emerald-600" />
+                      <Check size={14} className="text-emerald-600 dark:text-emerald-300" />
                     ) : (
                       <Copy size={14} />
                     )}
@@ -305,24 +305,24 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                 {/* Stay & Room Details */}
                 <div className="mt-3.5 space-y-2 text-xs sm:text-sm">
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#68736B]">Check-in / Out</span>
-                    <span className="text-right font-medium text-[#202923]">
+                    <span className="text-[#68736B] dark:text-[#A6B2A8]">Check-in / Out</span>
+                    <span className="text-right font-medium text-[#202923] dark:text-[#F1F0E8]">
                       {checkIn} → {checkOut}
                       {nights > 0 ? ` (${nights}N)` : ""}
                     </span>
                   </div>
 
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#68736B]">Guests</span>
-                    <span className="font-medium text-[#202923]">
+                    <span className="text-[#68736B] dark:text-[#A6B2A8]">Guests</span>
+                    <span className="font-medium text-[#202923] dark:text-[#F1F0E8]">
                       {adults} Adults
                       {Number(children) > 0 ? `, ${children} Children` : ""}
                     </span>
                   </div>
 
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#68736B]">Room</span>
-                    <span className="text-right font-medium text-[#084C2B]">
+                    <span className="text-[#68736B] dark:text-[#A6B2A8]">Room</span>
+                    <span className="text-right font-medium text-[#084C2B] dark:text-[#E7EFE9]">
                       {selectedRoom
                         ? `Room #${selectedRoom.room_number} (${
                             selectedRoom.category === "AC" ? "AC" : "Non-AC"
@@ -332,11 +332,11 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                   </div>
 
                   {estimatedTotal !== null && (
-                    <div className="flex justify-between gap-2 border-t border-[#E4E1D8] pt-2">
-                      <span className="font-medium text-[#68736B]">
+                    <div className="flex justify-between gap-2 border-t border-[#E4E1D8] dark:border-[#34453A] pt-2">
+                      <span className="font-medium text-[#68736B] dark:text-[#A6B2A8]">
                         Est. Total
                       </span>
-                      <span className="font-bold text-[#084C2B]">
+                      <span className="font-bold text-[#084C2B] dark:text-[#E7EFE9]">
                         ₹{estimatedTotal.toLocaleString("en-IN")}
                       </span>
                     </div>
@@ -344,13 +344,13 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                 </div>
 
                 {copied && (
-                  <p className="mt-2 text-center text-[11px] font-medium text-emerald-700">
+                  <p className="mt-2 text-center text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
                     Reference copied!
                   </p>
                 )}
 
                 <div className="mt-4 flex justify-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8955A]/15 px-3.5 py-1 text-xs font-semibold text-[#8A6D3B]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8955A]/15 px-3.5 py-1 text-xs font-semibold text-[#8A6D3B] dark:text-[#E2C18C]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#B8955A]" />
                     Pending Confirmation
                   </span>
@@ -371,7 +371,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-full border border-[#E4E1D8] bg-white px-7 py-3 text-sm font-semibold text-[#202923] transition hover:border-[#084C2B]"
+                  className="rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-7 py-3 text-sm font-semibold text-[#202923] dark:text-[#F1F0E8] transition hover:border-[#084C2B] dark:hover:border-[#3F7354]"
                 >
                   Close
                 </button>
@@ -383,13 +383,13 @@ export default function BookingModal({ onClose }: BookingModalProps) {
               <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6 sm:px-7">
                 {/* Stay Details */}
                 <section>
-                  <h3 className="mb-4 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B]">
+                  <h3 className="mb-4 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                     <CalendarDays size={19} className="text-[#B8955A]" />
                     Stay Details
                   </h3>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Check-in Date *
                       <input
                         required
@@ -404,11 +404,11 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                             setCheckOut("");
                           }
                         }}
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       />
                     </label>
 
-                    <label className="space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Check-out Date *
                       <input
                         required
@@ -419,11 +419,11 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                           setCheckOut(e.target.value);
                           resetAvailability();
                         }}
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       />
                     </label>
 
-                    <label className="space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Adults *
                       <select
                         value={adults}
@@ -431,7 +431,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                           setAdults(e.target.value);
                           resetAvailability();
                         }}
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       >
                         {[1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>
@@ -441,7 +441,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                       </select>
                     </label>
 
-                    <label className="space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Children
                       <select
                         value={children}
@@ -449,7 +449,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                           setChildren(e.target.value);
                           resetAvailability();
                         }}
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       >
                         {[0, 1, 2, 3, 4].map((n) => (
                           <option key={n} value={n}>
@@ -461,20 +461,20 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                   </div>
                 </section>
 
-                <div className="border-t border-[#E4E1D8]" />
+                <div className="border-t border-[#E4E1D8] dark:border-[#34453A]" />
 
                 {/* Room Selection */}
                 <section>
-                  <h3 className="mb-2 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B]">
+                  <h3 className="mb-2 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                     <BedDouble size={19} className="text-[#B8955A]" />
                     Choose Your Room
 
-                    <span className="text-xs font-normal text-[#68736B]">
+                    <span className="text-xs font-normal text-[#68736B] dark:text-[#A6B2A8]">
                       (Optional)
                     </span>
                   </h3>
 
-                  <p className="mb-4 text-sm text-[#68736B]">
+                  <p className="mb-4 text-sm text-[#68736B] dark:text-[#A6B2A8]">
                     Explore available rooms and select one, or skip this step.
                   </p>
 
@@ -488,14 +488,14 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                   </button>
 
                   {roomError && (
-                    <p className="mt-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <p className="mt-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-4 text-sm text-red-700 dark:text-red-300">
                       {roomError}
                     </p>
                   )}
 
                   {availableRooms.length > 0 && (
                     <div className="mt-5 space-y-4">
-                      <p className="text-sm font-semibold text-[#084C2B]">
+                      <p className="text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                         {availableRooms.length} Available Room(s)
                       </p>
 
@@ -506,16 +506,16 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                         return (
                           <div
                             key={room.id}
-                            className={`overflow-hidden rounded-2xl border bg-white transition ${
+                            className={`overflow-hidden rounded-2xl border bg-white dark:bg-[#19251E] transition ${
                               isSelected
-                                ? "border-[#0B6E3D] ring-2 ring-[#0B6E3D]/20"
-                                : "border-[#E4E1D8] hover:border-[#B8955A]"
+                                ? "border-[#0B6E3D] dark:border-[#3F7354] ring-2 ring-[#0B6E3D]/20"
+                                : "border-[#E4E1D8] dark:border-[#34453A] hover:border-[#B8955A]"
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row">
                               {/* Room Image */}
-                              <div className="relative h-48 w-full shrink-0 bg-[#F0EDE4] sm:h-auto sm:w-44">
-                                <div className="absolute inset-0 flex flex-col items-center justify-center text-[#68736B]">
+                              <div className="relative h-48 w-full shrink-0 bg-[#F0EDE4] dark:bg-[#1D2A22] sm:h-auto sm:w-44">
+                                <div className="absolute inset-0 flex flex-col items-center justify-center text-[#68736B] dark:text-[#A6B2A8]">
                                   <ImageOff size={26} />
                                   <span className="mt-2 text-xs">
                                     Image unavailable
@@ -548,31 +548,31 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                                 <div>
                                   <div className="flex items-start justify-between gap-3">
                                     <div>
-                                      <h4 className="font-heading text-lg font-semibold text-[#084C2B]">
+                                      <h4 className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                                         Room {room.room_number}
                                       </h4>
 
-                                      <p className="mt-1 text-sm text-[#68736B]">
+                                      <p className="mt-1 text-sm text-[#68736B] dark:text-[#A6B2A8]">
                                         {room.category} · {room.bed_type}
                                       </p>
                                     </div>
 
                                     <div className="text-right">
-                                      <p className="text-lg font-bold text-[#084C2B]">
+                                      <p className="text-lg font-bold text-[#084C2B] dark:text-[#E7EFE9]">
                                         ₹{room.price_per_night}
                                       </p>
-                                      <p className="text-xs text-[#68736B]">
+                                      <p className="text-xs text-[#68736B] dark:text-[#A6B2A8]">
                                         Per night
                                       </p>
                                     </div>
                                   </div>
 
-                                  <p className="mt-3 text-sm text-[#68736B]">
+                                  <p className="mt-3 text-sm text-[#68736B] dark:text-[#A6B2A8]">
                                     Capacity: {room.capacity} guests
                                   </p>
 
                                   {room.description && (
-                                    <p className="mt-2 text-sm text-[#68736B]">
+                                    <p className="mt-2 text-sm text-[#68736B] dark:text-[#A6B2A8]">
                                       {room.description}
                                     </p>
                                   )}
@@ -595,7 +595,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                                     className={`ml-auto flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                                       isSelected
                                         ? "bg-[#0B6E3D] text-white"
-                                        : "border border-[#0B6E3D] text-[#0B6E3D] hover:bg-[#0B6E3D] hover:text-white"
+                                        : "border border-[#0B6E3D] dark:border-[#3F7354] text-[#0B6E3D] dark:text-[#80C99A] hover:bg-[#0B6E3D] hover:text-white"
                                     }`}
                                   >
                                     {isSelected ? (
@@ -617,7 +617,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                   )}
 
                   {hasCheckedAvailability && availableRooms.length === 0 && (
-                    <p className="mt-3 rounded-xl border border-[#E4E1D8] bg-white p-4 text-sm text-[#68736B]">
+                    <p className="mt-3 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-4 text-sm text-[#68736B] dark:text-[#A6B2A8]">
                       No rooms are available for your selected dates.
                       Please try different dates.
                     </p>
@@ -627,24 +627,24 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedRoomId(null)}
-                      className="mt-3 text-xs font-semibold text-[#68736B] underline"
+                      className="mt-3 text-xs font-semibold text-[#68736B] dark:text-[#A6B2A8] underline"
                     >
                       Remove room selection
                     </button>
                   )}
                 </section>
 
-                <div className="border-t border-[#E4E1D8]" />
+                <div className="border-t border-[#E4E1D8] dark:border-[#34453A]" />
 
                 {/* Guest Information */}
                 <section>
-                  <h3 className="mb-4 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B]">
+                  <h3 className="mb-4 flex items-center gap-2 font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                     <UserRound size={19} className="text-[#B8955A]" />
                     Guest Information
                   </h3>
 
                   <div className="space-y-4">
-                    <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Full Name *
                       <input
                         required
@@ -652,12 +652,12 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your full name"
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       />
                     </label>
 
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                      <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                         Mobile Number *
                         <input
                           required
@@ -665,30 +665,30 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="Enter mobile number"
-                          className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                          className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                         />
                       </label>
 
-                      <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                      <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                         Email Address
                         <input
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="Enter email address"
-                          className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                          className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                         />
                       </label>
                     </div>
 
-                    <label className="block space-y-2 text-sm font-medium text-[#202923]">
+                    <label className="block space-y-2 text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                       Special Request (Optional)
                       <textarea
                         rows={3}
                         value={request}
                         onChange={(e) => setRequest(e.target.value)}
                         placeholder="Any special request?"
-                        className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-3 outline-none focus:border-[#0B6E3D]"
+                        className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 outline-none focus:border-[#0B6E3D] dark:focus:border-[#3F7354]"
                       />
                     </label>
                   </div>
@@ -696,9 +696,9 @@ export default function BookingModal({ onClose }: BookingModalProps) {
               </div>
 
               {/* Footer */}
-              <div className="shrink-0 border-t border-[#E4E1D8] bg-white px-5 py-4 sm:px-7">
+              <div className="shrink-0 border-t border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-5 py-4 sm:px-7">
                 {submitError && (
-                  <p className="mb-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                  <p className="mb-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-3 text-sm text-red-700 dark:text-red-300">
                     {submitError}
                   </p>
                 )}
@@ -714,7 +714,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                     : "Submit Booking Request"}
                 </button>
 
-                <p className="mt-2 text-center text-xs text-[#68736B]">
+                <p className="mt-2 text-center text-xs text-[#68736B] dark:text-[#A6B2A8]">
                   No online payment required. Our team will contact you.
                 </p>
               </div>
@@ -737,7 +737,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
             type="button"
             onClick={() => setPreviewImage(null)}
             aria-label="Close image preview"
-            className="absolute right-5 top-5 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20"
+            className="absolute right-5 top-5 rounded-full bg-white/10 dark:bg-[#19251E]/10 p-3 text-white transition hover:bg-white/20 dark:hover:bg-[#19251E]/20"
           >
             <X size={22} />
           </button>

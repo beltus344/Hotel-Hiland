@@ -32,7 +32,7 @@ export default function Footer() {
               alt="Hotel Hiland"
               width={36}
               height={36}
-              className="h-9 w-9 rounded bg-white/95 object-contain p-0.5"
+              className="h-9 w-9 rounded bg-white/95 dark:bg-[#19251E]/95 object-contain p-0.5"
             />
             <div>
               <h2 className="font-heading text-xl font-bold tracking-wide leading-tight">

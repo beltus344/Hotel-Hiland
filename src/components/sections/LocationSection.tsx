@@ -53,7 +53,7 @@ export default function LocationSection() {
               Find Us Easily
             </p>
 
-            <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
               Our Location
             </h2>
 
@@ -67,7 +67,7 @@ export default function LocationSection() {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary transition-colors hover:text-accent"
+            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
           >
             <span>Open in Google Maps</span>
             <Navigation
@@ -99,12 +99,12 @@ export default function LocationSection() {
             <div>
               {/* Address */}
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-[#80C99A]">
                   <MapPin size={20} />
                 </div>
 
                 <div>
-                  <h3 className="font-heading text-xl font-semibold text-primary">
+                  <h3 className="font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
                     Hotel Hiland
                   </h3>
                   <p className="mt-1 font-sans text-sm leading-6 text-muted">
@@ -115,7 +115,7 @@ export default function LocationSection() {
 
               {/* Phone */}
               <div className="mt-5 flex items-center gap-4 border-t border-border pt-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-[#80C99A]">
                   <Phone size={19} />
                 </div>
 
@@ -125,7 +125,7 @@ export default function LocationSection() {
                   </p>
                   <a
                     href="tel:+913324415540"
-                    className="mt-0.5 block font-sans text-base font-semibold text-primary transition-colors hover:text-accent"
+                    className="mt-0.5 block font-sans text-base font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
                   >
                     +91 33 2441 5540
                   </a>
@@ -134,7 +134,7 @@ export default function LocationSection() {
 
               {/* Nearby Places */}
               <div className="mt-5 border-t border-border pt-5">
-                <h3 className="mb-3.5 font-heading text-xl font-semibold text-primary">
+                <h3 className="mb-3.5 font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
                   Nearby Landmarks
                 </h3>
 
@@ -154,7 +154,7 @@ export default function LocationSection() {
                           </span>
                         </div>
 
-                        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-primary">
+                        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-primary dark:text-[#80C99A]">
                           {place.distance}
                         </span>
                       </div>

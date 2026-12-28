@@ -15,7 +15,7 @@ export default function AboutHero() {
           {/* LEFT: Text Content */}
           <div className="text-center lg:col-span-7 lg:text-left">
             {/* Breadcrumb */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-sans text-xs text-white/85 backdrop-blur-sm">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 dark:bg-[#19251E]/5 px-4 py-1.5 font-sans text-xs text-white/85 backdrop-blur-sm">
               <Link href="/" className="transition-colors hover:text-[#E2C18C]">
                 Home
               </Link>
@@ -48,7 +48,7 @@ export default function AboutHero() {
             <div className="mt-6 flex flex-wrap justify-center gap-3.5 lg:justify-start">
               <Link
                 href="/rooms"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#B8955A] px-6 py-2.5 font-sans text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#084C2B] sm:text-sm"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#B8955A] px-6 py-2.5 font-sans text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:hover:bg-[#19251E] hover:text-[#084C2B] dark:hover:text-[#E7EFE9] sm:text-sm"
               >
                 <span>Explore Rooms</span>
                 <ArrowRight
@@ -59,7 +59,7 @@ export default function AboutHero() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full border border-white/40 bg-white/10 px-6 py-2.5 font-sans text-xs font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-[#084C2B] sm:text-sm"
+                className="inline-flex items-center rounded-full border border-white/40 bg-white/10 dark:bg-[#19251E]/10 px-6 py-2.5 font-sans text-xs font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white dark:hover:bg-[#19251E] hover:text-[#084C2B] dark:hover:text-[#E7EFE9] sm:text-sm"
               >
                 Contact Us
               </Link>

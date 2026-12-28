@@ -166,37 +166,37 @@ export default function AboutEditor() {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-[#E4E1D8] bg-white p-6">
+    <div className="space-y-4 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-6">
       <div>
-        <h2 className="font-heading text-2xl font-semibold text-[#084C2B]">
+        <h2 className="font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
           About Section
         </h2>
-        <p className="mt-0.5 text-sm text-[#68736B]">
+        <p className="mt-0.5 text-sm text-[#68736B] dark:text-[#A6B2A8]">
           Manage your homepage About content.
         </p>
       </div>
 
       {loading ? (
-        <p className="py-8 text-center text-sm text-[#68736B]">
+        <p className="py-8 text-center text-sm text-[#68736B] dark:text-[#A6B2A8]">
           Loading About content...
         </p>
       ) : (
         <>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               About Title
             </label>
             <input
               name="title"
               value={form.title}
               onChange={handleChange}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
               placeholder="A Welcoming Stay, A Memorable Experience"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               First Description
             </label>
             <textarea
@@ -204,13 +204,13 @@ export default function AboutEditor() {
               value={form.description}
               onChange={handleChange}
               rows={3}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
               placeholder="Enter first description"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               Second Description
             </label>
             <textarea
@@ -218,7 +218,7 @@ export default function AboutEditor() {
               value={form.secondDescription}
               onChange={handleChange}
               rows={3}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
               placeholder="Enter second description"
             />
           </div>
@@ -227,14 +227,14 @@ export default function AboutEditor() {
             {(["highlight1", "highlight2", "highlight3"] as const).map(
               (field, index) => (
                 <div key={field}>
-                  <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+                  <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                     Highlight {index + 1}
                   </label>
                   <input
                     name={field}
                     value={form[field]}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+                    className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                     placeholder="Enter highlight"
                   />
                 </div>
@@ -243,7 +243,7 @@ export default function AboutEditor() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               About Image
             </label>
 
@@ -267,7 +267,7 @@ export default function AboutEditor() {
                 setImageFile(file);
                 setImagePreview(URL.createObjectURL(file));
               }}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#68736B] file:mr-3 file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#68736B] dark:text-[#A6B2A8] file:mr-3 file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
             />
 
             {(imagePreview || form.image) && (
@@ -277,7 +277,7 @@ export default function AboutEditor() {
                 width={640}
                 height={160}
                 unoptimized={Boolean(imagePreview)}
-                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
+                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] object-cover"
               />
             )}
           </div>

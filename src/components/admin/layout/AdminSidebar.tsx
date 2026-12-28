@@ -161,7 +161,7 @@ export default function AdminSidebar({
             type="button"
             onClick={onClose}
             aria-label="Close navigation"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/75 transition hover:bg-white/10 hover:text-white lg:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/75 transition hover:bg-white/10 dark:hover:bg-[#19251E]/10 hover:text-white lg:hidden"
           >
             <X size={18} />
           </button>
@@ -201,7 +201,7 @@ export default function AdminSidebar({
                       className={`group flex items-center justify-between rounded-xl px-3 py-2 font-sans text-sm font-medium transition-all duration-200 ${
                         isActive
                           ? "border-l-2 border-[#B8955A] bg-[#0B6E3D] text-white shadow-sm"
-                          : "text-white/75 hover:bg-white/10 hover:text-white"
+                          : "text-white/75 hover:bg-white/10 dark:hover:bg-[#19251E]/10 hover:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -236,7 +236,7 @@ export default function AdminSidebar({
             className={`flex items-center justify-between rounded-xl px-3 py-2 font-sans text-sm font-medium transition-all duration-200 ${
               isSettingsActive
                 ? "border-l-2 border-[#B8955A] bg-[#0B6E3D] text-white shadow-sm"
-                : "text-white/75 hover:bg-white/10 hover:text-white"
+                : "text-white/75 hover:bg-white/10 dark:hover:bg-[#19251E]/10 hover:text-white"
             }`}
           >
             <span className="flex items-center gap-2.5">

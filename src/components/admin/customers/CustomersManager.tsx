@@ -10,12 +10,15 @@ import type { Booking } from "@/types/booking";
 
 import CustomerStats from "./CustomerStats";
 import CustomerTable, { type CustomerRecord } from "./CustomerTable";
+import Pagination from "@/components/shared/Pagination";
 
 export default function CustomersManager() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
 
   const loadCustomers = useCallback(async () => {
     try {
@@ -138,6 +141,9 @@ export default function CustomersManager() {
         customer.customer_email?.toLowerCase().includes(query)
     );
   }, [customers, searchQuery]);
+  const totalPages = Math.ceil(filteredCustomers.length / pageSize);
+  const page = Math.min(currentPage, Math.max(totalPages, 1));
+  const visibleCustomers = filteredCustomers.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <div className="space-y-6">
@@ -153,7 +159,7 @@ export default function CustomersManager() {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-center gap-2 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-sm text-red-700 dark:text-red-300"
         >
           <AlertCircle size={17} />
           {error}
@@ -161,14 +167,14 @@ export default function CustomersManager() {
       )}
 
       {/* Customer Toolbar */}
-      <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm">
-        <div className="flex flex-col gap-4 border-b border-[#E4E1D8] bg-[#F7F5EF]/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm">
+        <div className="flex flex-col gap-4 border-b border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/50 dark:bg-[#111A15]/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#084C2B]">
+            <h2 className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               Customer Management
             </h2>
 
-            <p className="mt-1 text-xs text-[#68736B]">
+            <p className="mt-1 text-xs text-[#68736B] dark:text-[#A6B2A8]">
               Manage customer information and booking history.
             </p>
           </div>
@@ -177,7 +183,7 @@ export default function CustomersManager() {
             type="button"
             onClick={() => void loadCustomers()}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E1D8] bg-white px-4 py-2 text-xs font-semibold text-[#084C2B] transition hover:border-[#B8955A] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2 text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9] transition hover:border-[#B8955A] disabled:opacity-50"
           >
             <RefreshCw
               size={14}
@@ -191,15 +197,18 @@ export default function CustomersManager() {
           <div className="relative w-full sm:max-w-sm">
             <Search
               size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68736B]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68736B] dark:text-[#A6B2A8]"
             />
 
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="Search name, phone or email..."
-              className="w-full rounded-full border border-[#E4E1D8] bg-[#F7F5EF]/60 py-2.5 pl-10 pr-4 text-base text-[#202923] outline-none transition focus:border-[#B8955A] focus:bg-white sm:text-sm"
+              className="w-full rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/60 dark:bg-[#111A15]/60 py-2.5 pl-10 pr-4 text-base text-[#202923] dark:text-[#F1F0E8] outline-none transition focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E] sm:text-sm"
             />
           </div>
         </div>
@@ -207,8 +216,14 @@ export default function CustomersManager() {
 
       {/* Customers */}
       <CustomerTable
-        customers={filteredCustomers}
+        customers={visibleCustomers}
         loading={loading}
+      />
+      <Pagination
+        currentPage={page}
+        pageSize={pageSize}
+        totalItems={filteredCustomers.length}
+        onPageChange={setCurrentPage}
       />
     </div>
   );

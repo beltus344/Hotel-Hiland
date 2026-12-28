@@ -21,7 +21,7 @@ export default function MobileBottomNav() {
   }
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E4E1D8] bg-white/95 pb-safe backdrop-blur-md md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E4E1D8] dark:border-[#34453A] bg-white/95 dark:bg-[#19251E]/95 pb-safe backdrop-blur-md md:hidden">
       <div className="mx-auto grid max-w-md grid-cols-5">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -35,7 +35,7 @@ export default function MobileBottomNav() {
               key={item.href}
               href={item.href}
               className={`relative flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold transition-colors ${
-                isActive ? "text-[#084C2B]" : "text-muted hover:text-[#084C2B]"
+                isActive ? "text-[#084C2B] dark:text-[#E7EFE9]" : "text-muted hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
               }`}
             >
               {/* Active Top Gold Indicator */}
@@ -46,7 +46,7 @@ export default function MobileBottomNav() {
               <Icon
                 size={19}
                 strokeWidth={isActive ? 2.2 : 1.7}
-                className={isActive ? "text-[#084C2B]" : "text-muted"}
+                className={isActive ? "text-[#084C2B] dark:text-[#E7EFE9]" : "text-muted"}
               />
               <span>{item.label}</span>
             </Link>

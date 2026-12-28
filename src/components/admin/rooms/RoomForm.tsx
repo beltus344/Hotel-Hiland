@@ -300,12 +300,12 @@ export default function RoomForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-[#F7F5EF] p-6 shadow-sm sm:p-8"
+      className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] p-6 shadow-sm sm:p-8"
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-[#B8955A]" />
 
       {/* Header */}
-      <div className="mb-6 border-b border-[#E4E1D8] pb-4">
+      <div className="mb-6 border-b border-[#E4E1D8] dark:border-[#34453A] pb-4">
         <div className="mb-1.5 flex items-center gap-2">
           <span className="h-[1px] w-5 bg-[#B8955A]" />
 
@@ -314,11 +314,11 @@ export default function RoomForm({
           </p>
         </div>
 
-        <h2 className="font-heading text-2xl font-semibold text-[#084C2B]">
+        <h2 className="font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
           Add New Room
         </h2>
 
-        <p className="mt-1 font-sans text-xs text-[#68736B] sm:text-sm">
+        <p className="mt-1 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8] sm:text-sm">
           Enter room details and select room photographs.
         </p>
       </div>
@@ -327,7 +327,7 @@ export default function RoomForm({
       {error && (
         <div
           role="alert"
-          className="mb-5 flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm"
+          className="mb-5 flex items-center gap-2.5 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-xs font-medium text-red-700 dark:text-red-300 sm:text-sm"
         >
           <AlertCircle size={16} className="shrink-0" />
           <span>{error}</span>
@@ -337,7 +337,7 @@ export default function RoomForm({
       {success && (
         <div
           role="status"
-          className="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800 sm:text-sm"
+          className="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-300 sm:text-sm"
         >
           <CheckCircle2 size={16} className="shrink-0" />
           <span>{success}</span>
@@ -351,7 +351,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="roomNumber"
-            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             <Hash size={13} className="text-[#B8955A]" />
             Room Number *
@@ -363,7 +363,7 @@ export default function RoomForm({
             onChange={(e) => setRoomNumber(e.target.value)}
             placeholder="Example: 101"
             required
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none transition-colors focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A]"
           />
         </div>
 
@@ -371,7 +371,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="category"
-            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             AC Category *
           </label>
@@ -382,7 +382,7 @@ export default function RoomForm({
             onChange={(e) =>
               setCategory(e.target.value as RoomCategory)
             }
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           >
             <option value="AC">AC Room</option>
             <option value="NON_AC">Non-AC Room</option>
@@ -393,7 +393,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="roomType"
-            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             Room Type *
           </label>
@@ -404,7 +404,7 @@ export default function RoomForm({
             onChange={(e) =>
               setRoomType(e.target.value as RoomType)
             }
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           >
             <option value="STANDARD">Standard</option>
             <option value="DELUXE">Deluxe</option>
@@ -417,7 +417,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="price"
-            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             <IndianRupee size={13} className="text-[#B8955A]" />
             Price Per Night (₹) *
@@ -432,7 +432,7 @@ export default function RoomForm({
             onChange={(e) => setPrice(e.target.value)}
             placeholder="Enter price"
             required
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           />
         </div>
 
@@ -440,7 +440,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="capacity"
-            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             <Users size={13} className="text-[#B8955A]" />
             Guest Capacity *
@@ -453,7 +453,7 @@ export default function RoomForm({
             value={capacity}
             onChange={(e) => setCapacity(e.target.value)}
             required
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           />
         </div>
 
@@ -461,7 +461,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="bedType"
-            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             <BedDouble size={13} className="text-[#B8955A]" />
             Bed Type *
@@ -473,7 +473,7 @@ export default function RoomForm({
             onChange={(e) =>
               setBedType(e.target.value as BedType)
             }
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           >
             <option value="SINGLE">Single Bed</option>
             <option value="DOUBLE">Double Bed</option>
@@ -486,7 +486,7 @@ export default function RoomForm({
         <div>
           <label
             htmlFor="roomView"
-            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             Room View
           </label>
@@ -497,7 +497,7 @@ export default function RoomForm({
             onChange={(e) =>
               setRoomView(e.target.value as RoomView)
             }
-            className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           >
             <option value="GARDEN">Garden View</option>
             <option value="CITY">City View</option>
@@ -506,7 +506,7 @@ export default function RoomForm({
         </div>
 
         {/* Balcony */}
-        <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] bg-white px-4 py-3">
+        <div className="flex items-center gap-3 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3">
           <input
             id="hasBalcony"
             type="checkbox"
@@ -519,7 +519,7 @@ export default function RoomForm({
 
           <label
             htmlFor="hasBalcony"
-            className="text-sm font-semibold text-[#084C2B]"
+            className="text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]"
           >
             Balcony Available
           </label>
@@ -527,7 +527,7 @@ export default function RoomForm({
 
         {/* Amenities */}
         <div className="sm:col-span-2">
-          <label className="mb-3 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]">
+          <label className="mb-3 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]">
             Room Amenities
           </label>
 
@@ -535,7 +535,7 @@ export default function RoomForm({
             {AMENITIES.map((amenity) => (
               <label
                 key={amenity}
-                className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#E4E1D8] bg-white px-3 py-2.5 text-sm text-[#202923]"
+                className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8]"
               >
                 <input
                   type="checkbox"
@@ -554,7 +554,7 @@ export default function RoomForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="description"
-            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+            className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
           >
             Room Description
           </label>
@@ -565,29 +565,29 @@ export default function RoomForm({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Enter room highlights and details..."
-            className="w-full resize-none rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none focus:border-[#B8955A]"
+            className="w-full resize-none rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A]"
           />
         </div>
       </div>
 
       {/* Room Photos */}
-      <div className="mt-6 space-y-3 border-t border-[#E4E1D8] pt-5">
+      <div className="mt-6 space-y-3 border-t border-[#E4E1D8] dark:border-[#34453A] pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <label
               htmlFor="roomImages"
-              className="block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+              className="block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
             >
               Room Photos
             </label>
 
-            <p className="mt-0.5 font-sans text-xs text-[#68736B]">
+            <p className="mt-0.5 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
               Select up to {MAX_IMAGES} JPG, PNG or WEBP images
               (max 5 MB each).
             </p>
           </div>
 
-          <span className="rounded-full border border-[#E4E1D8] bg-white px-3 py-1 font-sans text-[11px] font-semibold text-[#084C2B]">
+          <span className="rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3 py-1 font-sans text-[11px] font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             {images.length} / {MAX_IMAGES} selected
           </span>
         </div>
@@ -599,7 +599,7 @@ export default function RoomForm({
           multiple
           onChange={handleImageChange}
           disabled={loading || images.length >= MAX_IMAGES}
-          className="w-full rounded-xl border border-[#E4E1D8] bg-white px-3.5 py-2.5 text-sm text-[#68736B] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#084C2B] disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3.5 py-2.5 text-sm text-[#68736B] dark:text-[#A6B2A8] file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#084C2B] disabled:cursor-not-allowed disabled:opacity-60"
         />
 
         {images.length > 0 && (
@@ -607,7 +607,7 @@ export default function RoomForm({
             {images.map((image, index) => (
               <div
                 key={image.preview}
-                className="group relative overflow-hidden rounded-xl border border-[#E4E1D8] bg-white shadow-sm"
+                className="group relative overflow-hidden rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm"
               >
                 <Image
                   src={image.preview}
@@ -623,7 +623,7 @@ export default function RoomForm({
                   onClick={() => removeImage(index)}
                   disabled={loading}
                   aria-label={`Remove image ${index + 1}`}
-                  className="absolute right-2 top-2 rounded-full bg-white/95 p-1.5 text-red-600 shadow-sm transition-colors hover:bg-red-50 disabled:opacity-50"
+                  className="absolute right-2 top-2 rounded-full bg-white/95 dark:bg-[#19251E]/95 p-1.5 text-red-600 dark:text-red-400 shadow-sm transition-colors hover:bg-red-50 dark:hover:bg-red-950 disabled:opacity-50"
                 >
                   <X size={14} />
                 </button>
@@ -634,13 +634,13 @@ export default function RoomForm({
       </div>
 
       {/* Action Buttons */}
-      <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[#E4E1D8] pt-5">
+      <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-[#E4E1D8] dark:border-[#34453A] pt-5">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-full border border-[#E4E1D8] bg-white px-6 py-2.5 font-sans text-xs font-semibold text-[#202923] transition-colors hover:border-[#084C2B] hover:text-[#084C2B] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+            className="rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-6 py-2.5 font-sans text-xs font-semibold text-[#202923] dark:text-[#F1F0E8] transition-colors hover:border-[#084C2B] dark:hover:border-[#3F7354] hover:text-[#084C2B] dark:hover:text-[#E7EFE9] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
           >
             Cancel
           </button>

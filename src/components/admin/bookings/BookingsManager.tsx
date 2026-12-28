@@ -15,6 +15,7 @@ import type { Room } from "@/types/room";
 
 import BookingToolbar from "./BookingToolbar";
 import BookingList from "./BookingList";
+import Pagination from "@/components/shared/Pagination";
 
 export interface BookingDraft {
     status: BookingStatus;
@@ -38,6 +39,8 @@ export default function BookingsManager() {
 
     const [filter, setFilter] = useState<BookingFilter>("PENDING");
     const [searchQuery, setSearchQuery] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
     const [today, setToday] = useState("");
 
     useEffect(() => {
@@ -169,6 +172,9 @@ export default function BookingsManager() {
             return matchesStatus && matchesSearch;
         });
     }, [bookings, filter, searchQuery, roomMap]);
+    const totalPages = Math.ceil(filteredBookings.length / pageSize);
+    const page = Math.min(currentPage, Math.max(totalPages, 1));
+    const visibleBookings = filteredBookings.slice((page - 1) * pageSize, page * pageSize);
 
     // Update local draft
     function updateDraft(
@@ -277,15 +283,21 @@ export default function BookingsManager() {
                 loading={loading}
                 error={error}
                 success={success}
-                onFilterChange={setFilter}
-                onSearchChange={setSearchQuery}
+                onFilterChange={(value) => {
+                    setFilter(value);
+                    setCurrentPage(1);
+                }}
+                onSearchChange={(value) => {
+                    setSearchQuery(value);
+                    setCurrentPage(1);
+                }}
                 onRefresh={() => void loadBookings()}
                 onDismissError={() => setError("")}
                 onDismissSuccess={() => setSuccess("")}
             />
 
             <BookingList
-                bookings={filteredBookings}
+                bookings={visibleBookings}
                 totalBookings={bookings.length}
                 rooms={rooms}
                 drafts={drafts}
@@ -299,6 +311,12 @@ export default function BookingsManager() {
                     void handleQuickStatus(booking, status)
                 }
                 onToggleNotes={handleToggleNotes}
+            />
+            <Pagination
+                currentPage={page}
+                pageSize={pageSize}
+                totalItems={filteredBookings.length}
+                onPageChange={setCurrentPage}
             />
         </div>
     );

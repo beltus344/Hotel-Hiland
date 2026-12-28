@@ -106,10 +106,10 @@ export default function SettingsManager() {
         <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8955A]">
           Hotel Hiland · Admin
         </p>
-        <h2 className="mt-0.5 font-heading text-2xl font-semibold text-[#084C2B] sm:text-3xl">
+        <h2 className="mt-0.5 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-3xl">
           Account &amp; Security
         </h2>
-        <p className="mt-1 text-xs text-[#68736B] sm:text-sm">
+        <p className="mt-1 text-xs text-[#68736B] dark:text-[#A6B2A8] sm:text-sm">
           Manage your administrator profile and login credentials.
         </p>
       </div>
@@ -117,10 +117,10 @@ export default function SettingsManager() {
       {/* Balanced 2-Column Layout */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left Column: Admin Profile Card */}
-        <section className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm lg:col-span-5">
-          <div className="flex items-center gap-2 border-b border-[#E4E1D8] px-5 py-3.5">
-            <ShieldCheck size={17} className="text-[#0B6E3D]" />
-            <h3 className="font-heading text-lg font-semibold text-[#084C2B]">
+        <section className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm lg:col-span-5">
+          <div className="flex items-center gap-2 border-b border-[#E4E1D8] dark:border-[#34453A] px-5 py-3.5">
+            <ShieldCheck size={17} className="text-[#0B6E3D] dark:text-[#80C99A]" />
+            <h3 className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               Admin Profile
             </h3>
           </div>
@@ -133,10 +133,10 @@ export default function SettingsManager() {
               </div>
 
               <div className="min-w-0">
-                <p className="font-sans text-sm font-semibold text-[#084C2B]">
+                <p className="font-sans text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                   Administrator
                 </p>
-                <span className="mt-0.5 inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-[#0B6E3D] ring-1 ring-emerald-200">
+                <span className="mt-0.5 inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 text-[10px] font-semibold text-[#0B6E3D] dark:text-[#80C99A] ring-1 ring-emerald-200 dark:ring-emerald-800">
                   Hotel Hiland · Full Access
                 </span>
               </div>
@@ -144,15 +144,15 @@ export default function SettingsManager() {
 
             {/* Email Box with Copy */}
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B]">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
                 Login Email
               </label>
 
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5">
-                <div className="flex min-w-0 items-center gap-2.5 text-sm text-[#202923]">
+              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5">
+                <div className="flex min-w-0 items-center gap-2.5 text-sm text-[#202923] dark:text-[#F1F0E8]">
                   <Mail size={15} className="shrink-0 text-[#B8955A]" />
                   {loadingUser ? (
-                    <span className="text-[#68736B]">Loading...</span>
+                    <span className="text-[#68736B] dark:text-[#A6B2A8]">Loading...</span>
                   ) : (
                     <span className="truncate font-medium">
                       {adminEmail || "Not available"}
@@ -165,12 +165,12 @@ export default function SettingsManager() {
                     type="button"
                     onClick={() => void handleCopyEmail()}
                     aria-label="Copy admin email"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#68736B] transition hover:bg-white hover:text-[#084C2B]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-[#68736B] dark:text-[#A6B2A8] transition hover:bg-white dark:hover:bg-[#19251E] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
                   >
                     {copied ? (
                       <>
-                        <Check size={13} className="text-emerald-600" />
-                        <span className="text-emerald-700">Copied</span>
+                        <Check size={13} className="text-emerald-600 dark:text-emerald-300" />
+                        <span className="text-emerald-700 dark:text-emerald-300">Copied</span>
                       </>
                     ) : (
                       <>
@@ -186,10 +186,10 @@ export default function SettingsManager() {
         </section>
 
         {/* Right Column: Change Password Card */}
-        <section className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm lg:col-span-7">
-          <div className="flex items-center gap-2 border-b border-[#E4E1D8] px-5 py-3.5">
-            <Lock size={17} className="text-[#0B6E3D]" />
-            <h3 className="font-heading text-lg font-semibold text-[#084C2B]">
+        <section className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm lg:col-span-7">
+          <div className="flex items-center gap-2 border-b border-[#E4E1D8] dark:border-[#34453A] px-5 py-3.5">
+            <Lock size={17} className="text-[#0B6E3D] dark:text-[#80C99A]" />
+            <h3 className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               Change Password
             </h3>
           </div>
@@ -198,7 +198,7 @@ export default function SettingsManager() {
             {error && (
               <div
                 role="alert"
-                className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+                className="flex items-center gap-2 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300"
               >
                 <AlertCircle size={15} className="shrink-0" />
                 <span>{error}</span>
@@ -208,7 +208,7 @@ export default function SettingsManager() {
             {success && (
               <div
                 role="status"
-                className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-700"
+                className="flex items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300"
               >
                 <CheckCircle2 size={15} className="shrink-0" />
                 <span>{success}</span>
@@ -219,7 +219,7 @@ export default function SettingsManager() {
               <div>
                 <label
                   htmlFor="new-password"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B]"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]"
                 >
                   New Password
                 </label>
@@ -231,7 +231,7 @@ export default function SettingsManager() {
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Min. 6 characters"
                     required
-                    className="w-full rounded-xl border border-[#E4E1D8] bg-white px-3.5 py-2.5 pr-10 text-sm text-[#202923] outline-none transition focus:border-[#B8955A]"
+                    className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3.5 py-2.5 pr-10 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition focus:border-[#B8955A]"
                   />
                   <button
                     type="button"
@@ -239,7 +239,7 @@ export default function SettingsManager() {
                     aria-label={
                       showNewPassword ? "Hide new password" : "Show new password"
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#68736B] hover:text-[#084C2B]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#68736B] dark:text-[#A6B2A8] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
                   >
                     {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -249,7 +249,7 @@ export default function SettingsManager() {
               <div>
                 <label
                   htmlFor="confirm-password"
-                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B]"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]"
                 >
                   Confirm Password
                 </label>
@@ -261,7 +261,7 @@ export default function SettingsManager() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
                     required
-                    className="w-full rounded-xl border border-[#E4E1D8] bg-white px-3.5 py-2.5 pr-10 text-sm text-[#202923] outline-none transition focus:border-[#B8955A]"
+                    className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3.5 py-2.5 pr-10 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition focus:border-[#B8955A]"
                   />
                   <button
                     type="button"
@@ -271,7 +271,7 @@ export default function SettingsManager() {
                         ? "Hide confirm password"
                         : "Show confirm password"
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#68736B] hover:text-[#084C2B]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#68736B] dark:text-[#A6B2A8] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
                   >
                     {showConfirmPassword ? (
                       <EyeOff size={16} />
@@ -284,7 +284,7 @@ export default function SettingsManager() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <p className="text-[11px] text-[#68736B]">
+              <p className="text-[11px] text-[#68736B] dark:text-[#A6B2A8]">
                 Use at least 6 characters with a mix of letters and numbers.
               </p>
 

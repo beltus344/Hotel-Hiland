@@ -45,9 +45,9 @@ const quickActions = [
 ];
 
 const statusStyles: Record<BookingStatus, string> = {
-  PENDING: "bg-amber-50 text-amber-700 ring-amber-200",
-  CONFIRMED: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  CANCELLED: "bg-red-50 text-red-700 ring-red-200",
+  PENDING: "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 ring-amber-200",
+  CONFIRMED: "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 ring-emerald-200 dark:ring-emerald-800",
+  CANCELLED: "bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 ring-red-200",
 };
 
 const statusDots: Record<BookingStatus, string> = {
@@ -104,7 +104,7 @@ export default function DashboardActivity({
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8955A]">
             Hotel Hiland · Kolkata
           </p>
-          <h2 className="mt-0.5 font-heading text-2xl font-semibold text-[#084C2B] sm:text-3xl">
+          <h2 className="mt-0.5 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-3xl">
             Overview
           </h2>
         </div>
@@ -115,7 +115,7 @@ export default function DashboardActivity({
               type="button"
               onClick={onRefresh}
               disabled={loading || refreshing}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#084C2B] shadow-sm transition hover:border-[#B8955A] hover:bg-[#F7F5EF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3.5 py-2 text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9] shadow-sm transition hover:border-[#B8955A] hover:bg-[#F7F5EF] dark:hover:bg-[#111A15] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {refreshing || loading ? (
                 <Loader2 size={14} className="animate-spin text-[#B8955A]" />
@@ -139,8 +139,8 @@ export default function DashboardActivity({
       </div>
 
       {/* Simple Clean Quick Actions Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E1D8] bg-white px-4 py-3 shadow-sm sm:px-5">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#68736B]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-3 shadow-sm sm:px-5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
           Quick Actions
         </span>
 
@@ -151,7 +151,7 @@ export default function DashboardActivity({
               <Link
                 key={action.href}
                 href={action.href}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E1D8] bg-[#F7F5EF]/70 px-3 py-1.5 text-xs font-medium text-[#084C2B] transition hover:border-[#B8955A] hover:bg-[#084C2B] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/70 dark:bg-[#111A15]/70 px-3 py-1.5 text-xs font-medium text-[#084C2B] dark:text-[#E7EFE9] transition hover:border-[#B8955A] hover:bg-[#084C2B] hover:text-white"
               >
                 <Icon size={13} />
                 <span>{action.label}</span>
@@ -168,19 +168,19 @@ export default function DashboardActivity({
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Recent Bookings */}
         <section
-          className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm"
+          className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm"
           aria-labelledby="recent-bookings-title"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-[#E4E1D8] px-5 py-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E4E1D8] dark:border-[#34453A] px-5 py-3.5">
             <h3
               id="recent-bookings-title"
-              className="font-heading text-lg font-semibold text-[#084C2B]"
+              className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]"
             >
               Recent Bookings
             </h3>
             <Link
               href="/admin/bookings"
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0B6E3D] transition hover:text-[#B8955A]"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0B6E3D] dark:text-[#80C99A] transition hover:text-[#B8955A]"
             >
               View All
               <ArrowRight size={13} />
@@ -188,19 +188,19 @@ export default function DashboardActivity({
           </div>
 
           {loading ? (
-            <div className="flex flex-1 items-center justify-center gap-2 py-12 text-sm text-[#68736B]">
+            <div className="flex flex-1 items-center justify-center gap-2 py-12 text-sm text-[#68736B] dark:text-[#A6B2A8]">
               <Loader2 size={17} className="animate-spin text-[#B8955A]" />
               <span>Loading bookings...</span>
             </div>
           ) : bookings.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F5EF] text-[#B8955A]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] text-[#B8955A]">
                 <Inbox size={20} />
               </span>
-              <p className="mt-3 text-sm font-semibold text-[#084C2B]">
+              <p className="mt-3 text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                 No bookings yet
               </p>
-              <p className="mt-1 text-xs text-[#68736B]">
+              <p className="mt-1 text-xs text-[#68736B] dark:text-[#A6B2A8]">
                 New booking records will appear here.
               </p>
             </div>
@@ -212,15 +212,15 @@ export default function DashboardActivity({
                 return (
                   <li
                     key={booking.id}
-                    className="space-y-2 px-5 py-3.5 transition-colors hover:bg-[#F7F5EF]/45"
+                    className="space-y-2 px-5 py-3.5 transition-colors hover:bg-[#F7F5EF]/45 dark:hover:bg-[#111A15]/45"
                   >
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <p className="truncate text-sm font-semibold text-[#084C2B]">
+                          <p className="truncate text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                             {booking.customer_name}
                           </p>
-                          <span className="font-mono text-[10px] text-[#68736B]">
+                          <span className="font-mono text-[10px] text-[#68736B] dark:text-[#A6B2A8]">
                             {getBookingRef(booking.id)}
                           </span>
                         </div>
@@ -228,7 +228,7 @@ export default function DashboardActivity({
                         <div className="mt-1 flex items-center gap-2">
                           <a
                             href={`tel:${booking.customer_phone}`}
-                            className="inline-flex min-w-0 items-center gap-1 text-xs text-[#68736B] hover:text-[#0B6E3D]"
+                            className="inline-flex min-w-0 items-center gap-1 text-xs text-[#68736B] dark:text-[#A6B2A8] hover:text-[#0B6E3D] dark:hover:text-[#80C99A]"
                           >
                             <Phone size={11} className="shrink-0" />
                             <span className="truncate">
@@ -244,7 +244,7 @@ export default function DashboardActivity({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Message ${booking.customer_name} on WhatsApp`}
-                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
                           >
                             <MessageCircle size={11} />
                           </a>
@@ -265,14 +265,14 @@ export default function DashboardActivity({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#68736B]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#68736B] dark:text-[#A6B2A8]">
                       <CalendarDays size={13} className="shrink-0 text-[#B8955A]" />
                       <span>
                         {formatDate(booking.check_in)} –{" "}
                         {formatDate(booking.check_out)}
                       </span>
                       {nights > 0 && (
-                        <span className="rounded-full bg-[#F7F5EF] px-2 py-0.5 text-[10px] font-semibold text-[#084C2B]">
+                        <span className="rounded-full bg-[#F7F5EF] dark:bg-[#111A15] px-2 py-0.5 text-[10px] font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                           {nights}N
                         </span>
                       )}
@@ -286,19 +286,19 @@ export default function DashboardActivity({
 
         {/* Recent Customers */}
         <section
-          className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm"
+          className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm"
           aria-labelledby="recent-customers-title"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-[#E4E1D8] px-5 py-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E4E1D8] dark:border-[#34453A] px-5 py-3.5">
             <h3
               id="recent-customers-title"
-              className="font-heading text-lg font-semibold text-[#084C2B]"
+              className="font-heading text-lg font-semibold text-[#084C2B] dark:text-[#E7EFE9]"
             >
               Recent Customers
             </h3>
             <Link
               href="/admin/customers"
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0B6E3D] transition hover:text-[#B8955A]"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0B6E3D] dark:text-[#80C99A] transition hover:text-[#B8955A]"
             >
               View All
               <ArrowRight size={13} />
@@ -306,19 +306,19 @@ export default function DashboardActivity({
           </div>
 
           {loading ? (
-            <div className="flex flex-1 items-center justify-center gap-2 py-12 text-sm text-[#68736B]">
+            <div className="flex flex-1 items-center justify-center gap-2 py-12 text-sm text-[#68736B] dark:text-[#A6B2A8]">
               <Loader2 size={17} className="animate-spin text-[#B8955A]" />
               <span>Loading customers...</span>
             </div>
           ) : customers.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F5EF] text-[#B8955A]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] text-[#B8955A]">
                 <Users size={20} />
               </span>
-              <p className="mt-3 text-sm font-semibold text-[#084C2B]">
+              <p className="mt-3 text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                 No customers yet
               </p>
-              <p className="mt-1 text-xs text-[#68736B]">
+              <p className="mt-1 text-xs text-[#68736B] dark:text-[#A6B2A8]">
                 Customers will appear after a booking is recorded.
               </p>
             </div>
@@ -327,22 +327,22 @@ export default function DashboardActivity({
               {customers.slice(0, 5).map((customer) => (
                 <li
                   key={customer.phoneKey}
-                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F7F5EF]/45"
+                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F7F5EF]/45 dark:hover:bg-[#111A15]/45"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#084C2B]/8 text-[#084C2B]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#084C2B]/8 text-[#084C2B] dark:text-[#E7EFE9]">
                       <UserRound size={16} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[#084C2B]">
+                      <p className="truncate text-sm font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                         {customer.customer_name}
                       </p>
 
                       <div className="mt-0.5 flex items-center gap-2">
                         <a
                           href={`tel:${customer.customer_phone}`}
-                          className="inline-flex min-w-0 items-center gap-1 text-xs text-[#68736B] hover:text-[#0B6E3D]"
+                          className="inline-flex min-w-0 items-center gap-1 text-xs text-[#68736B] dark:text-[#A6B2A8] hover:text-[#0B6E3D] dark:hover:text-[#80C99A]"
                         >
                           <Phone size={11} className="shrink-0" />
                           <span className="truncate">
@@ -358,7 +358,7 @@ export default function DashboardActivity({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Message ${customer.customer_name} on WhatsApp`}
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
                         >
                           <MessageCircle size={11} />
                         </a>
@@ -367,10 +367,10 @@ export default function DashboardActivity({
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#68736B]">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-[#68736B] dark:text-[#A6B2A8]">
                       Latest Stay
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-[#202923]">
+                    <p className="mt-0.5 text-xs font-medium text-[#202923] dark:text-[#F1F0E8]">
                       {formatDate(customer.latestBookingAt)}
                     </p>
                   </div>

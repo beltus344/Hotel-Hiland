@@ -58,9 +58,9 @@ export default function BookingToolbar({
       filter: "ALL" as const,
       icon: CalendarDays,
       color: "#084C2B",
-      iconBg: "bg-[#F7F5EF]",
-      iconColor: "text-[#084C2B]",
-      activeBorder: "border-[#084C2B]/60",
+      iconBg: "bg-[#F7F5EF] dark:bg-[#111A15]",
+      iconColor: "text-[#084C2B] dark:text-[#E7EFE9]",
+      activeBorder: "border-[#084C2B]/60 dark:border-[#3F7354]/60",
       line: "bg-[#084C2B]/80",
     },
     {
@@ -69,9 +69,9 @@ export default function BookingToolbar({
       filter: "PENDING" as const,
       icon: Clock,
       color: "#D97706",
-      iconBg: "bg-amber-50",
-      iconColor: "text-amber-600",
-      activeBorder: "border-amber-400",
+      iconBg: "bg-amber-50 dark:bg-amber-950",
+      iconColor: "text-amber-600 dark:text-amber-300",
+      activeBorder: "border-amber-400 dark:border-amber-700",
       line: "bg-amber-500",
     },
     {
@@ -80,8 +80,8 @@ export default function BookingToolbar({
       filter: "CONFIRMED" as const,
       icon: CheckCircle2,
       color: "#059669",
-      iconBg: "bg-emerald-50",
-      iconColor: "text-emerald-600",
+      iconBg: "bg-emerald-50 dark:bg-emerald-950",
+      iconColor: "text-emerald-600 dark:text-emerald-300",
       activeBorder: "border-emerald-400",
       line: "bg-emerald-600",
     },
@@ -91,9 +91,9 @@ export default function BookingToolbar({
       filter: "CANCELLED" as const,
       icon: XCircle,
       color: "#DC2626",
-      iconBg: "bg-red-50",
-      iconColor: "text-red-600",
-      activeBorder: "border-red-400",
+      iconBg: "bg-red-50 dark:bg-red-950",
+      iconColor: "text-red-600 dark:text-red-400",
+      activeBorder: "border-red-400 dark:border-red-700",
       line: "bg-red-500",
     },
   ];
@@ -117,16 +117,16 @@ export default function BookingToolbar({
               key={stat.filter}
               type="button"
               onClick={() => onFilterChange(stat.filter)}
-              className={`group relative overflow-hidden rounded-2xl border bg-white p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${
+              className={`group relative overflow-hidden rounded-2xl border bg-white dark:bg-[#19251E] p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${
                 filter === stat.filter
                   ? stat.activeBorder
-                  : "border-[#E4E1D8]"
+                  : "border-[#E4E1D8] dark:border-[#34453A]"
               }`}
             >
               <div className={`absolute inset-x-0 top-0 h-0.5 ${stat.line}`} />
 
               <div className="flex items-center justify-between">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#68736B]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">
                   {stat.label}
                 </p>
 
@@ -137,7 +137,7 @@ export default function BookingToolbar({
                 </div>
               </div>
 
-              <p className="mt-2 font-heading text-2xl font-semibold text-[#084C2B] sm:text-3xl">
+              <p className="mt-2 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-3xl">
                 {stat.value}
               </p>
             </button>
@@ -149,7 +149,7 @@ export default function BookingToolbar({
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 shadow-sm sm:text-sm"
+          className="flex items-center gap-2.5 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-xs font-medium text-red-700 dark:text-red-300 shadow-sm sm:text-sm"
         >
           <AlertCircle size={16} className="shrink-0" />
           <span>{error}</span>
@@ -158,7 +158,7 @@ export default function BookingToolbar({
             type="button"
             onClick={onDismissError}
             aria-label="Dismiss error"
-            className="ml-auto text-red-500 hover:text-red-700"
+            className="ml-auto text-red-500 dark:text-red-300 hover:text-red-700 dark:hover:text-red-300"
           >
             <X size={15} />
           </button>
@@ -169,7 +169,7 @@ export default function BookingToolbar({
       {success && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800 shadow-sm sm:text-sm"
+          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-300 shadow-sm sm:text-sm"
         >
           <CheckCircle2 size={16} className="shrink-0" />
           <span>{success}</span>
@@ -178,7 +178,7 @@ export default function BookingToolbar({
             type="button"
             onClick={onDismissSuccess}
             aria-label="Dismiss message"
-            className="ml-auto text-emerald-600 hover:text-emerald-800"
+            className="ml-auto text-emerald-600 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-300"
           >
             <X size={15} />
           </button>
@@ -186,14 +186,14 @@ export default function BookingToolbar({
       )}
 
       {/* Booking Header */}
-      <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-[#E4E1D8] bg-[#F7F5EF]/50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/50 dark:bg-[#111A15]/50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
-            <h2 className="font-heading text-xl font-semibold text-[#084C2B]">
+            <h2 className="font-heading text-xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
               Booking Requests
             </h2>
 
-            <p className="text-xs text-[#68736B]">
+            <p className="text-xs text-[#68736B] dark:text-[#A6B2A8]">
               Assign a room and confirm or cancel in one click.
             </p>
           </div>
@@ -202,7 +202,7 @@ export default function BookingToolbar({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex w-fit items-center justify-center gap-1.5 rounded-full border border-[#E4E1D8] bg-white px-4 py-2 text-xs font-semibold text-[#084C2B] transition hover:border-[#B8955A] hover:bg-[#F7F5EF] disabled:opacity-50"
+            className="inline-flex w-fit items-center justify-center gap-1.5 rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2 text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9] transition hover:border-[#B8955A] hover:bg-[#F7F5EF] dark:hover:bg-[#111A15] disabled:opacity-50"
           >
             <RefreshCw
               size={14}
@@ -213,11 +213,11 @@ export default function BookingToolbar({
         </div>
 
         {/* Search and filters */}
-        <div className="flex flex-col gap-3 border-b border-[#E4E1D8] px-4 py-3 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#E4E1D8] dark:border-[#34453A] px-4 py-3 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-sm">
             <Search
               size={15}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68736B]"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68736B] dark:text-[#A6B2A8]"
             />
 
             <input
@@ -225,7 +225,7 @@ export default function BookingToolbar({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search name, phone, room, or HH-ID..."
-              className="w-full rounded-full border border-[#E4E1D8] bg-[#F7F5EF]/60 py-2 pl-9 pr-4 text-base text-[#202923] outline-none transition focus:border-[#B8955A] focus:bg-white sm:text-sm"
+              className="w-full rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/60 dark:bg-[#111A15]/60 py-2 pl-9 pr-4 text-base text-[#202923] dark:text-[#F1F0E8] outline-none transition focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E] sm:text-sm"
             />
           </div>
 
@@ -238,7 +238,7 @@ export default function BookingToolbar({
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                   filter === value
                     ? "bg-[#084C2B] text-white shadow-sm"
-                    : "border border-[#E4E1D8] bg-white text-[#68736B] hover:border-[#B8955A] hover:text-[#084C2B]"
+                    : "border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] text-[#68736B] dark:text-[#A6B2A8] hover:border-[#B8955A] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
                 }`}
               >
                 {value === "ALL"

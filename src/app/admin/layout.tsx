@@ -16,7 +16,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF]">
+    <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#111A15]">
       {/* Sidebar */}
       <AdminSidebar isOpen={sidebarOpen} onClose={handleClose} />
 

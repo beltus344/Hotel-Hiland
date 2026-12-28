@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GalleryImage from "@/components/gallery/GalleryImage";
+import Pagination from "@/components/shared/Pagination";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
 export interface GalleryImage {
@@ -13,6 +14,12 @@ export interface GalleryImage {
 
 export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 12;
+  const totalPages = Math.ceil(images.length / pageSize);
+  const page = Math.min(currentPage, Math.max(totalPages, 1));
+  const pageStart = (page - 1) * pageSize;
+  const visibleImages = images.slice(pageStart, pageStart + pageSize);
 
   const activeImage = activeIndex !== null ? images[activeIndex] : null;
 
@@ -60,12 +67,14 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
     <>
       {/* Clean Balanced Gallery Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((image, index) => (
+        {visibleImages.map((image, index) => {
+          const imageIndex = pageStart + index;
+          return (
           <button
             key={image.id}
             type="button"
-            onClick={() => setActiveIndex(index)}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-accent"
+            onClick={() => setActiveIndex(imageIndex)}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white dark:bg-[#19251E] text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-accent"
           >
             {/* Clean Unobstructed Image */}
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-primary/10">
@@ -75,8 +84,8 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 fill
                 width={1200}
                 height={900}
-                preload={index === 0}
-                loading={index === 0 ? undefined : "lazy"}
+                preload={imageIndex === 0}
+                loading={imageIndex === 0 ? undefined : "lazy"}
                 quality={75}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
@@ -95,13 +104,22 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 <p className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
                   {image.subtitle || "Hotel Hiland"}
                 </p>
-                <h3 className="mt-1 font-heading text-xl font-semibold text-primary transition-colors group-hover:text-accent">
+                <h3 className="mt-1 font-heading text-xl font-semibold text-primary dark:text-[#80C99A] transition-colors group-hover:text-accent">
                   {image.title}
                 </h3>
               </div>
             </div>
           </button>
-        ))}
+          );
+        })}
+      </div>
+      <div className="mx-auto mt-6 max-w-7xl">
+        <Pagination
+          currentPage={page}
+          pageSize={pageSize}
+          totalItems={images.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Fullscreen Lightbox Modal with Thumbnail Strip */}
@@ -125,7 +143,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 font-sans text-xs font-semibold tracking-wider">
+              <span className="rounded-full border border-white/20 bg-white/10 dark:bg-[#19251E]/10 px-3.5 py-1 font-sans text-xs font-semibold tracking-wider">
                 {activeIndex + 1} / {images.length}
               </span>
 
@@ -133,7 +151,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close preview"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[#B8955A] hover:bg-[#B8955A]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 dark:bg-[#19251E]/10 text-white transition-colors hover:border-[#B8955A] hover:bg-[#B8955A]"
               >
                 <X size={20} />
               </button>

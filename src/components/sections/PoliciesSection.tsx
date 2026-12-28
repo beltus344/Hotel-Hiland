@@ -43,7 +43,7 @@ export default function PoliciesSection() {
             Before Your Visit
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
             Guest Information &amp; Policies
           </h2>
 
@@ -60,12 +60,12 @@ export default function PoliciesSection() {
                 key={policy.title}
                 className="group flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-[#80C99A] transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                   <Icon size={20} strokeWidth={1.8} />
                 </div>
 
                 <div>
-                  <h3 className="font-heading text-lg font-semibold leading-snug text-primary">
+                  <h3 className="font-heading text-lg font-semibold leading-snug text-primary dark:text-[#80C99A]">
                     {policy.title}
                   </h3>
 

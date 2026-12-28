@@ -24,8 +24,8 @@ export default function CustomerStats({
       title: "Total Customers",
       value: totalCustomers,
       icon: Users,
-      color: "text-[#084C2B]",
-      bg: "bg-[#F7F5EF]",
+      color: "text-[#084C2B] dark:text-[#E7EFE9]",
+      bg: "bg-[#F7F5EF] dark:bg-[#111A15]",
       line: "bg-[#084C2B]",
     },
     {
@@ -40,16 +40,16 @@ export default function CustomerStats({
       title: "Returning Customers",
       value: returningCustomers,
       icon: UserCheck,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
+      color: "text-emerald-600 dark:text-emerald-300",
+      bg: "bg-emerald-50 dark:bg-emerald-950",
       line: "bg-emerald-600",
     },
     {
       title: "Pending Requests",
       value: pendingBookings,
       icon: Clock,
-      color: "text-amber-600",
-      bg: "bg-amber-50",
+      color: "text-amber-600 dark:text-amber-300",
+      bg: "bg-amber-50 dark:bg-amber-950",
       line: "bg-amber-500",
     },
   ];
@@ -62,14 +62,14 @@ export default function CustomerStats({
         return (
           <div
             key={stat.title}
-            className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white p-4 shadow-sm sm:p-5"
+            className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-4 shadow-sm sm:p-5"
           >
             <div
               className={`absolute inset-x-0 top-0 h-0.5 ${stat.line}`}
             />
 
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#68736B] sm:text-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8] sm:text-xs">
                 {stat.title}
               </p>
 
@@ -80,7 +80,7 @@ export default function CustomerStats({
               </div>
             </div>
 
-            <p className="mt-3 font-heading text-2xl font-semibold text-[#084C2B] sm:text-3xl">
+            <p className="mt-3 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-3xl">
               {stat.value}
             </p>
           </div>

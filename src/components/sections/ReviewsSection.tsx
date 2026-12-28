@@ -35,7 +35,7 @@ export default function ReviewsSection() {
             Guest Experiences
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
             What Our Guests Say
           </h2>
 
@@ -81,11 +81,11 @@ export default function ReviewsSection() {
 
               <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-[#80C99A] transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                     <MessageSquarePlus size={18} strokeWidth={1.7} />
                   </div>
                   <div>
-                    <h3 className="font-heading text-lg font-semibold leading-tight text-primary">
+                    <h3 className="font-heading text-lg font-semibold leading-tight text-primary dark:text-[#80C99A]">
                       {review.name}
                     </h3>
                     <p className="font-sans text-xs text-muted">

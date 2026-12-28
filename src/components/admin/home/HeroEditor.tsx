@@ -169,26 +169,26 @@ export default function HeroEditor() {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-[#E4E1D8] bg-white p-6">
+    <div className="space-y-4 rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-6">
       <div>
-        <h2 className="font-heading text-2xl font-semibold text-[#084C2B]">
+        <h2 className="font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
           Hero Section
         </h2>
 
-        <p className="mt-0.5 text-sm text-[#68736B]">
+        <p className="mt-0.5 text-sm text-[#68736B] dark:text-[#A6B2A8]">
           Manage your homepage hero content.
         </p>
       </div>
 
       {loading ? (
-        <p className="py-8 text-center text-sm text-[#68736B]">
+        <p className="py-8 text-center text-sm text-[#68736B] dark:text-[#A6B2A8]">
           Loading Hero content...
         </p>
       ) : (
         <>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+              <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Title
               </label>
 
@@ -196,13 +196,13 @@ export default function HeroEditor() {
                 name="title"
                 value={form.title}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+                className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                 placeholder="Welcome to Hotel Hiland"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+              <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Subtitle
               </label>
 
@@ -210,14 +210,14 @@ export default function HeroEditor() {
                 name="subtitle"
                 value={form.subtitle}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+                className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                 placeholder="Your comfortable stay in Kolkata"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               Description
             </label>
 
@@ -226,14 +226,14 @@ export default function HeroEditor() {
               value={form.description}
               onChange={handleChange}
               rows={3}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
               placeholder="Enter hero description"
             />
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+              <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Button Text
               </label>
 
@@ -241,13 +241,13 @@ export default function HeroEditor() {
                 name="buttonText"
                 value={form.buttonText}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+                className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                 placeholder="Explore Rooms"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+              <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
                 Button Link
               </label>
 
@@ -255,14 +255,14 @@ export default function HeroEditor() {
                 name="buttonLink"
                 value={form.buttonLink}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#202923] outline-none focus:border-[#B8955A] focus:bg-white"
+                className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#202923] dark:text-[#F1F0E8] outline-none focus:border-[#B8955A] focus:bg-white dark:focus:bg-[#19251E]"
                 placeholder="/rooms"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#202923]">
+            <label className="mb-1.5 block text-sm font-medium text-[#202923] dark:text-[#F1F0E8]">
               Hero Background Image
             </label>
 
@@ -287,7 +287,7 @@ export default function HeroEditor() {
                 setImageFile(file);
                 setImagePreview(URL.createObjectURL(file));
               }}
-              className="w-full rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] px-3.5 py-2.5 text-sm text-[#68736B] file:mr-3 file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+              className="w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3.5 py-2.5 text-sm text-[#68736B] dark:text-[#A6B2A8] file:mr-3 file:rounded-md file:border-0 file:bg-[#0B6E3D] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
             />
 
             {imagePreview && (
@@ -297,7 +297,7 @@ export default function HeroEditor() {
                 width={640}
                 height={160}
                 unoptimized
-                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
+                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] object-cover"
               />
             )}
 
@@ -307,7 +307,7 @@ export default function HeroEditor() {
                 alt="Current hero background"
                 width={640}
                 height={160}
-                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
+                className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] object-cover"
               />
             )}
           </div>

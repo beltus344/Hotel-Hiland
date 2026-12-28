@@ -1,5 +1,6 @@
 
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* =================================
    HOTEL HILAND - BRAND DESIGN SYSTEM
@@ -17,6 +18,15 @@
   --surface: #FFFFFF;
   --muted: #68736B;
   --border: #E4E1D8;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #111A15;
+  --foreground: #F1F0E8;
+  --surface: #19251E;
+  --muted: #A6B2A8;
+  --border: #34453A;
 }
 
 /* Tailwind Theme */

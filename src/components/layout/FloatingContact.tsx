@@ -290,7 +290,7 @@ export default function FloatingContact() {
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? "Close chatbot" : "Open Hotel Hiland Assistant"}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-[#084C2B]/20 bg-white text-[#084C2B] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-[#084C2B]/20 dark:border-[#3F7354]/20 bg-white dark:bg-[#19251E] text-[#084C2B] dark:text-[#E7EFE9] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
         >
           {isOpen ? <X size={22} /> : <ChatbotIcon className="h-8 w-8" />}
         </button>
@@ -299,18 +299,18 @@ export default function FloatingContact() {
 
       {/* Chatbot Window */}
       {isOpen && (
-        <div className="fixed bottom-36 right-4 z-50 flex h-[500px] w-[calc(100%-32px)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-2xl md:bottom-24 md:right-5 md:h-[520px]">
+        <div className="fixed bottom-36 right-4 z-50 flex h-[500px] w-[calc(100%-32px)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-2xl md:bottom-24 md:right-5 md:h-[520px]">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#B8955A]/30 bg-[#084C2B] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E2C18C]/40 bg-white/10 text-[#E2C18C]">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E2C18C]/40 bg-white/10 dark:bg-[#19251E]/10 text-[#E2C18C]">
                 {isOpen ? (
                   <X size={22} />
                 ) : (
                   <Sparkles size={24} strokeWidth={1.8} />
                 )}
 
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#084C2B] bg-[#25D366]" />
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#084C2B] dark:border-[#3F7354] bg-[#25D366]" />
               </div>
 
               <div>
@@ -330,7 +330,7 @@ export default function FloatingContact() {
                 onClick={handleReset}
                 title="Reset chat"
                 aria-label="Reset chat"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 dark:hover:bg-[#19251E]/15 hover:text-white"
               >
                 <RotateCcw size={15} />
               </button>
@@ -338,7 +338,7 @@ export default function FloatingContact() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close chatbot"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 dark:hover:bg-[#19251E]/15 hover:text-white"
               >
                 <X size={18} />
               </button>
@@ -346,14 +346,14 @@ export default function FloatingContact() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F7F5EF] p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F7F5EF] dark:bg-[#111A15] p-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={
                   msg.sender === "user"
                     ? "ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-none bg-[#084C2B] px-3.5 py-2.5 text-xs leading-5 text-white shadow-sm sm:text-sm"
-                    : "max-w-[88%] rounded-2xl rounded-tl-none border border-[#E4E1D8] bg-white px-3.5 py-2.5 text-xs leading-5 text-[#202923] shadow-sm sm:text-sm"
+                    : "max-w-[88%] rounded-2xl rounded-tl-none border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3.5 py-2.5 text-xs leading-5 text-[#202923] dark:text-[#F1F0E8] shadow-sm sm:text-sm"
                 }
               >
                 {msg.text}
@@ -361,7 +361,7 @@ export default function FloatingContact() {
             ))}
 
             {isTyping && (
-              <div className="w-fit rounded-2xl rounded-tl-none border border-[#E4E1D8] bg-white px-4 py-2.5 text-xs text-[#084C2B] shadow-sm">
+              <div className="w-fit rounded-2xl rounded-tl-none border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 text-xs text-[#084C2B] dark:text-[#E7EFE9] shadow-sm">
                 <span className="inline-flex gap-1">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#B8955A]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#B8955A] [animation-delay:120ms]" />
@@ -374,14 +374,14 @@ export default function FloatingContact() {
           </div>
 
           {/* Quick Chips */}
-          <div className="border-t border-[#E4E1D8] bg-white px-3 py-2">
+          <div className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3 py-2">
             <div className="flex gap-1.5 overflow-x-auto pb-0.5">
               {quickChips.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => sendMessage(chip)}
-                  className="shrink-0 rounded-full border border-[#E4E1D8] bg-[#F7F5EF] px-3 py-1 text-[11px] font-medium text-[#084C2B] transition-colors hover:border-[#B8955A] hover:bg-white"
+                  className="shrink-0 rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] px-3 py-1 text-[11px] font-medium text-[#084C2B] dark:text-[#E7EFE9] transition-colors hover:border-[#B8955A] hover:bg-white dark:hover:bg-[#19251E]"
                 >
                   {chip}
                 </button>
@@ -390,14 +390,14 @@ export default function FloatingContact() {
           </div>
 
           {/* Input + WhatsApp CTA */}
-          <div className="border-t border-[#E4E1D8] bg-[#F7F5EF]/80 p-3">
+          <div className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF]/80 dark:bg-[#111A15]/80 p-3">
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your question..."
-                className="flex-1 rounded-full border border-[#E4E1D8] bg-white px-4 py-2 text-xs text-[#202923] outline-none transition-colors focus:border-[#B8955A] sm:text-sm"
+                className="flex-1 rounded-full border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2 text-xs text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A] sm:text-sm"
               />
               <button
                 type="submit"
@@ -421,7 +421,7 @@ export default function FloatingContact() {
 
               <a
                 href="/contact"
-                className="flex items-center justify-center gap-1 rounded-full border border-[#084C2B]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#084C2B] transition-colors hover:border-[#B8955A]"
+                className="flex items-center justify-center gap-1 rounded-full border border-[#084C2B]/25 dark:border-[#3F7354]/25 bg-white dark:bg-[#19251E] px-3 py-1.5 text-xs font-semibold text-[#084C2B] dark:text-[#E7EFE9] transition-colors hover:border-[#B8955A]"
               >
                 <Phone size={12} />
                 <span>Contact</span>

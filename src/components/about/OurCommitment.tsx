@@ -38,7 +38,7 @@ export default function OurCommitment() {
             <span className="h-[1px] w-7 bg-[#B8955A]/70" />
           </div>
 
-          <h2 className="font-heading text-3xl font-semibold text-[#084C2B] sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9] sm:text-4xl">
             A Comfortable Stay Matters
           </h2>
 
@@ -56,7 +56,7 @@ export default function OurCommitment() {
             return (
               <div
                 key={item.title}
-                className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#B8955A]/60 hover:shadow-xl sm:p-8"
+                className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#B8955A]/60 hover:shadow-xl sm:p-8"
               >
                 {/* Top Gold Accent Bar on Hover */}
                 <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#B8955A] transition-transform duration-300 group-hover:scale-x-100" />
@@ -67,11 +67,11 @@ export default function OurCommitment() {
                 </span>
 
                 {/* Icon Container */}
-                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E4E1D8] bg-[#F7F5EF] text-[#084C2B] transition-all duration-300 group-hover:border-[#084C2B] group-hover:bg-[#084C2B] group-hover:text-[#E2C18C]">
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] text-[#084C2B] dark:text-[#E7EFE9] transition-all duration-300 group-hover:border-[#084C2B] dark:group-hover:border-[#3F7354] group-hover:bg-[#084C2B] group-hover:text-[#E2C18C]">
                   <Icon size={24} strokeWidth={1.7} />
                 </div>
 
-                <h3 className="font-heading text-2xl font-semibold text-[#084C2B]">
+                <h3 className="font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
                   {item.title}
                 </h3>
 

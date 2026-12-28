@@ -14,14 +14,14 @@ export default function HomePageEditor() {
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       {/* Clean Tab Switcher Only (No Duplicate Heading) */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#E4E1D8] pb-4">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E4E1D8] dark:border-[#34453A] pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("HERO")}
           className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 font-sans text-xs font-semibold transition-all duration-300 ${
             activeTab === "HERO"
               ? "bg-[#084C2B] text-white shadow-sm"
-              : "border border-[#E4E1D8] bg-white text-[#202923] hover:border-[#B8955A] hover:text-[#084C2B]"
+              : "border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] text-[#202923] dark:text-[#F1F0E8] hover:border-[#B8955A] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
           }`}
         >
           <Sparkles size={14} />
@@ -34,7 +34,7 @@ export default function HomePageEditor() {
           className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 font-sans text-xs font-semibold transition-all duration-300 ${
             activeTab === "ABOUT"
               ? "bg-[#084C2B] text-white shadow-sm"
-              : "border border-[#E4E1D8] bg-white text-[#202923] hover:border-[#B8955A] hover:text-[#084C2B]"
+              : "border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] text-[#202923] dark:text-[#F1F0E8] hover:border-[#B8955A] hover:text-[#084C2B] dark:hover:text-[#E7EFE9]"
           }`}
         >
           <Info size={14} />

@@ -55,7 +55,7 @@ export default function HighlightsSection() {
           <p className="mb-2 font-sans text-xs font-bold uppercase tracking-[0.28em] text-accent">
             Why Stay With Us
           </p>
-          <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
             Comfort &amp; Essential Facilities
           </h2>
           <div className="mx-auto mt-3 h-[2px] w-16 rounded-full bg-accent" />
@@ -70,12 +70,12 @@ export default function HighlightsSection() {
                 key={item.title}
                 className="group flex items-start gap-4 rounded-xl border border-border bg-background p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:text-[#80C99A] transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                   <Icon size={20} />
                 </div>
 
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-primary">
+                  <h3 className="font-heading text-lg font-semibold text-primary dark:text-[#80C99A]">
                     {item.title}
                   </h3>
                   <p className="mt-1 font-sans text-sm leading-6 text-muted">

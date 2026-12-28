@@ -73,7 +73,7 @@ export default async function AboutSection() {
             About Hotel Hiland
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold leading-tight text-primary sm:text-4xl lg:text-[42px]">
+          <h2 className="font-heading text-3xl font-semibold leading-tight text-primary dark:text-[#80C99A] sm:text-4xl lg:text-[42px]">
             {about.title}
           </h2>
 
@@ -105,7 +105,7 @@ export default async function AboutSection() {
 
           <Link
             href="/about"
-            className="group mt-7 inline-flex items-center gap-2.5 border-b-2 border-accent pb-1.5 font-sans text-sm font-semibold text-primary transition-colors hover:text-accent"
+            className="group mt-7 inline-flex items-center gap-2.5 border-b-2 border-accent pb-1.5 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
           >
             <span>Discover More</span>
 

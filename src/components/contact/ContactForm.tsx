@@ -105,7 +105,7 @@ export default function ContactForm() {
   }
 
   return (
-    <section className="border-t border-[#E4E1D8] bg-white px-6 py-12 md:py-16 lg:px-8">
+    <section className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
 
         {/* LEFT: Editorial Intro */}
@@ -117,7 +117,7 @@ export default function ContactForm() {
             </p>
           </div>
 
-          <h2 className="font-heading text-3xl font-semibold leading-tight text-[#084C2B] sm:text-4xl lg:text-[42px]">
+          <h2 className="font-heading text-3xl font-semibold leading-tight text-[#084C2B] dark:text-[#E7EFE9] sm:text-4xl lg:text-[42px]">
             Let&rsquo;s Talk About Your Stay
           </h2>
 
@@ -126,11 +126,11 @@ export default function ContactForm() {
             rooms? Fill out the form and share your enquiry with our team.
           </p>
 
-          <ul className="mt-6 space-y-3 border-t border-[#E4E1D8] pt-5">
+          <ul className="mt-6 space-y-3 border-t border-[#E4E1D8] dark:border-[#34453A] pt-5">
             {highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2.5 font-sans text-sm font-medium text-[#202923]"
+                className="flex items-center gap-2.5 font-sans text-sm font-medium text-[#202923] dark:text-[#F1F0E8]"
               >
                 <CheckCircle2
                   size={16}
@@ -147,7 +147,7 @@ export default function ContactForm() {
         {/* RIGHT: Contact Form */}
         <form
           onSubmit={handleSubmit}
-          className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-[#F7F5EF] p-6 shadow-sm sm:p-8 lg:col-span-7"
+          className="relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#F7F5EF] dark:bg-[#111A15] p-6 shadow-sm sm:p-8 lg:col-span-7"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-[#B8955A]" />
 
@@ -155,7 +155,7 @@ export default function ContactForm() {
             <div>
               <label
                 htmlFor="name"
-                className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+                className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
               >
                 Full Name
               </label>
@@ -169,14 +169,14 @@ export default function ContactForm() {
                 placeholder="Enter your full name"
                 maxLength={100}
                 required
-                className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none transition-colors focus:border-[#B8955A]"
+                className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="phone"
-                className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+                className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
               >
                 Phone Number
               </label>
@@ -190,7 +190,7 @@ export default function ContactForm() {
                 placeholder="Enter your phone number"
                 maxLength={20}
                 required
-                className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none transition-colors focus:border-[#B8955A]"
+                className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A]"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function ContactForm() {
           <div className="mt-4">
             <label
               htmlFor="email"
-              className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+              className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
             >
               Email Address
             </label>
@@ -212,14 +212,14 @@ export default function ContactForm() {
               placeholder="Enter your email"
               maxLength={254}
               required
-              className="w-full rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none transition-colors focus:border-[#B8955A]"
+              className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A]"
             />
           </div>
 
           <div className="mt-4">
             <label
               htmlFor="message"
-              className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B]"
+              className="mb-1.5 block font-sans text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]"
             >
               Your Message
             </label>
@@ -233,7 +233,7 @@ export default function ContactForm() {
               rows={4}
               maxLength={3000}
               required
-              className="w-full resize-none rounded-xl border border-[#E4E1D8] bg-white px-4 py-2.5 font-sans text-sm text-[#202923] outline-none transition-colors focus:border-[#B8955A]"
+              className="w-full resize-none rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 font-sans text-sm text-[#202923] dark:text-[#F1F0E8] outline-none transition-colors focus:border-[#B8955A]"
             />
           </div>
 
@@ -241,7 +241,7 @@ export default function ContactForm() {
           {success && (
             <div
               role="status"
-              className="mt-4 rounded-xl border border-green-200 bg-green-50 p-3 text-sm leading-6 text-green-800"
+              className="mt-4 rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950 p-3 text-sm leading-6 text-green-800 dark:text-green-300"
             >
               {success}
             </div>
@@ -251,7 +251,7 @@ export default function ContactForm() {
           {error && (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-700"
+              className="mt-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-3 text-sm leading-6 text-red-700 dark:text-red-300"
             >
               {error}
             </div>

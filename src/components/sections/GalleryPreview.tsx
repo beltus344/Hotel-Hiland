@@ -91,7 +91,7 @@ export default async function GalleryPreview() {
               Our Gallery
             </p>
 
-            <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
               A Glimpse of Hotel Hiland
             </h2>
 
@@ -103,7 +103,7 @@ export default async function GalleryPreview() {
 
           <Link
             href="/gallery"
-            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary transition-colors hover:text-accent"
+            className="group inline-flex shrink-0 items-center gap-2 border-b-2 border-accent pb-1 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
           >
             <span>View Full Gallery</span>
             <ArrowRight
@@ -147,7 +147,7 @@ export default async function GalleryPreview() {
             ))}
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-border bg-white py-10 text-center text-sm text-muted">
+          <p className="rounded-2xl border border-dashed border-border bg-white dark:bg-[#19251E] py-10 text-center text-sm text-muted">
             Gallery images will be available soon.
           </p>
         )}

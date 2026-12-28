@@ -37,8 +37,8 @@ export default function FaqAccordion() {
         return (
           <div key={faq.id} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-accent/60 bg-background shadow-sm" : "border-border bg-background hover:border-accent/40"}`}>
             <button type="button" onClick={() => setOpenId(isOpen ? null : faq.id)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
-              <span className="flex items-center gap-3 font-sans text-sm font-semibold text-primary sm:text-base"><CircleHelp size={17} className="shrink-0 text-accent" />{faq.question}</span>
-              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${isOpen ? "bg-primary text-white" : "bg-primary/10 text-primary"}`}>
+              <span className="flex items-center gap-3 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] sm:text-base"><CircleHelp size={17} className="shrink-0 text-accent" />{faq.question}</span>
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${isOpen ? "bg-primary text-white" : "bg-primary/10 text-primary dark:text-[#80C99A]"}`}>
                 <ChevronDown size={16} className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
               </span>
             </button>

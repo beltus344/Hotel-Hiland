@@ -3,7 +3,7 @@ export default function AdminSectionPage({ title }: { title: string }) {
     <section aria-labelledby="admin-section-title">
       <h2
         id="admin-section-title"
-        className="font-heading text-3xl font-semibold text-[#084C2B]"
+        className="font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]"
       >
         {title}
       </h2>

@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
             The Hotel Hiland Experience
           </p>
 
-          <h2 className="font-heading text-3xl font-semibold text-primary sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
             Why Choose Hotel Hiland?
           </h2>
 
@@ -65,11 +65,11 @@ export default function WhyChooseUs() {
                 key={feature.title}
                 className="group rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lg"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-[#80C99A] transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                   <Icon size={22} strokeWidth={1.8} />
                 </div>
 
-                <h3 className="font-heading text-xl font-semibold text-primary">
+                <h3 className="font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
                   {feature.title}
                 </h3>
 

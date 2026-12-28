@@ -111,7 +111,7 @@ export default function DashboardManager() {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-center gap-2.5 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-sm text-red-700 dark:text-red-300"
         >
           <AlertCircle size={17} className="shrink-0" />
           <span className="flex-1 break-words">{error}</span>
@@ -119,7 +119,7 @@ export default function DashboardManager() {
             type="button"
             aria-label="Dismiss error"
             onClick={() => setError("")}
-            className="rounded-lg p-1 text-red-600 transition hover:bg-red-100"
+            className="rounded-lg p-1 text-red-600 dark:text-red-400 transition hover:bg-red-100 dark:hover:bg-red-900"
           >
             <X size={15} />
           </button>

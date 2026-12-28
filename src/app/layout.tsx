@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import FloatingContact from "@/components/layout/FloatingContact";
+
+
 
 // Heading Font: Cormorant Garamond
 const cormorant = Cormorant_Garamond({
@@ -50,7 +53,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <Script id="hiland-theme-init" strategy="beforeInteractive">
+        {`try { document.documentElement.classList.toggle("dark", localStorage.getItem("hiland-theme") === "dark"); } catch { document.documentElement.classList.remove("dark"); }`}
+      </Script>
       <body className="pb-16 md:pb-0">
         <Suspense fallback={null}>
           <Header />
