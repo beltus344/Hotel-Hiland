@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 interface AboutForm {
@@ -270,9 +271,12 @@ export default function AboutEditor() {
             />
 
             {(imagePreview || form.image) && (
-              <img
+              <Image
                 src={imagePreview || form.image}
                 alt="About preview"
+                width={640}
+                height={160}
+                unoptimized={Boolean(imagePreview)}
                 className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
               />
             )}

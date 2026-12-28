@@ -48,9 +48,15 @@ export default function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
   const currentPage = getPageName(pathname);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPathname, setMenuPathname] = useState(pathname);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
+
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setMenuOpen(false);
+  }
 
   // Outside click & Escape press par dropdown close karo
   useEffect(() => {
@@ -74,11 +80,6 @@ export default function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
-
-  // Route change par dropdown close karo
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   async function handleLogout() {
     if (isLoggingOut) return;

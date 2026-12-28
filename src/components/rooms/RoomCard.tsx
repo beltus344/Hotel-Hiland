@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 
 import {
   ArrowRight,
@@ -30,9 +31,12 @@ export default function RoomCard({ room }: RoomCardProps) {
       <div className="relative h-60 overflow-hidden bg-[#F7F5EF]">
         {image ? (
           <>
-            <img
+            <Image
               src={image}
               alt={`Hotel Hiland Room ${room.room_number}`}
+              width={640}
+              height={240}
+              sizes="(max-width: 768px) 100vw, 33vw"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
 

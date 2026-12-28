@@ -187,15 +187,6 @@ export default function BookingsManager() {
         setError("");
     }
 
-    // Check unsaved changes
-    function hasChanges(booking: Booking, draft: BookingDraft) {
-        return (
-            draft.status !== booking.status ||
-            draft.roomId !== (booking.room_id ?? "") ||
-            draft.adminNotes !== (booking.admin_notes ?? "")
-        );
-    }
-
     // Save booking changes
     async function saveBookingUpdate(
         booking: Booking,

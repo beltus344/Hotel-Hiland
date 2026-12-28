@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import {
   useEffect,
   useRef,
@@ -593,9 +594,11 @@ export default function RoomEditForm({
                   key={`${url}-${index}`}
                   className="group relative overflow-hidden rounded-xl border border-[#E4E1D8] bg-white"
                 >
-                  <img
+                  <Image
                     src={url}
                     alt={`Existing room photo ${index + 1}`}
+                    width={448}
+                    height={112}
                     className="h-28 w-full object-cover"
                   />
 
@@ -627,9 +630,12 @@ export default function RoomEditForm({
                   key={image.preview}
                   className="group relative overflow-hidden rounded-xl border border-[#E4E1D8] bg-white"
                 >
-                  <img
+                  <Image
                     src={image.preview}
                     alt={`New room photo ${index + 1}`}
+                    width={448}
+                    height={112}
+                    unoptimized
                     className="h-28 w-full object-cover"
                   />
 

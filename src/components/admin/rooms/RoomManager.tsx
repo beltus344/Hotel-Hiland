@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
@@ -454,9 +455,11 @@ export default function RoomManager() {
                         <div className="flex items-center gap-3">
                           <div className="flex h-11 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E4E1D8] bg-[#F7F5EF] text-[#B8955A]">
                             {coverImage ? (
-                              <img
+                              <Image
                                 src={coverImage}
                                 alt={`Room ${room.room_number}`}
+                                width={56}
+                                height={44}
                                 className="h-full w-full object-cover"
                               />
                             ) : (

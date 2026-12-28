@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   X,
@@ -528,9 +529,11 @@ export default function BookingModal({ onClose }: BookingModalProps) {
                                     aria-label={`View room ${room.room_number} photo`}
                                     className="absolute inset-0 h-full w-full"
                                   >
-                                    <img
+                                    <Image
                                       src={roomImage}
                                       alt={`Hotel room ${room.room_number}`}
+                                      width={176}
+                                      height={192}
                                       className="h-full w-full object-cover"
                                       onError={(event) => {
                                         event.currentTarget.style.display = "none";
@@ -739,9 +742,12 @@ export default function BookingModal({ onClose }: BookingModalProps) {
             <X size={22} />
           </button>
 
-          <img
+          <Image
             src={previewImage}
             alt="Hotel room preview"
+            width={1200}
+            height={800}
+            style={{ width: "auto", height: "auto" }}
             className="max-h-[85vh] max-w-full rounded-xl object-contain"
           />
         </div>

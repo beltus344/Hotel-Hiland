@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import {
   ChevronLeft,
@@ -76,9 +77,12 @@ export default function RoomGallery({
       <div className="space-y-3.5">
         {/* Main Image Frame */}
         <div className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] bg-[#1A211C] shadow-md">
-          <img
+          <Image
             src={validImages[selectedImage]}
             alt={`Hotel Hiland Room ${roomNumber} - Photo ${selectedImage + 1}`}
+            width={1200}
+            height={480}
+            sizes="(max-width: 640px) 100vw, 1200px"
             onClick={() => setIsLightboxOpen(true)}
             className="h-[350px] w-full cursor-zoom-in object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-[480px]"
           />
@@ -153,9 +157,11 @@ export default function RoomGallery({
                       : "border-[#E4E1D8] opacity-70 hover:border-[#B8955A]/70 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <Image
                     src={image}
                     alt={`Room ${roomNumber} thumbnail ${index + 1}`}
+                    fill
+                    sizes="(max-width: 640px) 96px, 112px"
                     className={`h-full w-full object-cover transition-transform duration-300 ${
                       isActive ? "scale-105" : ""
                     }`}
@@ -206,9 +212,12 @@ export default function RoomGallery({
           )}
 
           {/* Large Image */}
-          <img
+          <Image
             src={validImages[selectedImage]}
             alt={`Hotel Hiland Room ${roomNumber} full view`}
+            width={1200}
+            height={800}
+            style={{ width: "auto", height: "auto" }}
             className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
           />
 

@@ -38,23 +38,7 @@ export default function GalleryImage({
   fill,
   quality,
 }: GalleryImageProps) {
-  if (isPublicSupabaseImage(src)) {
-    return (
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={loading ?? (preload ? "eager" : "lazy")}
-        decoding="async"
-        fetchPriority={preload ? "high" : undefined}
-        sizes={sizes}
-        className={
-          fill ? `absolute inset-0 h-full w-full ${className}` : className
-        }
-      />
-    );
-  }
+  const isPublicStorageImage = isPublicSupabaseImage(src);
 
   return (
     <Image
@@ -62,11 +46,20 @@ export default function GalleryImage({
       alt={alt}
       {...(!fill ? { width, height } : {})}
       sizes={sizes}
-      loading={loading}
-      preload={preload}
+      loading={
+        isPublicStorageImage
+          ? loading ?? (preload ? "eager" : "lazy")
+          : loading
+      }
+      fetchPriority={isPublicStorageImage && preload ? "high" : undefined}
+      preload={isPublicStorageImage ? undefined : preload}
       fill={fill}
       quality={quality}
-      className={className}
+      className={
+        isPublicStorageImage && fill
+          ? `absolute inset-0 h-full w-full ${className}`
+          : className
+      }
     />
   );
 }

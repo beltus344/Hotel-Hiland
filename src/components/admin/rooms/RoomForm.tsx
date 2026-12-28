@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   useEffect,
   useRef,
@@ -608,9 +609,12 @@ export default function RoomForm({
                 key={image.preview}
                 className="group relative overflow-hidden rounded-xl border border-[#E4E1D8] bg-white shadow-sm"
               >
-                <img
+                <Image
                   src={image.preview}
                   alt={`Room preview ${index + 1}`}
+                  width={448}
+                  height={112}
+                  unoptimized
                   className="h-28 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
 

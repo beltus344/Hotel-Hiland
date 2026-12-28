@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 interface HeroForm {
@@ -290,17 +291,22 @@ export default function HeroEditor() {
             />
 
             {imagePreview && (
-              <img
+              <Image
                 src={imagePreview}
                 alt="Hero preview"
+                width={640}
+                height={160}
+                unoptimized
                 className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
               />
             )}
 
             {!imagePreview && form.backgroundImage && (
-              <img
+              <Image
                 src={form.backgroundImage}
                 alt="Current hero background"
+                width={640}
+                height={160}
                 className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] object-cover"
               />
             )}
