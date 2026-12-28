@@ -33,35 +33,45 @@ export default function GalleryManager() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    loadGallery();
-  }, []);
+    let active = true;
 
-  async function loadGallery() {
-    setLoading(true);
+    async function fetchInitialGallery() {
+      try {
+        const { data, error } = await supabase
+          .from("home_page_content")
+          .select("content")
+          .eq("id", "home")
+          .maybeSingle();
 
-    const { data, error } = await supabase
-      .from("home_page_content")
-      .select("content")
-      .eq("id", "home")
-      .maybeSingle();
+        if (!active) return;
+        if (error) {
+          alert(error.message);
+          return;
+        }
 
-    if (error) {
-      alert(error.message);
-      setLoading(false);
-      return;
+        const gallery = Array.isArray(data?.content?.gallery)
+          ? data.content.gallery
+          : [];
+
+        setImages(gallery);
+        setOriginalImages(gallery);
+        if (gallery.length > 0) {
+          setSelectedId(gallery[0].id);
+        }
+      } catch (error) {
+        if (active) {
+          alert(error instanceof Error ? error.message : "Unable to load gallery.");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
-    const gallery = Array.isArray(data?.content?.gallery)
-      ? data.content.gallery
-      : [];
-
-    setImages(gallery);
-    setOriginalImages(gallery);
-    if (gallery.length > 0) {
-      setSelectedId(gallery[0].id);
-    }
-    setLoading(false);
-  }
+    void fetchInitialGallery();
+    return () => {
+      active = false;
+    };
+  }, [supabase]);
 
   async function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];

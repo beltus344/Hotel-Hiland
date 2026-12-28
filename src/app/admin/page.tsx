@@ -1,5 +1,5 @@
-import AdminDashboard from "@/components/admin/dashboard/DashboardStats";
+import DashboardManager from "@/components/admin/dashboard/DashboardManager";
 
 export default function AdminDashboardPage() {
-  return <AdminDashboard />;
+  return <DashboardManager />;
 }

@@ -65,8 +65,30 @@ export default function RoomManager() {
   }, []);
 
   useEffect(() => {
-    void loadRooms();
-  }, [loadRooms]);
+    let active = true;
+
+    async function fetchInitialRooms() {
+      try {
+        const data = await getAllRooms();
+        if (!active) return;
+        setRooms(data);
+        setError("");
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load rooms."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void fetchInitialRooms();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleStatusChange(room: Room) {
     try {

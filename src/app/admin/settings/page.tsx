@@ -1,5 +1,5 @@
-import AdminSectionPage from "@/components/admin/layout/AdminSectionPage";
+import SettingsManager from "@/components/admin/settings/SettingsManager";
 
 export default function SettingsPage() {
-  return <AdminSectionPage title="Settings" />;
+  return <SettingsManager />;
 }

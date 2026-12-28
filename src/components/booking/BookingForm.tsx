@@ -1,20 +1,87 @@
 
 "use client";
 
-import { useState } from "react";
-import { CalendarDays, Users, BedDouble } from "lucide-react";
+import { useRef, useState } from "react";
+import { CalendarDays, CheckCircle2, Users, BedDouble } from "lucide-react";
+import { submitBookingRequest } from "@/services/booking.service";
 
 export default function BookingForm() {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [adults, setAdults] = useState("2");
   const [children, setChildren] = useState("0");
-  const [selectedRoom, setSelectedRoom] = useState("");
+  const [selectedRoom] = useState("");
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [request, setRequest] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [bookingId, setBookingId] = useState<string | null>(null);
+  const submissionInProgressRef = useRef(false);
+
+  async function handleSubmitBooking() {
+    if (submissionInProgressRef.current || bookingId) return;
+    setSubmitError("");
+    if (!name.trim()) {
+      setSubmitError("Please enter your full name.");
+      return;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (!phone.trim() || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setSubmitError("Please enter a valid mobile number.");
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setSubmitError("Please enter a valid email address.");
+      return;
+    }
+
+    const today = new Date();
+    const todayString = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+    if (!checkIn || !checkOut || checkIn < todayString || checkOut <= checkIn) {
+      setSubmitError("Please select valid check-in and check-out dates.");
+      return;
+    }
+
+    await submitBookingOnce();
+  }
+
+  async function submitBookingOnce(): Promise<boolean> {
+    if (submissionInProgressRef.current || bookingId) return false;
+    submissionInProgressRef.current = true;
+    setIsSubmitting(true);
+    setSubmitError("");
+    try {
+      const id = await submitBookingRequest({
+        customerName: name.trim(),
+        customerPhone: phone.trim(),
+        customerEmail: email.trim(),
+        checkIn,
+        checkOut,
+        adults: Number(adults),
+        children: Number(children),
+        roomId: selectedRoom || null,
+        specialRequest: request.trim(),
+      });
+      setBookingId(id);
+      return true;
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to submit your booking request. Please try again.");
+      return false;
+    } finally {
+      submissionInProgressRef.current = false;
+      setIsSubmitting(false);
+    }
+  }
+
+  if (bookingId) {
+    const reference = `HH-${bookingId.slice(0, 8).toUpperCase()}`;
+    return <section className="flex min-h-screen items-center justify-center bg-[#F7F5EF] px-4 py-12"><div className="w-full max-w-lg rounded-2xl border border-[#E4E1D8] bg-white p-8 text-center shadow-sm"><CheckCircle2 size={38} className="mx-auto text-[#0B6E3D]" /><h1 className="mt-4 font-heading text-3xl font-semibold text-[#084C2B]">Request Submitted!</h1><p className="mt-2 text-sm text-[#68736B]">Thank you for choosing Hotel Hiland. Our team will contact you shortly.</p><div className="mt-5 rounded-xl bg-[#F7F5EF] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-[#68736B]">Booking Reference</p><p className="mt-1 font-mono text-lg font-bold text-[#084C2B]">{reference}</p></div></div></section>;
+  }
 
   return (
     <section className="min-h-screen bg-[#F7F5EF] px-4 py-12 sm:px-6">
@@ -177,11 +244,15 @@ export default function BookingForm() {
             </div>
           </div>
 
+          {submitError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
+
           <button
             type="button"
+            onClick={handleSubmitBooking}
+            disabled={isSubmitting}
             className="w-full rounded-full bg-[#084C2B] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#B8955A]"
           >
-            Submit Booking Request
+            {isSubmitting ? "Submitting Request..." : "Submit Booking Request"}
           </button>
 
           <p className="text-center text-xs text-[#68736B]">

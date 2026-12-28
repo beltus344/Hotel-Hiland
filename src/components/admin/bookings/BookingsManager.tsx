@@ -41,12 +41,30 @@ export default function BookingsManager() {
     const [today, setToday] = useState("");
 
     useEffect(() => {
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, "0");
-        const day = String(now.getDate()).padStart(2, "0");
+        const timer = window.setTimeout(() => {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            setToday(`${year}-${month}-${day}`);
+        }, 0);
 
-        setToday(`${year}-${month}-${day}`);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    const applyBookingData = useCallback((bookingData: Booking[], roomData: Room[]) => {
+        setBookings(bookingData);
+        setRooms(roomData);
+
+        const initialDrafts: Record<string, BookingDraft> = {};
+        bookingData.forEach((booking) => {
+            initialDrafts[booking.id] = {
+                status: booking.status,
+                roomId: booking.room_id ?? "",
+                adminNotes: booking.admin_notes ?? "",
+            };
+        });
+        setDrafts(initialDrafts);
     }, []);
 
     // Load bookings and rooms
@@ -61,20 +79,7 @@ export default function BookingsManager() {
                 getAllRooms(),
             ]);
 
-            setBookings(bookingData);
-            setRooms(roomData);
-
-            const initialDrafts: Record<string, BookingDraft> = {};
-
-            bookingData.forEach((booking) => {
-                initialDrafts[booking.id] = {
-                    status: booking.status,
-                    roomId: booking.room_id ?? "",
-                    adminNotes: booking.admin_notes ?? "",
-                };
-            });
-
-            setDrafts(initialDrafts);
+            applyBookingData(bookingData, roomData);
         } catch (err) {
             setError(
                 err instanceof Error ? err.message : "Unable to load bookings."
@@ -82,11 +87,36 @@ export default function BookingsManager() {
         } finally {
             if (showLoader) setLoading(false);
         }
-    }, []);
+    }, [applyBookingData]);
 
     useEffect(() => {
-        void loadBookings();
-    }, [loadBookings]);
+        let active = true;
+
+        async function fetchInitialBookings() {
+            try {
+                const [bookingData, roomData] = await Promise.all([
+                    getAllBookings(),
+                    getAllRooms(),
+                ]);
+                if (!active) return;
+                applyBookingData(bookingData, roomData);
+                setError("");
+            } catch (err) {
+                if (active) {
+                    setError(
+                        err instanceof Error ? err.message : "Unable to load bookings."
+                    );
+                }
+            } finally {
+                if (active) setLoading(false);
+            }
+        }
+
+        void fetchInitialBookings();
+        return () => {
+            active = false;
+        };
+    }, [applyBookingData]);
 
     // Room lookup
     const roomMap = useMemo(

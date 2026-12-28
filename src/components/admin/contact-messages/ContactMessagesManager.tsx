@@ -43,8 +43,30 @@ export default function ContactMessagesManager() {
   }, []);
 
   useEffect(() => {
-    void loadMessages();
-  }, [loadMessages]);
+    let active = true;
+
+    async function fetchInitialMessages() {
+      try {
+        const data = await getContactMessages();
+        if (!active) return;
+        setMessages(data);
+        setError("");
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load messages."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void fetchInitialMessages();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleReadStatus(message: ContactMessage) {
     try {

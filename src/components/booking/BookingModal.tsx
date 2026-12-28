@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   X,
   CalendarDays,
@@ -50,6 +50,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
   const [submitError, setSubmitError] = useState("");
   const [bookingId, setBookingId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const submissionInProgressRef = useRef(false);
 
   const today = new Date();
   const todayString = [
@@ -145,6 +146,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
   }
 
   async function handleSubmitBooking() {
+    if (submissionInProgressRef.current || bookingId) return;
     setSubmitError("");
 
     if (!name.trim()) {
@@ -153,7 +155,6 @@ export default function BookingModal({ onClose }: BookingModalProps) {
     }
 
     const phoneDigits = phone.replace(/\D/g, "");
-
     if (!phone.trim() || phoneDigits.length < 7 || phoneDigits.length > 15) {
       setSubmitError("Please enter a valid mobile number.");
       return;
@@ -164,13 +165,19 @@ export default function BookingModal({ onClose }: BookingModalProps) {
       return;
     }
 
-    if (!checkIn || !checkOut || checkOut <= checkIn) {
+    if (!checkIn || !checkOut || checkIn < todayString || checkOut <= checkIn) {
       setSubmitError("Please select valid check-in and check-out dates.");
       return;
     }
 
-    setIsSubmitting(true);
+    await submitBookingOnce();
+  }
 
+  async function submitBookingOnce(): Promise<boolean> {
+    if (submissionInProgressRef.current || bookingId) return false;
+    submissionInProgressRef.current = true;
+    setIsSubmitting(true);
+    setSubmitError("");
     try {
       const id = await submitBookingRequest({
         customerName: name.trim(),
@@ -185,15 +192,27 @@ export default function BookingModal({ onClose }: BookingModalProps) {
       });
 
       setBookingId(id);
+      return true;
     } catch (error) {
       setSubmitError(
         error instanceof Error
           ? error.message
           : "Unable to submit your booking request. Please try again."
       );
+      return false;
     } finally {
+      submissionInProgressRef.current = false;
       setIsSubmitting(false);
     }
+  }
+
+  function getBookingWhatsAppUrl() {
+    const message = `Hello Hotel Hiland, I just submitted a booking request.\nRef: ${shortRef}\nName: ${name}\nDates: ${checkIn} to ${checkOut}${
+      selectedRoom
+        ? `\nRoom: #${selectedRoom.room_number} (${selectedRoom.category === "AC" ? "AC" : "Non-AC"})`
+        : ""
+    }`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
   return (
@@ -340,15 +359,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
               {/* Action Buttons */}
               <div className="mt-7 flex w-full max-w-sm flex-col gap-2.5 sm:flex-row sm:justify-center">
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    `Hello Hotel Hiland, I just submitted a booking request.\nRef: ${shortRef}\nName: ${name}\nDates: ${checkIn} to ${checkOut}${
-                      selectedRoom
-                        ? `\nRoom: #${selectedRoom.room_number} (${
-                            selectedRoom.category === "AC" ? "AC" : "Non-AC"
-                          })`
-                        : ""
-                    }`
-                  )}`}
+                  href={getBookingWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center rounded-full bg-[#084C2B] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B6E3D]"

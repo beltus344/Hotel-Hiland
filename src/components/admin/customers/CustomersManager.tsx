@@ -37,8 +37,32 @@ export default function CustomersManager() {
   }, []);
 
   useEffect(() => {
-    void loadCustomers();
-  }, [loadCustomers]);
+    let active = true;
+
+    async function fetchInitialCustomers() {
+      try {
+        const data = await getAllBookings();
+        if (!active) return;
+        setBookings(data);
+        setError("");
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load customers."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void fetchInitialCustomers();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Create unique customer records using phone number
   const customers = useMemo(() => {

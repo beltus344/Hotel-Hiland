@@ -216,6 +216,7 @@ export default function FloatingContact() {
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([initialGreeting]);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const nextMessageIdRef = useRef(2);
 
   useEffect(() => {
     if (isOpen) {
@@ -242,16 +243,17 @@ export default function FloatingContact() {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;
 
-    const now = Date.now();
-    setMessages((prev) => [...prev, { id: now, sender: "user", text: trimmed }]);
+    const userMessageId = nextMessageIdRef.current++;
+    setMessages((prev) => [...prev, { id: userMessageId, sender: "user", text: trimmed }]);
     setInput("");
     setIsTyping(true);
 
     setTimeout(() => {
       const reply = getSmartReply(trimmed);
+      const botMessageId = nextMessageIdRef.current++;
       setMessages((prev) => [
         ...prev,
-        { id: Date.now(), sender: "bot", text: reply },
+        { id: botMessageId, sender: "bot", text: reply },
       ]);
       setIsTyping(false);
     }, 450);
@@ -428,6 +430,7 @@ export default function FloatingContact() {
           </div>
         </div>
       )}
+
     </>
   );
 }

@@ -1,12 +1,19 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Search,
   Bell,
+  ChevronDown,
   ChevronRight,
+  LogOut,
   Menu,
+  Search,
+  Settings,
 } from "lucide-react";
+
+import { createClient } from "@/lib/supabase/client";
 
 interface AdminHeaderProps {
   onOpenSidebar: () => void;
@@ -17,11 +24,8 @@ const pageNames: Record<string, string> = {
   "/admin/home": "Home Page Management",
   "/admin/rooms": "Rooms Management",
   "/admin/gallery": "Gallery Management",
-  "/admin/reviews": "Reviews Management",
   "/admin/contact-messages": "Contact Messages",
   "/admin/faqs": "FAQ Management",
-  "/admin/location": "Location Management",
-  "/admin/policies": "Policies Management",
   "/admin/bookings": "Bookings",
   "/admin/customers": "Customers",
   "/admin/enquiries": "Contact Enquiries",
@@ -38,7 +42,67 @@ function getPageName(pathname: string) {
 
 export default function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const supabase = createClient();
+
   const currentPage = getPageName(pathname);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Outside click & Escape press par dropdown close karo
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenuOpen(false);
+    }
+
+    if (menuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  // Route change par dropdown close karo
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  async function handleLogout() {
+    if (isLoggingOut) return;
+
+    try {
+      setIsLoggingOut(true);
+      setLogoutError("");
+
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+
+      setMenuOpen(false);
+      router.replace("/admin-login");
+      router.refresh();
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error
+          ? error.message
+          : "Unable to logout. Please try again."
+      );
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-[#E4E1D8] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:h-[76px] lg:px-8">
@@ -95,20 +159,84 @@ export default function AdminHeader({ onOpenSidebar }: AdminHeaderProps) {
           <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#B8955A] ring-2 ring-white sm:right-2.5 sm:top-2.5" />
         </button>
 
-        {/* Admin Profile */}
-        <div className="flex items-center gap-2.5 border-l border-[#E4E1D8] pl-2.5 sm:gap-3 sm:pl-3.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#084C2B] font-heading text-base font-semibold text-[#E2C18C] ring-2 ring-[#B8955A]/40 sm:h-10 sm:w-10 sm:text-lg">
-            A
-          </div>
+        {/* Admin Profile Dropdown */}
+        <div
+          ref={menuRef}
+          className="relative border-l border-[#E4E1D8] pl-2.5 sm:pl-3.5"
+        >
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className="flex items-center gap-2.5 rounded-xl py-1 pr-1 transition-colors hover:bg-[#F7F5EF] sm:gap-3 sm:pr-2"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#084C2B] font-heading text-base font-semibold text-[#E2C18C] ring-2 ring-[#B8955A]/40 sm:h-10 sm:w-10 sm:text-lg">
+              A
+            </div>
 
-          <div className="hidden sm:block">
-            <p className="font-sans text-xs font-semibold text-[#084C2B]">
-              Administrator
-            </p>
-            <p className="font-sans text-[11px] text-[#68736B]">
-              Hotel Hiland
-            </p>
-          </div>
+            <div className="hidden text-left sm:block">
+              <p className="font-sans text-xs font-semibold text-[#084C2B]">
+                Administrator
+              </p>
+              <p className="font-sans text-[11px] text-[#68736B]">
+                Hotel Hiland
+              </p>
+            </div>
+
+            <ChevronDown
+              size={14}
+              className={`hidden text-[#68736B] transition-transform duration-200 sm:block ${
+                menuOpen ? "rotate-180 text-[#084C2B]" : ""
+              }`}
+            />
+          </button>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white p-1.5 shadow-lg"
+            >
+              <div className="border-b border-[#E4E1D8] px-3 py-2 sm:hidden">
+                <p className="font-sans text-xs font-semibold text-[#084C2B]">
+                  Administrator
+                </p>
+                <p className="font-sans text-[11px] text-[#68736B]">
+                  Hotel Hiland
+                </p>
+              </div>
+
+              <Link
+                href="/admin/settings"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-sans text-xs font-medium text-[#202923] transition-colors hover:bg-[#F7F5EF] hover:text-[#084C2B]"
+              >
+                <Settings size={15} className="text-[#68736B]" />
+                <span>Settings</span>
+              </Link>
+
+              {logoutError && (
+                <p
+                  role="alert"
+                  className="px-3 py-1.5 text-[11px] leading-4 text-red-600"
+                >
+                  {logoutError}
+                </p>
+              )}
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => void handleLogout()}
+                disabled={isLoggingOut}
+                className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 font-sans text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <LogOut size={15} />
+                <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </header>
