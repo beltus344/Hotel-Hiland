@@ -1,30 +1,34 @@
+"use client";
 
-import type { ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import AdminSidebar from "@/components/admin/layout/AdminSidebar";
 import AdminHeader from "@/components/admin/layout/AdminHeader";
 
-export default function AdminLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  return (
-    <div className="min-h-screen bg-background">
+export default function AdminShell({ children }: { children: ReactNode }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-      {/* Fixed Sidebar */}
-      <AdminSidebar />
+  const handleClose = useCallback(() => {
+    setSidebarOpen(false);
+  }, []);
+
+  const handleOpen = useCallback(() => {
+    setSidebarOpen(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#F7F5EF]">
+      {/* Sidebar */}
+      <AdminSidebar isOpen={sidebarOpen} onClose={handleClose} />
 
       {/* Main Content */}
-      <div className="min-h-screen lg:ml-[260px]">
-
+      <div className="min-h-screen lg:ml-[256px]">
         {/* Header */}
-        <AdminHeader />
+        <AdminHeader onOpenSidebar={handleOpen} />
 
-        {/* Page Content */}
-        <main className="p-6 lg:p-8">
+        {/* Page Content (Compact top padding) */}
+        <main className="px-4 pb-6 pt-3 sm:px-6 sm:pt-4 lg:px-8">
           {children}
         </main>
-
       </div>
     </div>
   );
