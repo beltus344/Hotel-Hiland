@@ -94,7 +94,7 @@ export default async function AboutHero() {
                     {contact.hotel_name}
                   </p>
                   <p className="font-sans text-xs font-medium text-white/95">
-                    Opp. Ruby Hospital, Kolkata
+                    Beside Hotel VIVANTA,Kolkata, Kolkata
                   </p>
                 </div>
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#B8955A]" />
@@ -114,7 +114,7 @@ export default async function AboutHero() {
 
           <div className="flex items-center justify-center gap-2.5 py-3 text-xs font-medium text-white/90">
             <MapPin size={14} className="shrink-0 text-[#E2C18C]" />
-            <span>Opp. Ruby Hospital, Kolkata</span>
+            <span>Beside Hotel VIVANTA,Kolkata, Kolkata</span>
           </div>
 
           <div className="flex items-center justify-center gap-2.5 py-3 text-xs font-medium text-white/90">

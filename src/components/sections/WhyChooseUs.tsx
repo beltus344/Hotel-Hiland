@@ -4,6 +4,7 @@ import {
   Sparkles,
   Headset,
 } from "lucide-react";
+import { connection } from "next/server";
 import { getContactSettings } from "@/lib/contact-settings";
 
 const features = [
@@ -34,7 +35,9 @@ const features = [
 ];
 
 export default async function WhyChooseUs() {
+  await connection();
   const contact = await getContactSettings();
+
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">

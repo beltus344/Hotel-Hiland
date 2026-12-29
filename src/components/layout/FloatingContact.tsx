@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   X,
@@ -12,79 +13,29 @@ import {
 import type { ContactSettings } from "@/types/contact-settings";
 import { toWhatsAppHref } from "@/types/contact-settings";
 
-function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
+function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.78 14.01c-.24.67-1.39 1.28-1.92 1.36-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.57.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.47-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.28.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.28.38-.24.64-.14.26.1 1.66.78 1.94.92.29.14.48.21.55.33.07.12.07.69-.17 1.36Z" />
-    </svg>
-  );
-}
-
-// Clean ChatGPT-style AI Knot Icon
-function ChatbotIcon({ className = "h-7 w-7" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
       className={className}
     >
-      <defs>
-        <linearGradient id="hiland-bot-grad" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#16A34A" />
-          <stop offset="100%" stopColor="#084C2B" />
-        </linearGradient>
-        <linearGradient id="hiland-bot-highlight" x1="32" y1="14" x2="32" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* Antenna */}
-      <rect x="30" y="9" width="4" height="7" rx="2" fill="url(#hiland-bot-grad)" />
-      <circle cx="32" cy="7.5" r="4" fill="#16A34A" />
-      <circle cx="30.8" cy="6.2" r="1.2" fill="#FFFFFF" fillOpacity="0.6" />
-
-      {/* Side Ears */}
-      <rect x="7" y="25" width="6" height="12" rx="3" fill="url(#hiland-bot-grad)" />
-      <rect x="51" y="25" width="6" height="12" rx="3" fill="url(#hiland-bot-grad)" />
-
-      {/* Speech-Bubble Head */}
+      {/* Official WhatsApp Green Circle */}
       <path
-        d="M19 16H45C49.4183 16 53 19.5817 53 24V39C53 43.4183 49.4183 47 45 47H31L22.5 55.2C21.2 56.45 19 55.53 19 53.72V47C14.5817 47 11 43.4183 11 39V24C11 19.5817 14.5817 16 19 16Z"
-        fill="url(#hiland-bot-grad)"
-        stroke="#E2C18C"
-        strokeWidth="1.2"
-        strokeOpacity="0.6"
+        fill="#25D366"
+        d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.614 4.65 1.78 6.674L2.667 29.333l6.828-1.791a13.277 13.277 0 0 0 6.509 1.696h.005c7.363 0 13.336-5.973 13.336-13.334 0-3.563-1.387-6.912-3.906-9.431a13.249 13.249 0 0 0-9.435-3.806Z"
       />
-
-      {/* Subtle Gloss Highlight */}
+      {/* Crisp White Official Outline + Phone Handset */}
       <path
-        d="M19 17.5H45C48.59 17.5 51.5 20.41 51.5 24V27H12.5V24C12.5 20.41 15.41 17.5 19 17.5Z"
-        fill="url(#hiland-bot-highlight)"
-      />
-
-      {/* Eyes */}
-      <circle cx="24.5" cy="29.5" r="3.2" fill="#FFFFFF" />
-      <circle cx="39.5" cy="29.5" r="3.2" fill="#FFFFFF" />
-
-      {/* Smile */}
-      <path
-        d="M23.5 36.5C25.5 40.5 38.5 40.5 40.5 36.5"
-        stroke="#FFFFFF"
-        strokeWidth="3.2"
-        strokeLinecap="round"
+        fill="#FFFFFF"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M16.004 4.918c6.122 0 11.084 4.962 11.084 11.086 0 6.121-4.962 11.082-11.084 11.082h-.004a11.03 11.03 0 0 1-5.635-1.542l-.404-.24-4.187 1.098 1.117-4.082-.263-.419a11.03 11.03 0 0 1-1.707-5.897c0-6.124 4.963-11.086 11.083-11.086Zm-3.179 5.565c-.245-.544-.503-.555-.736-.565-.19-.008-.408-.008-.626-.008s-.572.082-.872.409c-.3.327-1.145 1.118-1.145 2.726 0 1.608 1.172 3.162 1.335 3.38.164.218 2.263 3.627 5.588 4.938 2.764 1.09 3.326.873 3.926.818.6-.054 1.935-.791 2.208-1.554.273-.763.273-1.418.191-1.554-.082-.136-.3-.218-.627-.382-.327-.164-1.935-.954-2.235-1.063-.3-.109-.518-.164-.736.164-.218.327-.845 1.063-1.036 1.281-.19.218-.381.245-.708.082-.327-.164-1.381-.509-2.63-1.622-.972-.867-1.628-1.937-1.819-2.264-.19-.327-.02-.504.143-.667.147-.146.327-.382.49-.573.164-.19.218-.327.327-.545.11-.218.055-.409-.027-.573-.082-.163-.718-1.78-1.008-2.426Z"
       />
     </svg>
   );
 }
-
-
 
 interface ChatMessage {
   id: number;
@@ -282,43 +233,69 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
     <>
       {/* Floating Buttons (above mobile bottom nav) */}
       <div className="fixed bottom-20 right-4 z-50 flex flex-col items-center gap-2.5 md:bottom-5 md:right-5 md:gap-3">
-        {/* WhatsApp */}
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Contact ${contactSettings.hotel_name} on WhatsApp`}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
-        >
-          <WhatsAppIcon className="h-6 w-6" />
-        </a>
+        {/* WhatsApp (Official Original Icon) */}
+        {!isOpen && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Contact ${contactSettings.hotel_name} on WhatsApp`}
+            className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_6px_18px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-105 hover:shadow-[0_8px_24px_rgba(37,211,102,0.6)] md:h-14 md:w-14"
+          >
+            <WhatsAppIcon className="h-full w-full" />
+          </a>
+        )}
 
-        {/* AI Assistant Toggle (ChatGPT-style Icon) */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
+        {/* AI Assistant Toggle (Sharp Round Portrait Avatar) */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close chatbot" : `Open ${contactSettings.hotel_name} Assistant`}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-[#084C2B]/20 dark:border-[#3F7354]/20 bg-white dark:bg-[#19251E] text-[#084C2B] dark:text-[#E7EFE9] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
-        >
-          {isOpen ? <X size={22} /> : <ChatbotIcon className="h-8 w-8" />}
-        </button>
+            className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-[#E2C18C]/90 bg-[#084C2B] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-14 md:w-14"
+          >
+            {isOpen ? (
+              <X size={22} className="text-[#E2C18C]" />
+            ) : (
+              <Image
+                src="/images/chat-avatar.png"
+                alt={`${contactSettings.hotel_name} Assistant`}
+                width={128}
+                height={128}
+                quality={100}
+                unoptimized
+                priority
+                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              />
+            )}
+          </button>
 
+          {/* Online Status Dot (button ke bahar taaki kate nahi) */}
+          {!isOpen && (
+            <span className="pointer-events-none absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-[#25D366] ring-2 ring-white" />
+          )}
+        </div>
       </div>
 
       {/* Chatbot Window */}
       {isOpen && (
-        <div className="fixed bottom-36 right-4 z-50 flex h-[500px] w-[calc(100%-32px)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-2xl md:bottom-24 md:right-5 md:h-[520px]">
+        <div className="fixed bottom-36 right-4 z-50 flex h-[min(480px,calc(100dvh-160px))] w-[calc(100%-32px)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] shadow-2xl md:bottom-22 md:right-5 md:h-[min(520px,calc(100dvh-110px))]">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#B8955A]/30 bg-[#084C2B] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E2C18C]/40 bg-white/10 dark:bg-[#19251E]/10 text-[#E2C18C]">
-                {isOpen ? (
-                  <X size={22} />
-                ) : (
-                  <Sparkles size={24} strokeWidth={1.8} />
-                )}
-
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#084C2B] dark:border-[#3F7354] bg-[#25D366]" />
+              <div className="relative shrink-0">
+                <div className="h-10 w-10 overflow-hidden rounded-full border border-[#E2C18C]/70 bg-white/10">
+                  <Image
+                    src="/images/chat-avatar.png"
+                    alt={`${contactSettings.hotel_name} Assistant`}
+                    width={96}
+                    height={96}
+                    quality={100}
+                    unoptimized
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#084C2B] bg-[#25D366]" />
               </div>
 
               <div>
@@ -383,7 +360,7 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
 
           {/* Quick Chips */}
           <div className="border-t border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-3 py-2">
-            <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+            <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {quickChips.map((chip) => (
                 <button
                   key={chip}
@@ -423,7 +400,7 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
                 rel="noopener noreferrer"
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25D366] py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
               >
-                <WhatsAppIcon className="h-3.5 w-3.5" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 <span>Chat on WhatsApp</span>
               </a>
 
@@ -438,7 +415,6 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
           </div>
         </div>
       )}
-
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { Star, Quote, MessageSquarePlus } from "lucide-react";
+import { connection } from "next/server";
 import { getContactSettings } from "@/lib/contact-settings";
 
 const reviews = [
@@ -26,6 +27,7 @@ const reviews = [
 ];
 
 export default async function ReviewsSection() {
+  await connection();
   const contact = await getContactSettings();
   const contactReviews = reviews.map((review) => ({
     ...review,

@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowRight, Phone } from "lucide-react";
 import { getContactSettings } from "@/lib/contact-settings";
 import { toPhoneHref } from "@/types/contact-settings";
 
 export default async function BookingCTA() {
+  await connection();
   const contact = await getContactSettings();
+
   return (
     <section className="relative overflow-hidden bg-background px-6 py-12 md:py-14 lg:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#E2C18C]/30 bg-primary px-6 py-12 text-center shadow-lg md:py-14">

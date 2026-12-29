@@ -78,7 +78,7 @@ export default async function RoomsHero() {
 
           <div className="flex items-center justify-center gap-2.5 py-3 text-xs font-medium text-white/90">
             <MapPin size={14} className="shrink-0 text-[#E2C18C]" />
-            <span>Opp. Ruby Hospital, Kolkata</span>
+            <span>Beside Hotel VIVANTA,Kolkata, Kolkata</span>
           </div>
         </div>
       </div>

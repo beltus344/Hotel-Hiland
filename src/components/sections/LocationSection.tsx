@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   MapPin,
   Phone,
@@ -35,6 +36,7 @@ const nearbyPlaces = [
 ];
 
 export default async function LocationSection() {
+  await connection();
   const contact = await getContactSettings();
   const address = contact.address;
   const mapQuery = encodeURIComponent(`${contact.hotel_name} ${contact.address}`);

@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 import FaqAccordion from "@/components/sections/FaqAccordion";
 import { getContactSettings } from "@/lib/contact-settings";
 import { toPhoneHref } from "@/types/contact-settings";
 
 export default async function FaqSection() {
+  await connection();
   const contact = await getContactSettings();
+
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-start gap-8 md:grid-cols-[0.9fr_1.1fr] lg:gap-12">
@@ -44,7 +47,7 @@ export default async function FaqSection() {
               </div>
               <div className="flex items-center gap-2.5">
                 <MapPin size={14} className="shrink-0 text-accent" />
-                <span>Opp. Ruby Hospital, Rajdanga Main Rd, Kolkata</span>
+                <span>Beside Hotel VIVANTA,Kolkata, Rajdanga Main Rd, Kolkata</span>
               </div>
             </div>
 

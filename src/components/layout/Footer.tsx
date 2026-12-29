@@ -47,7 +47,7 @@ export default function Footer({ contactSettings }: { contactSettings: ContactSe
           </Link>
 
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/75">
-            Experience comfort, elegance and exceptional hospitality at Hotel
+            Experience comfort, elegance and exceptional hospitality at{" "}
             {contactSettings.hotel_name}.
           </p>
         </div>
@@ -119,14 +119,38 @@ export default function Footer({ contactSettings }: { contactSettings: ContactSe
 
       </div>
 
-      {/* Copyright */}
+      {/* Copyright & Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-6 py-3.5 text-center lg:px-8">
-          <p className="text-xs text-white/60">
-            © 2026 {contactSettings.hotel_name}. All rights reserved.
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-4 text-xs text-white/60 md:flex-row lg:px-8 lg:pr-24">
+          {/* Left: Copyright */}
+          <p className="shrink-0">
+            © {new Date().getFullYear()} {contactSettings.hotel_name}. All rights reserved.
           </p>
+
+          {/* Right: Highlighted Beltuz Tag */}
+          <div className="flex items-center gap-1.5 text-xs text-white/80">
+  <span>Designed and developed by</span>
+  <a
+    href="https://beltus.in"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1.5 font-semibold text-[#E2C18C] underline-offset-4 transition-colors hover:text-white hover:underline"
+  >
+    <Image
+      src="/images/beltuz-logo.png"
+      alt="Beltus Logo"
+      width={16}
+      height={16}
+      className="h-4 w-4 rounded-sm object-contain"
+    />
+    <span>Beltus</span>
+  </a>
+</div>
+
         </div>
       </div>
+
+
     </footer>
   );
 }

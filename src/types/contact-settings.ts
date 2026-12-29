@@ -10,7 +10,7 @@ export interface ContactSettings {
 export const DEFAULT_CONTACT_SETTINGS: ContactSettings = {
   hotel_name: "Hotel Hiland",
   address:
-    "1784, Rajdanga Main Road, Opp. Ruby Hospital, Kolkata - 700107, West Bengal, India.",
+    "1784, Rajdanga Main Road, Beside Hotel VIVANTA,Kolkata, Kolkata - 700107, West Bengal, India.",
   landline: "033-2441-8292",
   mobile: "9903242407",
   email: "resv.hotelhiland@yahoo.in",

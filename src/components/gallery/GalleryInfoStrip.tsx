@@ -18,7 +18,7 @@ export default function GalleryInfoStrip({ count }: GalleryInfoStripProps) {
 
           <div className="flex items-center justify-center gap-2.5 py-3 text-xs font-medium text-white/90">
             <MapPin size={14} className="shrink-0 text-[#E2C18C]" />
-            <span>Opp. Ruby Hospital, Rajdanga Main Road, Kolkata</span>
+            <span>Beside Hotel VIVANTA,Kolkata, Rajdanga Main Road, Kolkata</span>
           </div>
 
           <div className="flex items-center justify-center gap-2.5 py-3 text-xs font-medium text-white/90">

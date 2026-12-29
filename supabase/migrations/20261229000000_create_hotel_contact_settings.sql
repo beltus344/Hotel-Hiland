@@ -15,7 +15,7 @@ insert into public.hotel_contact_settings (
 values (
   'hotel',
   'Hotel Hiland',
-  '1784, Rajdanga Main Road, Opp. Ruby Hospital, Kolkata - 700107, West Bengal, India.',
+  '1784, Rajdanga Main Road, Beside Hotel VIVANTA,Kolkata, Kolkata - 700107, West Bengal, India.',
   '033-2441-8292',
   '9903242407',
   'resv.hotelhiland@yahoo.in',

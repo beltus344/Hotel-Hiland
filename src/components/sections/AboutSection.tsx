@@ -22,7 +22,7 @@ const defaultAbout: Required<AboutContent> = {
   secondDescription:
     "Whether you are visiting with family, for medical travel, or on a business trip, our team is ready to make your stay smooth and comfortable.",
   highlight1: "24/7 Front Desk",
-  highlight2: "Opp. Ruby Hospital",
+  highlight2: "Beside Hotel VIVANTA,Kolkata",
   highlight3: "Clean & Cozy Rooms",
   image: "/images/about-hotel.png",
 };

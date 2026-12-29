@@ -20,7 +20,7 @@ export default function AboutEditor() {
     description: "",
     secondDescription: "",
     highlight1: "24/7 Front Desk",
-    highlight2: "Opp. Ruby Hospital",
+    highlight2: "Beside Hotel VIVANTA,Kolkata",
     highlight3: "Clean & Cozy Rooms",
     image: "",
   });

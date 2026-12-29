@@ -80,7 +80,7 @@ export default async function HeroSection() {
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-3.5 py-1 backdrop-blur-sm">
             <MapPin size={13} className="text-accent" />
             <span className="text-xs font-medium tracking-wide text-white/95">
-              Opp. Ruby Hospital, Kolkata
+              Beside Hotel VIVANTA,Kolkata
             </span>
           </div>
 

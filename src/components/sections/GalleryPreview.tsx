@@ -17,7 +17,7 @@ const defaultImages: GalleryImage[] = [
   {
     id: "1",
     title: "Hotel Exterior",
-    subtitle: "Opp. Ruby Hospital",
+    subtitle: "Beside Hotel VIVANTA,Kolkata",
     src: "/images/gallery/exterior.jpeg",
     showOnHome: true,
   },

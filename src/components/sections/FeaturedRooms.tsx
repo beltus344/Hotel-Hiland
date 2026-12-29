@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   ArrowRight,
   Users,
@@ -38,7 +39,9 @@ const rooms = [
 ];
 
 export default async function FeaturedRooms() {
+  await connection();
   const contact = await getContactSettings();
+
   return (
     <section className="bg-background px-6 py-10 md:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
