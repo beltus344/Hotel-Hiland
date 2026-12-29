@@ -15,6 +15,7 @@ import RoomCard from "./RoomCard";
 
 interface RoomsListProps {
   rooms: Room[];
+  hotelName: string;
 }
 
 type CategoryFilter = "ALL" | "AC" | "NON_AC";
@@ -28,7 +29,7 @@ const roomTypeOptions: { value: TypeFilter; label: string }[] = [
   { value: "SUITE", label: "Suite" },
 ];
 
-export default function RoomsList({ rooms }: RoomsListProps) {
+export default function RoomsList({ rooms, hotelName }: RoomsListProps) {
   const [categoryFilter, setCategoryFilter] =
     useState<CategoryFilter>("ALL");
   const [typeFilter, setTypeFilter] =
@@ -90,7 +91,7 @@ export default function RoomsList({ rooms }: RoomsListProps) {
             Rooms Coming Soon
           </h2>
           <p className="mt-2 font-sans text-sm leading-6 text-[#68736B] dark:text-[#A6B2A8]">
-            Our comfortable rooms at Hotel Hiland will be listed here shortly.
+            Our comfortable rooms at {hotelName} will be listed here shortly.
           </p>
         </div>
       </section>
@@ -246,7 +247,7 @@ export default function RoomsList({ rooms }: RoomsListProps) {
         ) : (
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {visibleRooms.map((room) => (
-              <RoomCard key={room.id} room={room} />
+            <RoomCard key={room.id} room={room} hotelName={hotelName} />
             ))}
           </div>
         )}

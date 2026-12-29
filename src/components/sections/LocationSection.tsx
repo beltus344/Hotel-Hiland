@@ -8,6 +8,8 @@ import {
   TrainFront,
   Building2,
 } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
 const nearbyPlaces = [
   {
@@ -32,15 +34,16 @@ const nearbyPlaces = [
   },
 ];
 
-export default function LocationSection() {
-  const address =
-    "558, Rajdanga Main Road, Opposite Ruby Hospital, Kolkata, West Bengal 700107";
+export default async function LocationSection() {
+  const contact = await getContactSettings();
+  const address = contact.address;
+  const mapQuery = encodeURIComponent(`${contact.hotel_name} ${contact.address}`);
 
   const mapUrl =
-    "https://www.google.com/maps?q=Hotel+Hiland+Inn+558+Rajdanga+Main+Road+Kolkata&output=embed";
+    `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 
   const directionsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Hotel+Hiland+Inn+558+Rajdanga+Main+Road+Kolkata";
+    `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
@@ -89,7 +92,7 @@ export default function LocationSection() {
               style={{ border: 0, minHeight: "360px" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Hotel Hiland Location Map"
+              title={`${contact.hotel_name} Location Map`}
               allowFullScreen
             />
           </div>
@@ -105,7 +108,7 @@ export default function LocationSection() {
 
                 <div>
                   <h3 className="font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
-                    Hotel Hiland
+                    {contact.hotel_name}
                   </h3>
                   <p className="mt-1 font-sans text-sm leading-6 text-muted">
                     {address}
@@ -124,10 +127,16 @@ export default function LocationSection() {
                     Call for enquiries
                   </p>
                   <a
-                    href="tel:+913324415540"
+                    href={toPhoneHref(contact.landline)}
                     className="mt-0.5 block font-sans text-base font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
                   >
-                    +91 33 2441 5540
+                    {contact.landline}
+                  </a>
+                  <a
+                    href={toPhoneHref(contact.mobile)}
+                    className="mt-0.5 block font-sans text-base font-semibold text-primary dark:text-[#80C99A] transition-colors hover:text-accent"
+                  >
+                    {contact.mobile}
                   </a>
                 </div>
               </div>

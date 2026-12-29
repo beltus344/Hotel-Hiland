@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
-export default function BookingCTA() {
+export default async function BookingCTA() {
+  const contact = await getContactSettings();
   return (
     <section className="relative overflow-hidden bg-background px-6 py-12 md:py-14 lg:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#E2C18C]/30 bg-primary px-6 py-12 text-center shadow-lg md:py-14">
@@ -47,11 +50,11 @@ export default function BookingCTA() {
             </Link>
 
             <a
-              href="tel:+919903242407"
+              href={toPhoneHref(contact.mobile)}
               className="inline-flex items-center gap-2 rounded-full border border-[#E2C18C]/50 px-6 py-3 font-sans text-sm font-semibold text-[#E2C18C] transition-colors hover:border-[#E2C18C] hover:bg-[#E2C18C] hover:text-primary dark:hover:text-[#80C99A]"
             >
               <Phone size={15} />
-              <span>99032 42407</span>
+              <span>{contact.mobile}</span>
             </a>
           </div>
         </div>

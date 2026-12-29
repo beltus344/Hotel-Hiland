@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, Clock, Sparkles } from "lucide-react";
 import { connection } from "next/server";
 import GalleryImage from "@/components/gallery/GalleryImage";
 import { getHomepageContent } from "@/lib/homepage-content";
+import { getContactSettings } from "@/lib/contact-settings";
 
 interface AboutContent {
   title?: string;
@@ -17,7 +18,7 @@ interface AboutContent {
 const defaultAbout: Required<AboutContent> = {
   title: "A Welcoming Stay, A Memorable Experience",
   description:
-    "Located on Rajdanga Main Road opposite Ruby Hospital, Hotel Hiland brings together comfort, cleanliness, and warm hospitality. We aim to make every guest feel at home in a peaceful and convenient setting in Kolkata.",
+    "Located on Rajdanga Main Road opposite Ruby Hospital, our hotel brings together comfort, cleanliness, and warm hospitality. We aim to make every guest feel at home in a peaceful and convenient setting in Kolkata.",
   secondDescription:
     "Whether you are visiting with family, for medical travel, or on a business trip, our team is ready to make your stay smooth and comfortable.",
   highlight1: "24/7 Front Desk",
@@ -41,6 +42,7 @@ function getSafeImageUrl(url?: string): string {
 
 export default async function AboutSection() {
   await connection();
+  const contact = await getContactSettings();
 
   let about: Required<AboutContent> = defaultAbout;
 
@@ -70,7 +72,7 @@ export default async function AboutSection() {
         {/* Left Content */}
         <div>
           <p className="mb-3 font-sans text-xs font-bold uppercase tracking-[0.28em] text-accent">
-            About Hotel Hiland
+            About {contact.hotel_name}
           </p>
 
           <h2 className="font-heading text-3xl font-semibold leading-tight text-primary dark:text-[#80C99A] sm:text-4xl lg:text-[42px]">
@@ -124,7 +126,7 @@ export default async function AboutSection() {
           <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-primary/10 shadow-lg">
             <GalleryImage
               src={about.image}
-              alt="Hotel Hiland interior and hospitality"
+              alt={`${contact.hotel_name} interior and hospitality`}
               fill
               width={1200}
               height={900}
@@ -140,7 +142,7 @@ export default async function AboutSection() {
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/20 bg-black/40 px-4 py-3 text-white backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E2C18C]">
-                  Hotel Hiland
+                  {contact.hotel_name}
                 </p>
 
                 <p className="text-sm font-medium">

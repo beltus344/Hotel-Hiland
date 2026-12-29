@@ -3,6 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import GalleryImage from "@/components/gallery/GalleryImage";
 import { connection } from "next/server";
 import { getHomepageContent } from "@/lib/homepage-content";
+import { getContactSettings } from "@/lib/contact-settings";
 
 interface HeroContent {
   title?: string;
@@ -15,9 +16,9 @@ interface HeroContent {
 
 const defaultHero: Required<HeroContent> = {
   title: "Comfort, Elegance & Hospitality",
-  subtitle: "Welcome to Hotel Hiland",
+  subtitle: "Welcome to our hotel",
   description:
-    "Experience a welcoming stay with comfortable accommodation and warm hospitality at Hotel Hiland.",
+    "Experience a welcoming stay with comfortable accommodation and warm hospitality at our hotel.",
   buttonText: "Explore Rooms",
   buttonLink: "/rooms",
   backgroundImage: "/images/hotel-hiland-hero.webp.png",
@@ -25,7 +26,13 @@ const defaultHero: Required<HeroContent> = {
 
 export default async function HeroSection() {
   await connection();
-  let hero: Required<HeroContent> = defaultHero;
+  const contact = await getContactSettings();
+  const contactHero: Required<HeroContent> = {
+    ...defaultHero,
+    subtitle: `Welcome to ${contact.hotel_name}`,
+    description: `Experience a welcoming stay with comfortable accommodation and warm hospitality at ${contact.hotel_name}.`,
+  };
+  let hero: Required<HeroContent> = contactHero;
 
   try {
     const content = await getHomepageContent();
@@ -34,8 +41,8 @@ export default async function HeroSection() {
     if (savedHero) {
       hero = {
         title: savedHero.title || defaultHero.title,
-        subtitle: savedHero.subtitle || defaultHero.subtitle,
-        description: savedHero.description || defaultHero.description,
+        subtitle: savedHero.subtitle || contactHero.subtitle,
+        description: savedHero.description || contactHero.description,
         buttonText: savedHero.buttonText || defaultHero.buttonText,
         buttonLink: savedHero.buttonLink || defaultHero.buttonLink,
         backgroundImage:
@@ -52,7 +59,7 @@ export default async function HeroSection() {
       {/* Dynamic Hotel Background Image - niche ka poora part dikhega, upar se cut hoga */}
       <GalleryImage
         src={hero.backgroundImage}
-        alt="Hotel Hiland exterior and reception"
+        alt={`${contact.hotel_name} exterior and reception`}
         fill
         width={1920}
         height={1080}

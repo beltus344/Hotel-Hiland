@@ -5,6 +5,7 @@ import GalleryHero from "@/components/gallery/GalleryHero";
 import GalleryInfoStrip from "@/components/gallery/GalleryInfoStrip";
 import GalleryGrid, { GalleryImage } from "@/components/gallery/GalleryGrid";
 import GalleryCTA from "@/components/gallery/GalleryCTA";
+import { getContactSettings } from "@/lib/contact-settings";
 
 export const instant = false;
 
@@ -20,6 +21,7 @@ function isValidImageUrl(url?: string): boolean {
 
 export default async function GalleryPage() {
   await connection();
+  const contact = await getContactSettings();
 
   let gallery: GalleryImage[] = [];
 
@@ -54,12 +56,12 @@ export default async function GalleryPage() {
               Discover Our Spaces
             </p>
             <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
-              Moments at Hotel Hiland
+              Moments at {contact.hotel_name}
             </h2>
           </div>
 
           {gallery.length > 0 ? (
-            <GalleryGrid images={gallery} />
+            <GalleryGrid images={gallery} hotelName={contact.hotel_name} />
           ) : (
             <div className="rounded-2xl border-2 border-dashed border-border bg-white dark:bg-[#19251E] px-6 py-20 text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-background text-muted">
@@ -69,7 +71,7 @@ export default async function GalleryPage() {
                 Gallery Coming Soon
               </h3>
               <p className="mx-auto mt-2 max-w-md font-sans text-sm text-muted">
-                We are adding photographs of Hotel Hiland. Please visit again
+                We are adding photographs of {contact.hotel_name}. Please visit again
                 soon.
               </p>
             </div>

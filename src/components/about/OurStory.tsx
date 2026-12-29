@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function OurStory() {
+export default async function OurStory() {
+  const contact = await getContactSettings();
   return (
     <section className="bg-background px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2 lg:gap-12">
@@ -12,7 +14,7 @@ export default function OurStory() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] shadow-sm">
             <Image
               src="/images/about-hotel.png"
-              alt="Hotel Hiland"
+              alt={contact.hotel_name}
               fill
               unoptimized
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -32,7 +34,7 @@ export default function OurStory() {
           </h2>
 
           <p className="mt-4 font-sans text-sm leading-7 text-muted sm:text-base">
-            Welcome to Hotel Hiland, where we believe every stay should feel
+            Welcome to {contact.hotel_name}, where we believe every stay should feel
             comfortable and welcoming. Our aim is to provide guests with a
             pleasant environment and thoughtful hospitality.
           </p>

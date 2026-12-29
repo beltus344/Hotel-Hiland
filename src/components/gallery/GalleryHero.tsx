@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function GalleryHero() {
+export default async function GalleryHero() {
+  const contact = await getContactSettings();
   return (
    <section className="relative overflow-hidden bg-[#084C2B] px-6 py-12 text-center md:py-16">
       <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#B8955A]/20 blur-3xl" />
@@ -18,7 +20,7 @@ export default function GalleryHero() {
         </div>
 
         <p className="mb-2 font-sans text-xs font-bold uppercase tracking-[0.3em] text-[#E2C18C]">
-          Explore Hotel Hiland
+          Explore {contact.hotel_name}
         </p>
 
         <h1 className="font-heading text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
@@ -26,7 +28,7 @@ export default function GalleryHero() {
         </h1>
 
         <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-7 text-white/80 sm:text-base">
-          Step inside Hotel Hiland through curated photographs of our rooms,
+          Step inside {contact.hotel_name} through curated photographs of our rooms,
           interiors, and welcoming hospitality spaces.
         </p>
 

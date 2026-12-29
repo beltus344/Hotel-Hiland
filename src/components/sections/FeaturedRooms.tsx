@@ -9,6 +9,8 @@ import {
   Phone,
   Check,
 } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
 const rooms = [
   {
@@ -35,7 +37,8 @@ const rooms = [
   },
 ];
 
-export default function FeaturedRooms() {
+export default async function FeaturedRooms() {
+  const contact = await getContactSettings();
   return (
     <section className="bg-background px-6 py-10 md:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -161,7 +164,7 @@ export default function FeaturedRooms() {
                     </Link>
 
                     <a
-                      href="tel:+919903242407"
+                      href={toPhoneHref(contact.mobile)}
                       className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 font-sans text-sm font-semibold text-primary dark:text-[#80C99A] transition-colors hover:border-accent hover:text-accent"
                     >
                       <Phone size={14} className="text-accent" />

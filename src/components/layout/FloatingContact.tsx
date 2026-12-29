@@ -9,12 +9,8 @@ import {
   RotateCcw,
   Phone,
 } from "lucide-react";
-
-const WHATSAPP_NUMBER = "918420121106";
-const WHATSAPP_DEFAULT_MSG = encodeURIComponent(
-  "Hello Hotel Hiland, I would like to enquire about room availability."
-);
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MSG}`;
+import type { ContactSettings } from "@/types/contact-settings";
+import { toWhatsAppHref } from "@/types/contact-settings";
 
 function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
@@ -96,11 +92,13 @@ interface ChatMessage {
   text: string;
 }
 
-const initialGreeting: ChatMessage = {
-  id: 1,
-  sender: "bot",
-  text: "Welcome to Hotel Hiland, Kolkata. How may I assist you today? Feel free to ask about rooms, location, check-in timings, or booking.",
-};
+function initialGreeting(hotelName: string): ChatMessage {
+  return {
+    id: 1,
+    sender: "bot",
+    text: `Welcome to ${hotelName}, Kolkata. How may I assist you today? Feel free to ask about rooms, location, check-in timings, or booking.`,
+  };
+}
 
 const quickChips = [
   "Location & Directions",
@@ -109,7 +107,7 @@ const quickChips = [
   "Contact Reception",
 ];
 
-function getSmartReply(input: string): string {
+function getSmartReply(input: string, hotelName: string, address: string): string {
   const q = input.toLowerCase();
 
   // Location / Address
@@ -123,7 +121,7 @@ function getSmartReply(input: string): string {
     q.includes("direction") ||
     q.includes("map")
   ) {
-    return "Hotel Hiland is located on Rajdanga Main Road, Opposite Ruby Hospital, Kolkata. Tap 'Chat on WhatsApp' below for exact directions.";
+    return `${hotelName} is located at ${address}. Tap 'Chat on WhatsApp' below for exact directions.`;
   }
 
   // Booking / Rooms
@@ -187,7 +185,7 @@ function getSmartReply(input: string): string {
     q.includes("amenities") ||
     q.includes("facility")
   ) {
-    return "Hotel Hiland offers clean AC and Non-AC rooms, a comfortable stay, and 24/7 front desk support. Please contact reception to confirm specific facilities.";
+    return `${hotelName} offers clean AC and Non-AC rooms, a comfortable stay, and 24/7 front desk support. Please contact reception to confirm specific facilities.`;
   }
 
   // Greetings
@@ -198,23 +196,29 @@ function getSmartReply(input: string): string {
     q.includes("namaste") ||
     q.includes("hii")
   ) {
-    return "Hello! Welcome to Hotel Hiland. How can I help you today?";
+    return `Hello! Welcome to ${hotelName}. How can I help you today?`;
   }
 
   // Thanks
   if (q.includes("thank") || q.includes("shukriya") || q.includes("dhanyawad")) {
-    return "You're welcome! Thank you for contacting Hotel Hiland. Have a wonderful day!";
+    return `You're welcome! Thank you for contacting ${hotelName}. Have a wonderful day!`;
   }
 
   return "Thank you for your message! For detailed assistance and an instant reply, please click 'Chat on WhatsApp' below.";
 }
 
-export default function FloatingContact() {
+export default function FloatingContact({ contactSettings }: { contactSettings: ContactSettings }) {
+  const whatsappUrl = toWhatsAppHref(
+    contactSettings.whatsapp,
+    `Hello ${contactSettings.hotel_name}, I would like to enquire about room availability.`
+  );
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([initialGreeting]);
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    initialGreeting(contactSettings.hotel_name),
+  ]);
   const endRef = useRef<HTMLDivElement | null>(null);
   const nextMessageIdRef = useRef(2);
 
@@ -249,7 +253,11 @@ export default function FloatingContact() {
     setIsTyping(true);
 
     setTimeout(() => {
-      const reply = getSmartReply(trimmed);
+      const reply = getSmartReply(
+        trimmed,
+        contactSettings.hotel_name,
+        contactSettings.address
+      );
       const botMessageId = nextMessageIdRef.current++;
       setMessages((prev) => [
         ...prev,
@@ -265,7 +273,7 @@ export default function FloatingContact() {
   }
 
   function handleReset() {
-    setMessages([initialGreeting]);
+    setMessages([initialGreeting(contactSettings.hotel_name)]);
     setInput("");
     setIsTyping(false);
   }
@@ -276,10 +284,10 @@ export default function FloatingContact() {
       <div className="fixed bottom-20 right-4 z-50 flex flex-col items-center gap-2.5 md:bottom-5 md:right-5 md:gap-3">
         {/* WhatsApp */}
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Contact Hotel Hiland on WhatsApp"
+          aria-label={`Contact ${contactSettings.hotel_name} on WhatsApp`}
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
         >
           <WhatsAppIcon className="h-6 w-6" />
@@ -289,7 +297,7 @@ export default function FloatingContact() {
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? "Close chatbot" : "Open Hotel Hiland Assistant"}
+            aria-label={isOpen ? "Close chatbot" : `Open ${contactSettings.hotel_name} Assistant`}
           className="flex h-12 w-12 items-center justify-center rounded-full border border-[#084C2B]/20 dark:border-[#3F7354]/20 bg-white dark:bg-[#19251E] text-[#084C2B] dark:text-[#E7EFE9] shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:h-13 md:w-13"
         >
           {isOpen ? <X size={22} /> : <ChatbotIcon className="h-8 w-8" />}
@@ -315,7 +323,7 @@ export default function FloatingContact() {
 
               <div>
                 <h3 className="font-heading text-base font-semibold leading-tight">
-                  Hotel Hiland Assistant
+                  {contactSettings.hotel_name} Assistant
                 </h3>
                 <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#E2C18C]">
                   <Sparkles size={10} />
@@ -410,7 +418,7 @@ export default function FloatingContact() {
 
             <div className="mt-2 flex items-center gap-2">
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#25D366] py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"

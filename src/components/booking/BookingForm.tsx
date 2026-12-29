@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { CalendarDays, CheckCircle2, Users, BedDouble } from "lucide-react";
 import { submitBookingRequest } from "@/services/booking.service";
 
-export default function BookingForm() {
+export default function BookingForm({ hotelName }: { hotelName: string }) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [adults, setAdults] = useState("2");
@@ -80,7 +80,7 @@ export default function BookingForm() {
 
   if (bookingId) {
     const reference = `HH-${bookingId.slice(0, 8).toUpperCase()}`;
-    return <section className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#111A15] px-4 py-12"><div className="w-full max-w-lg rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-8 text-center shadow-sm"><CheckCircle2 size={38} className="mx-auto text-[#0B6E3D] dark:text-[#80C99A]" /><h1 className="mt-4 font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">Request Submitted!</h1><p className="mt-2 text-sm text-[#68736B] dark:text-[#A6B2A8]">Thank you for choosing Hotel Hiland. Our team will contact you shortly.</p><div className="mt-5 rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">Booking Reference</p><p className="mt-1 font-mono text-lg font-bold text-[#084C2B] dark:text-[#E7EFE9]">{reference}</p></div></div></section>;
+    return <section className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#111A15] px-4 py-12"><div className="w-full max-w-lg rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] p-8 text-center shadow-sm"><CheckCircle2 size={38} className="mx-auto text-[#0B6E3D] dark:text-[#80C99A]" /><h1 className="mt-4 font-heading text-3xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">Request Submitted!</h1><p className="mt-2 text-sm text-[#68736B] dark:text-[#A6B2A8]">Thank you for choosing {hotelName}. Our team will contact you shortly.</p><div className="mt-5 rounded-xl bg-[#F7F5EF] dark:bg-[#111A15] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-[#68736B] dark:text-[#A6B2A8]">Booking Reference</p><p className="mt-1 font-mono text-lg font-bold text-[#084C2B] dark:text-[#E7EFE9]">{reference}</p></div></div></section>;
   }
 
   return (
@@ -89,7 +89,7 @@ export default function BookingForm() {
 
         <div className="mb-8 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B8955A]">
-            HOTEL HILAND
+            {hotelName.toUpperCase()}
           </p>
           <h1 className="mt-2 font-heading text-4xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
             Book Your Stay

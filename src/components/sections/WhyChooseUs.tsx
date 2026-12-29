@@ -4,6 +4,7 @@ import {
   Sparkles,
   Headset,
 } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
 const features = [
   {
@@ -32,7 +33,8 @@ const features = [
   },
 ];
 
-export default function WhyChooseUs() {
+export default async function WhyChooseUs() {
+  const contact = await getContactSettings();
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -40,11 +42,11 @@ export default function WhyChooseUs() {
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <p className="mb-1.5 font-sans text-xs font-bold uppercase tracking-[0.28em] text-accent">
-            The Hotel Hiland Experience
+            The {contact.hotel_name} Experience
           </p>
 
           <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
-            Why Choose Hotel Hiland?
+            Why Choose {contact.hotel_name}?
           </h2>
 
           <div className="mx-auto mt-3 h-[2px] w-16 rounded-full bg-accent" />

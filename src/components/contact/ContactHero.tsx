@@ -5,8 +5,10 @@ import {
   MapPin,
   MessageCircle,
 } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function ContactHero() {
+export default async function ContactHero() {
+  const contact = await getContactSettings();
   return (
     <section className="relative overflow-hidden bg-[#084C2B] text-white">
       {/* Subtle Ambient Gold & Emerald Glow */}
@@ -41,7 +43,7 @@ export default function ContactHero() {
         {/* Description */}
         <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-7 text-white/80 sm:text-base">
           Have a question or planning a stay with us? We would be happy to hear
-          from you. Reach out to Hotel Hiland for bookings, inquiries, or
+          from you. Reach out to {contact.hotel_name} for bookings, inquiries, or
           directions.
         </p>
 

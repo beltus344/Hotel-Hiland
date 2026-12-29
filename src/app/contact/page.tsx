@@ -6,9 +6,10 @@ import ContactForm from "@/components/contact/ContactForm";
 export default function ContactPage() {
   return (
     <main className="flex-1">
-      <ContactHero />
-      <ContactInformation />
+      <Suspense fallback={null}><ContactHero /></Suspense>
+      <Suspense fallback={null}><ContactInformation /></Suspense>
       <ContactForm />
     </main>
   );
 }
+import { Suspense } from "react";

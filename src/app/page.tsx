@@ -35,10 +35,14 @@ export default function Home() {
       <HighlightsSection />
 
       {/* 4. Featured Rooms */}
-      <FeaturedRooms />
+        <Suspense fallback={<section className="min-h-[380px] bg-background" />}>
+          <FeaturedRooms />
+        </Suspense>
 
       {/* 5. Why Choose Us */}
-      <WhyChooseUs />
+      <Suspense fallback={<section className="min-h-[320px] border-t border-border bg-surface" />}>
+        <WhyChooseUs />
+      </Suspense>
 
       {/* 6. Gallery Preview */}
       <Suspense
@@ -50,19 +54,27 @@ export default function Home() {
       </Suspense>
 
       {/* 7. Location & Directions */}
-      <LocationSection />
+      <Suspense fallback={<section className="min-h-[320px] border-t border-border bg-surface" />}>
+        <LocationSection />
+      </Suspense>
 
       {/* 8. Guest Reviews */}
-      <ReviewsSection />
+      <Suspense fallback={<section className="min-h-[320px] border-t border-border bg-background" />}>
+        <ReviewsSection />
+      </Suspense>
 
       {/* 9. FAQs */}
-      <FaqSection />
+      <Suspense fallback={<section className="min-h-[320px] border-t border-border bg-surface" />}>
+        <FaqSection />
+      </Suspense>
 
       {/* 10. Policies */}
       <PoliciesSection />
 
       {/* 11. Final Booking Call-to-Action */}
-      <BookingCTA />
+      <Suspense fallback={<section className="min-h-[250px] bg-background" />}>
+        <BookingCTA />
+      </Suspense>
     </main>
   );
 }

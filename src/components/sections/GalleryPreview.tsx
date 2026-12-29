@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { connection } from "next/server";
 import { getHomepageContent } from "@/lib/homepage-content";
+import { getContactSettings } from "@/lib/contact-settings";
 
 interface GalleryImage {
   id: string;
@@ -55,6 +56,7 @@ function isValidImageUrl(url?: string): boolean {
 
 export default async function GalleryPreview() {
   await connection();
+  const contact = await getContactSettings();
 
   let galleryImages: GalleryImage[] = defaultImages;
 
@@ -92,12 +94,11 @@ export default async function GalleryPreview() {
             </p>
 
             <h2 className="font-heading text-3xl font-semibold text-primary dark:text-[#80C99A] sm:text-4xl">
-              A Glimpse of Hotel Hiland
+              A Glimpse of {contact.hotel_name}
             </h2>
 
             <p className="mt-2 max-w-xl font-sans text-sm leading-6 text-muted sm:text-base">
-              Explore the spaces and welcoming environment of Hotel Hiland
-              through our gallery.
+              Explore the spaces and welcoming environment of {contact.hotel_name} through our gallery.
             </p>
           </div>
 

@@ -6,8 +6,10 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function RoomsHero() {
+export default async function RoomsHero() {
+  const contact = await getContactSettings();
   return (
     <section className="relative overflow-hidden bg-[#084C2B] text-white">
       {/* Subtle Ambient Gold & Emerald Glow */}
@@ -43,7 +45,7 @@ export default function RoomsHero() {
         {/* Description */}
         <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-7 text-white/80 sm:text-base">
           Explore our rooms and find a comfortable, peaceful space for your stay
-          at Hotel Hiland.
+          at {contact.hotel_name}.
         </p>
 
         {/* Action Button */}

@@ -12,7 +12,13 @@ export interface GalleryImage {
   src: string;
 }
 
-export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
+export default function GalleryGrid({
+  images,
+  hotelName,
+}: {
+  images: GalleryImage[];
+  hotelName: string;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 12;
@@ -102,7 +108,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
             <div className="flex flex-1 flex-col justify-between p-4">
               <div>
                 <p className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
-                  {image.subtitle || "Hotel Hiland"}
+                  {image.subtitle || hotelName}
                 </p>
                 <h3 className="mt-1 font-heading text-xl font-semibold text-primary dark:text-[#80C99A] transition-colors group-hover:text-accent">
                   {image.title}
@@ -135,7 +141,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
           >
             <div>
               <p className="font-sans text-[10px] font-bold uppercase tracking-[0.24em] text-[#E2C18C]">
-                {activeImage.subtitle || "Hotel Hiland"}
+                {activeImage.subtitle || hotelName}
               </p>
               <h3 className="font-heading text-lg font-semibold sm:text-2xl">
                 {activeImage.title}

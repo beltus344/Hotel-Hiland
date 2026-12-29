@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
+import { getContactSettings } from "@/lib/contact-settings";
 import RoomGallery from "@/components/rooms/RoomGallery";
 
 import type { Room } from "@/types/room";
@@ -43,6 +44,7 @@ async function RoomDetailsContent({
   params,
 }: RoomDetailsPageProps) {
   await connection();
+  const contact = await getContactSettings();
 
   const { id } = await params;
   const supabase = await createClient();
@@ -144,7 +146,7 @@ async function RoomDetailsContent({
 
             <span className="inline-flex items-center gap-2 font-sans text-[10px] font-bold uppercase tracking-[0.26em] text-[#B8955A]">
               <span className="h-[1px] w-5 bg-[#B8955A]" />
-              Hotel Hiland
+              {contact.hotel_name}
             </span>
           </div>
 
@@ -167,6 +169,7 @@ async function RoomDetailsContent({
             <RoomGallery
               images={room.images ?? []}
               roomNumber={room.room_number}
+              hotelName={contact.hotel_name}
             />
 
             {/* Description */}
@@ -186,7 +189,7 @@ async function RoomDetailsContent({
 
               <p className="mt-3 whitespace-pre-line font-sans text-sm leading-7 text-[#68736B] dark:text-[#A6B2A8] sm:text-base">
                 {room.description ||
-                  "Enjoy a comfortable and peaceful stay at Hotel Hiland, Kolkata."}
+                  `Enjoy a comfortable and peaceful stay at ${contact.hotel_name}, Kolkata.`}
               </p>
             </div>
 

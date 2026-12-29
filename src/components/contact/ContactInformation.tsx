@@ -1,25 +1,29 @@
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
-const contactDetails = [
+export default async function ContactInformation() {
+  const contact = await getContactSettings();
+  const contactDetails = [
   {
     number: "01",
     icon: MapPin,
     title: "Our Location",
-    value: "Opp. Ruby Hospital, Kolkata",
-    description: "Rajdanga Main Road, Kolkata, West Bengal",
+    value: contact.address,
+    description: "",
   },
   {
     number: "02",
     icon: Phone,
     title: "Phone Number",
-    value: "Hotel Phone Number",
-    description: "Contact us for bookings and enquiries.",
+    value: contact.landline,
+    description: contact.mobile,
   },
   {
     number: "03",
     icon: Mail,
     title: "Email Address",
-    value: "Hotel Email Address",
+    value: contact.email,
     description: "Send us your questions and enquiries.",
   },
   {
@@ -29,9 +33,8 @@ const contactDetails = [
     value: "24/7 Front Desk",
     description: "Always available to assist with your stay.",
   },
-];
+  ];
 
-export default function ContactInformation() {
   return (
     <section className="bg-background px-6 py-10 md:py-14 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -50,7 +53,7 @@ export default function ContactInformation() {
           </h2>
 
           <p className="mt-2.5 font-sans text-sm leading-6 text-muted">
-            Find the right way to connect with Hotel Hiland.
+            Find the right way to connect with {contact.hotel_name}.
           </p>
         </div>
 
@@ -84,11 +87,17 @@ export default function ContactInformation() {
                 <div className="mx-auto my-2.5 h-[1px] w-8 bg-[#B8955A]/60 transition-all duration-300 group-hover:w-14" />
 
                 <p className="font-sans text-sm font-semibold text-foreground">
-                  {item.value}
+                  {item.title === "Phone Number" ? (
+                    <a href={toPhoneHref(contact.landline)}>{item.value}</a>
+                  ) : item.title === "Email Address" ? (
+                    <a href={`mailto:${contact.email}`}>{item.value}</a>
+                  ) : item.value}
                 </p>
 
                 <p className="mt-1.5 font-sans text-xs leading-5 text-muted">
-                  {item.description}
+                  {item.title === "Phone Number" ? (
+                    <a href={toPhoneHref(contact.mobile)}>{item.description}</a>
+                  ) : item.description}
                 </p>
               </div>
             );

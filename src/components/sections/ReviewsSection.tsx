@@ -1,4 +1,5 @@
 import { Star, Quote, MessageSquarePlus } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
 const reviews = [
   {
@@ -20,11 +21,16 @@ const reviews = [
     name: "Guest Review",
     location: "Hotel Hiland",
     review:
-      "Real guest reviews will help future visitors learn more about staying at Hotel Hiland.",
+      "Real guest reviews will help future visitors learn more about staying at our hotel.",
   },
 ];
 
-export default function ReviewsSection() {
+export default async function ReviewsSection() {
+  const contact = await getContactSettings();
+  const contactReviews = reviews.map((review) => ({
+    ...review,
+    location: contact.hotel_name,
+  }));
   return (
     <section className="border-t border-border bg-background px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -43,13 +49,13 @@ export default function ReviewsSection() {
 
           <p className="mt-3 font-sans text-sm leading-6 text-muted sm:text-base">
             Guest experiences and feedback are an important part of our
-            hospitality journey at Hotel Hiland.
+            hospitality journey at {contact.hotel_name}.
           </p>
         </div>
 
         {/* 3 Compact Review Cards */}
         <div className="grid gap-5 md:grid-cols-3">
-          {reviews.map((review) => (
+          {contactReviews.map((review) => (
             <article
               key={review.id}
               className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lg"

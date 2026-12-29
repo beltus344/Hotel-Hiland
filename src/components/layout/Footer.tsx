@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail } from "lucide-react";
+import type { ContactSettings } from "@/types/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -13,7 +15,7 @@ const quickLinks = [
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Footer() {
+export default function Footer({ contactSettings }: { contactSettings: ContactSettings }) {
   const pathname = usePathname();
 
   if (pathname?.startsWith("/admin")) {
@@ -29,14 +31,14 @@ export default function Footer() {
           <Link href="/" className="flex items-center gap-2.5">
             <Image
               src="/logo.png"
-              alt="Hotel Hiland"
+              alt={contactSettings.hotel_name}
               width={36}
               height={36}
               className="h-9 w-9 rounded bg-white/95 dark:bg-[#19251E]/95 object-contain p-0.5"
             />
             <div>
               <h2 className="font-heading text-xl font-bold tracking-wide leading-tight">
-                HOTEL HILAND
+                {contactSettings.hotel_name.toUpperCase()}
               </h2>
               <p className="text-[9px] font-medium tracking-[0.25em] text-accent">
                 COMFORT &amp; HOSPITALITY
@@ -46,7 +48,7 @@ export default function Footer() {
 
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/75">
             Experience comfort, elegance and exceptional hospitality at Hotel
-            Hiland.
+            {contactSettings.hotel_name}.
           </p>
         </div>
 
@@ -80,7 +82,7 @@ export default function Footer() {
             <div className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 shrink-0 text-accent" size={16} />
               <p className="text-sm leading-5 text-white/75">
-                1784, Rajdanga Main Road, Opp. Ruby Hospital, Kolkata - 700107
+                {contactSettings.address}
               </p>
             </div>
 
@@ -88,17 +90,17 @@ export default function Footer() {
               <Phone className="mt-0.5 shrink-0 text-accent" size={16} />
               <div className="flex flex-wrap gap-x-2 text-sm text-white/75">
                 <a
-                  href="tel:03324418292"
+                  href={toPhoneHref(contactSettings.landline)}
                   className="transition-colors hover:text-accent"
                 >
-                  033-2441-8292
+                  {contactSettings.landline}
                 </a>
                 <span className="text-white/40">/</span>
                 <a
-                  href="tel:+919903242407"
+                  href={toPhoneHref(contactSettings.mobile)}
                   className="transition-colors hover:text-accent"
                 >
-                  9903242407
+                  {contactSettings.mobile}
                 </a>
               </div>
             </div>
@@ -106,10 +108,10 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <Mail className="shrink-0 text-accent" size={16} />
               <a
-                href="mailto:resv.hotelhiland@yahoo.in"
+                href={`mailto:${contactSettings.email}`}
                 className="break-all text-sm text-white/75 transition-colors hover:text-accent"
               >
-                resv.hotelhiland@yahoo.in
+                {contactSettings.email}
               </a>
             </div>
           </div>
@@ -121,7 +123,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-3.5 text-center lg:px-8">
           <p className="text-xs text-white/60">
-            © 2026 Hotel Hiland. All rights reserved.
+            © 2026 {contactSettings.hotel_name}. All rights reserved.
           </p>
         </div>
       </div>

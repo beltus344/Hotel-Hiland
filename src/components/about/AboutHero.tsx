@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Clock, MapPin, Sparkles } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function AboutHero() {
+export default async function AboutHero() {
+  const contact = await getContactSettings();
   return (
     <section className="relative overflow-hidden bg-[#084C2B] text-white">
       {/* Subtle Ambient Gold & Emerald Glow */}
@@ -27,7 +29,7 @@ export default function AboutHero() {
             <div className="mb-2.5 flex items-center justify-center gap-3 lg:justify-start">
               <span className="h-[1px] w-7 bg-[#B8955A]/80" />
               <p className="font-sans text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2C18C]">
-                Welcome to Hotel Hiland
+                Welcome to {contact.hotel_name}
               </p>
             </div>
 
@@ -40,7 +42,7 @@ export default function AboutHero() {
             {/* Description */}
             <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-7 text-white/80 sm:text-base lg:mx-0">
               Discover a welcoming stay where comfort meets thoughtful
-              hospitality. At Hotel Hiland, we aim to make every guest feel
+              hospitality. At {contact.hotel_name}, we aim to make every guest feel
               relaxed, cared for, and right at home.
             </p>
 
@@ -74,7 +76,7 @@ export default function AboutHero() {
             <div className="group relative aspect-[16/10] max-h-[320px] w-full overflow-hidden rounded-2xl border border-white/15 bg-black/20 shadow-2xl">
               <Image
                 src="/images/about-hotel.png"
-                alt="Hotel Hiland interior and hospitality"
+                alt={`${contact.hotel_name} interior and hospitality`}
                 fill
                 priority
                 unoptimized
@@ -89,7 +91,7 @@ export default function AboutHero() {
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/20 bg-black/45 px-3.5 py-2 text-white backdrop-blur-md">
                 <div>
                   <p className="font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[#E2C18C]">
-                    Hotel Hiland
+                    {contact.hotel_name}
                   </p>
                   <p className="font-sans text-xs font-medium text-white/95">
                     Opp. Ruby Hospital, Kolkata

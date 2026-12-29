@@ -13,11 +13,13 @@ import {
 interface RoomGalleryProps {
   images: string[];
   roomNumber: string;
+  hotelName: string;
 }
 
 export default function RoomGallery({
   images,
   roomNumber,
+  hotelName,
 }: RoomGalleryProps) {
   const validImages = images.filter(Boolean);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -65,7 +67,7 @@ export default function RoomGallery({
             Photos coming soon
           </p>
           <p className="mt-0.5 font-sans text-xs text-[#68736B] dark:text-[#A6B2A8]">
-            Hotel Hiland • Room #{roomNumber}
+            {hotelName} • Room #{roomNumber}
           </p>
         </div>
       </div>
@@ -79,7 +81,7 @@ export default function RoomGallery({
         <div className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#1A211C] shadow-md">
           <Image
             src={validImages[selectedImage]}
-            alt={`Hotel Hiland Room ${roomNumber} - Photo ${selectedImage + 1}`}
+            alt={`${hotelName} Room ${roomNumber} - Photo ${selectedImage + 1}`}
             width={1200}
             height={480}
             sizes="(max-width: 640px) 100vw, 1200px"
@@ -214,7 +216,7 @@ export default function RoomGallery({
           {/* Large Image */}
           <Image
             src={validImages[selectedImage]}
-            alt={`Hotel Hiland Room ${roomNumber} full view`}
+            alt={`${hotelName} Room ${roomNumber} full view`}
             width={1200}
             height={800}
             style={{ width: "auto", height: "auto" }}

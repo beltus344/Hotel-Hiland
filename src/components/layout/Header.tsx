@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import type { ContactSettings } from "@/types/contact-settings";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -16,7 +17,7 @@ const navigation = [
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Header() {
+export default function Header({ contactSettings }: { contactSettings: ContactSettings }) {
   const pathname = usePathname();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
 
@@ -35,7 +36,7 @@ export default function Header() {
           >
             <Image
               src="/logo.png"
-              alt="Hotel Hiland"
+              alt={contactSettings.hotel_name}
               width={38}
               height={38}
               priority
@@ -43,7 +44,7 @@ export default function Header() {
             />
             <div className="flex flex-col leading-none">
               <span className="font-heading text-lg font-bold tracking-[0.06em] text-primary dark:text-[#80C99A] transition-colors group-hover:text-accent sm:text-xl">
-                HOTEL HILAND
+                {contactSettings.hotel_name.toUpperCase()}
               </span>
               <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.26em] text-accent sm:text-[9px]">
                 Comfort &amp; Hospitality
@@ -100,7 +101,7 @@ export default function Header() {
       </header>
 
       {isBookingOpen && (
-        <BookingModal onClose={() => setIsBookingOpen(false)} />
+        <BookingModal onClose={() => setIsBookingOpen(false)} contactSettings={contactSettings} />
       )}
     </>
   );

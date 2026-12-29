@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export default function GalleryCTA() {
+export default async function GalleryCTA() {
+  const contact = await getContactSettings();
   return (
     <section className="border-t border-border bg-white dark:bg-[#19251E] px-6 py-14 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-2xl border border-[#B8955A]/30 bg-[#084C2B] px-8 py-10 text-center text-white shadow-sm sm:flex-row sm:text-left">
@@ -10,7 +12,7 @@ export default function GalleryCTA() {
             Plan Your Stay
           </p>
           <h3 className="mt-1 font-heading text-2xl font-semibold text-white sm:text-3xl">
-            Ready to Experience Hotel Hiland?
+            Ready to Experience {contact.hotel_name}?
           </h3>
           <p className="mt-1 font-sans text-xs text-white/75 sm:text-sm">
             Check our room options and book your comfortable stay in Kolkata.

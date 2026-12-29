@@ -19,14 +19,15 @@ import {
 } from "@/services/booking.service";
 
 import type { Room } from "@/types/room";
+import type { ContactSettings } from "@/types/contact-settings";
+import { toWhatsAppHref } from "@/types/contact-settings";
 
 interface BookingModalProps {
   onClose: () => void;
+  contactSettings: ContactSettings;
 }
 
-const WHATSAPP_NUMBER = "918420121106";
-
-export default function BookingModal({ onClose }: BookingModalProps) {
+export default function BookingModal({ onClose, contactSettings }: BookingModalProps) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
 
@@ -208,12 +209,12 @@ export default function BookingModal({ onClose }: BookingModalProps) {
   }
 
   function getBookingWhatsAppUrl() {
-    const message = `Hello Hotel Hiland, I just submitted a booking request.\nRef: ${shortRef}\nName: ${name}\nDates: ${checkIn} to ${checkOut}${
+    const message = `Hello ${contactSettings.hotel_name}, I just submitted a booking request.\nRef: ${shortRef}\nName: ${name}\nDates: ${checkIn} to ${checkOut}${
       selectedRoom
         ? `\nRoom: #${selectedRoom.room_number} (${selectedRoom.category === "AC" ? "AC" : "Non-AC"})`
         : ""
     }`;
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    return toWhatsAppHref(contactSettings.whatsapp, message);
   }
 
   return (
@@ -235,7 +236,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
           <div className="flex shrink-0 items-center justify-between border-b border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-5 py-4 sm:px-7">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B8955A]">
-                HOTEL HILAND
+                {contactSettings.hotel_name.toUpperCase()}
               </p>
 
               <h2
@@ -269,7 +270,7 @@ export default function BookingModal({ onClose }: BookingModalProps) {
               </h3>
 
               <p className="mt-2.5 max-w-md text-sm leading-6 text-[#68736B] dark:text-[#A6B2A8]">
-                Thank you for choosing Hotel Hiland. We have received your
+                Thank you for choosing {contactSettings.hotel_name}. We have received your
                 booking request and our team will contact you shortly to confirm
                 your stay.
               </p>

@@ -5,20 +5,24 @@ import type { Metadata } from "next";
 import RoomsHero from "@/components/rooms/RoomsHero";
 import RoomsList from "@/components/rooms/RoomsList";
 import { getActiveRooms } from "@/services/room.service";
+import { getContactSettings } from "@/lib/contact-settings";
 
-export const metadata: Metadata = {
-  title: "Rooms & Accommodation | Hotel Hiland, Kolkata",
-  description:
-    "Explore clean and comfortable AC & Non-AC rooms at Hotel Hiland, opposite Ruby Hospital, Kolkata.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const contact = await getContactSettings();
+  return {
+    title: `Rooms & Accommodation | ${contact.hotel_name}, Kolkata`,
+    description: `Explore clean and comfortable AC & Non-AC rooms at ${contact.hotel_name}, opposite Ruby Hospital, Kolkata.`,
+  };
+}
 
 async function RoomsContent() {
   // Next.js ko batata hai ki yeh dynamic request hai (Date.now() prerender error fix)
   await connection();
 
   const rooms = await getActiveRooms();
+  const contact = await getContactSettings();
 
-  return <RoomsList rooms={rooms} />;
+  return <RoomsList rooms={rooms} hotelName={contact.hotel_name} />;
 }
 
 function RoomsLoadingFallback() {
@@ -48,7 +52,7 @@ function RoomsLoadingFallback() {
 export default function RoomsPage() {
   return (
     <main className="min-h-screen bg-[#F7F5EF] dark:bg-[#111A15]">
-      <RoomsHero />
+      <Suspense fallback={null}><RoomsHero /></Suspense>
 
       <Suspense fallback={<RoomsLoadingFallback />}>
         <RoomsContent />

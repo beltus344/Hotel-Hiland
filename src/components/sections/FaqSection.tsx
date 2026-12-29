@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 import FaqAccordion from "@/components/sections/FaqAccordion";
+import { getContactSettings } from "@/lib/contact-settings";
+import { toPhoneHref } from "@/types/contact-settings";
 
-export default function FaqSection() {
+export default async function FaqSection() {
+  const contact = await getContactSettings();
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-start gap-8 md:grid-cols-[0.9fr_1.1fr] lg:gap-12">
@@ -20,7 +23,7 @@ export default function FaqSection() {
           <div className="mt-3 h-[2px] w-16 rounded-full bg-accent" />
 
           <p className="mt-4 max-w-md font-sans text-sm leading-6 text-muted">
-            Find answers to common questions about staying at Hotel Hiland. For
+            Find answers to common questions about staying at {contact.hotel_name}. For
             anything else, feel free to reach out to our reception team.
           </p>
 
@@ -47,11 +50,11 @@ export default function FaqSection() {
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
-                href="tel:+919903242407"
+                href={toPhoneHref(contact.mobile)}
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-sans text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent"
               >
                 <Phone size={14} />
-                <span>Call 99032 42407</span>
+                <span>Call {contact.mobile}</span>
               </a>
 
               <Link

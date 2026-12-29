@@ -15,9 +15,10 @@ import type { Room } from "@/types/room";
 
 interface RoomCardProps {
   room: Room;
+  hotelName: string;
 }
 
-export default function RoomCard({ room }: RoomCardProps) {
+export default function RoomCard({ room, hotelName }: RoomCardProps) {
   const image = room.images?.[0];
   const isAC = room.category === "AC";
 
@@ -33,7 +34,7 @@ export default function RoomCard({ room }: RoomCardProps) {
           <>
             <Image
               src={image}
-              alt={`Hotel Hiland Room ${room.room_number}`}
+              alt={`${hotelName} Room ${room.room_number}`}
               width={640}
               height={240}
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -77,7 +78,7 @@ export default function RoomCard({ room }: RoomCardProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-[#B8955A]">
-              Hotel Hiland
+              {hotelName}
             </p>
 
             <h3 className="mt-0.5 font-heading text-2xl font-semibold text-[#084C2B] dark:text-[#E7EFE9]">
@@ -98,7 +99,7 @@ export default function RoomCard({ room }: RoomCardProps) {
 
         <p className="mt-3 line-clamp-2 font-sans text-sm leading-6 text-[#68736B] dark:text-[#A6B2A8]">
           {room.description ||
-            "Enjoy a comfortable and peaceful stay at Hotel Hiland, Kolkata."}
+            `Enjoy a comfortable and peaceful stay at ${hotelName}, Kolkata.`}
         </p>
 
         {/* Meta Information */}
