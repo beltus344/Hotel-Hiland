@@ -428,6 +428,10 @@ export default function RoomEditForm({
             }
             className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 text-sm outline-none focus:border-[#B8955A]"
           >
+            <option value="STANDARD">Standard</option>
+            <option value="DELUXE">Deluxe</option>
+            <option value="SUPER_DELUXE">Super Deluxe</option>
+            <option value="SUITE">Suite</option>
             <option value="DELUXE_AC">Deluxe A.C.</option>
             <option value="EXECUTIVE_AC">Executive A.C.</option>
             <option value="FAMILY_ROOM">Family Room</option>

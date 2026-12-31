@@ -23,6 +23,10 @@ type TypeFilter = "ALL" | RoomType;
 
 const roomTypeOptions: { value: TypeFilter; label: string }[] = [
   { value: "ALL", label: "All Types" },
+  { value: "STANDARD", label: "Standard" },
+  { value: "DELUXE", label: "Deluxe" },
+  { value: "SUPER_DELUXE", label: "Super Deluxe" },
+  { value: "SUITE", label: "Suite" },
   { value: "DELUXE_AC", label: "Deluxe A.C." },
   { value: "EXECUTIVE_AC", label: "Executive A.C." },
   { value: "FAMILY_ROOM", label: "Family Room" },
