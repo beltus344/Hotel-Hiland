@@ -1,0 +1,52 @@
+[1mdiff --git a/src/components/admin/rooms/RoomEditForm.tsx b/src/components/admin/rooms/RoomEditForm.tsx[m
+[1mindex 4f99cad..35c11d1 100644[m
+[1m--- a/src/components/admin/rooms/RoomEditForm.tsx[m
+[1m+++ b/src/components/admin/rooms/RoomEditForm.tsx[m
+[36m@@ -428,6 +428,10 @@[m [mexport default function RoomEditForm({[m
+             }[m
+             className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 text-sm outline-none focus:border-[#B8955A]"[m
+           >[m
+[32m+[m[32m            <option value="STANDARD">Standard</option>[m
+[32m+[m[32m            <option value="DELUXE">Deluxe</option>[m
+[32m+[m[32m            <option value="SUPER_DELUXE">Super Deluxe</option>[m
+[32m+[m[32m            <option value="SUITE">Suite</option>[m
+             <option value="DELUXE_AC">Deluxe A.C.</option>[m
+             <option value="EXECUTIVE_AC">Executive A.C.</option>[m
+             <option value="FAMILY_ROOM">Family Room</option>[m
+[1mdiff --git a/src/components/rooms/RoomsList.tsx b/src/components/rooms/RoomsList.tsx[m
+[1mindex 2f7a8b9..ef09841 100644[m
+[1m--- a/src/components/rooms/RoomsList.tsx[m
+[1m+++ b/src/components/rooms/RoomsList.tsx[m
+[36m@@ -23,6 +23,10 @@[m [mtype TypeFilter = "ALL" | RoomType;[m
+ [m
+ const roomTypeOptions: { value: TypeFilter; label: string }[] = [[m
+   { value: "ALL", label: "All Types" },[m
+[32m+[m[32m  { value: "STANDARD", label: "Standard" },[m
+[32m+[m[32m  { value: "DELUXE", label: "Deluxe" },[m
+[32m+[m[32m  { value: "SUPER_DELUXE", label: "Super Deluxe" },[m
+[32m+[m[32m  { value: "SUITE", label: "Suite" },[m
+   { value: "DELUXE_AC", label: "Deluxe A.C." },[m
+   { value: "EXECUTIVE_AC", label: "Executive A.C." },[m
+   { value: "FAMILY_ROOM", label: "Family Room" },[m
+[1mdiff --git a/src/types/room.ts b/src/types/room.ts[m
+[1mindex d5d4074..3508473 100644[m
+[1m--- a/src/types/room.ts[m
+[1m+++ b/src/types/room.ts[m
+[36m@@ -1,6 +1,10 @@[m
+ export type RoomCategory = "AC" | "NON_AC";[m
+ [m
+ export type RoomType =[m
+[32m+[m[32m  | "STANDARD"[m
+[32m+[m[32m  | "DELUXE"[m
+[32m+[m[32m  | "SUPER_DELUXE"[m
+[32m+[m[32m  | "SUITE"[m
+   | "DELUXE_AC"[m
+   | "EXECUTIVE_AC"[m
+   | "FAMILY_ROOM"[m
+[36m@@ -61,4 +65,4 @@[m [mexport interface CreateRoomInput {[m
+   is_active: boolean;[m
+ }[m
+ [m
+[31m-export type UpdateRoomInput = Partial<CreateRoomInput>;[m
+\ No newline at end of file[m
+[32m+[m[32mexport type UpdateRoomInput = Partial<CreateRoomInput>;[m
