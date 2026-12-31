@@ -75,14 +75,16 @@ export default async function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-6 sm:px-6 md:pb-10 md:pt-8 lg:px-8">
         <div className="max-w-2xl">
           {/* Location Pill Badge (Brand Emerald + Gold Accent) */}
-          <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-[#E2C18C]/85 bg-[#084C2B]/85 px-4 py-2 shadow-lg backdrop-blur-md md:mb-4 md:px-5 md:py-2.5">
+          <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-[#E2C18C]/50 bg-[#084C2B]/25 px-4 py-2 shadow-lg backdrop-blur-md md:mb-4 md:px-5 md:py-2.5">
             <MapPin size={18} className="shrink-0 text-[#E2C18C]" />
             <span className="text-sm font-bold tracking-wide text-[#FFFDF7] sm:text-base md:text-lg">
               Beside Hotel Vivanta, Kolkata
             </span>
           </div>
 
-          <p className="mb-2 font-sans text-sm font-bold uppercase tracking-[0.22em] text-[#E2C18C] sm:text-base md:mb-2.5 md:text-lg">
+
+
+          <p className="mb-2.5 font-sans text-base font-bold uppercase tracking-[0.16em] text-[#E2C18C] sm:text-xl md:mb-3 md:text-2xl">
             {hero.subtitle}
           </p>
 
