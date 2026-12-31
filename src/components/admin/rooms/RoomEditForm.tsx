@@ -20,6 +20,7 @@ import {
 
 import { createClient } from "@/lib/supabase/client";
 import { updateRoom } from "@/services/room.service";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 import type {
   Room,
@@ -415,7 +416,7 @@ export default function RoomEditForm({
           </select>
         </div>
 
-        <div>
+               <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]">
             Room Type *
           </label>
@@ -427,12 +428,13 @@ export default function RoomEditForm({
             }
             className="w-full rounded-xl border border-[#E4E1D8] dark:border-[#34453A] bg-white dark:bg-[#19251E] px-4 py-2.5 text-sm outline-none focus:border-[#B8955A]"
           >
-            <option value="STANDARD">Standard</option>
-            <option value="DELUXE">Deluxe</option>
-            <option value="SUPER_DELUXE">Super Deluxe</option>
-            <option value="SUITE">Suite</option>
+            <option value="DELUXE_AC">Deluxe A.C.</option>
+            <option value="EXECUTIVE_AC">Executive A.C.</option>
+            <option value="FAMILY_ROOM">Family Room</option>
+            <option value="PREMIUM">Premium</option>
           </select>
         </div>
+
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#084C2B] dark:text-[#E7EFE9]">
@@ -596,6 +598,7 @@ export default function RoomEditForm({
                 >
                   <Image
                     src={url}
+                    unoptimized={isPublicSupabaseImage(url)}
                     alt={`Existing room photo ${index + 1}`}
                     width={448}
                     height={112}

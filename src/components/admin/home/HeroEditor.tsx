@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 interface HeroForm {
   title: string;
@@ -304,6 +305,7 @@ export default function HeroEditor() {
             {!imagePreview && form.backgroundImage && (
               <Image
                 src={form.backgroundImage}
+                unoptimized={isPublicSupabaseImage(form.backgroundImage)}
                 alt="Current hero background"
                 width={640}
                 height={160}

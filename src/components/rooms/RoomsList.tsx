@@ -23,10 +23,10 @@ type TypeFilter = "ALL" | RoomType;
 
 const roomTypeOptions: { value: TypeFilter; label: string }[] = [
   { value: "ALL", label: "All Types" },
-  { value: "STANDARD", label: "Standard" },
-  { value: "DELUXE", label: "Deluxe" },
-  { value: "SUPER_DELUXE", label: "Super Deluxe" },
-  { value: "SUITE", label: "Suite" },
+  { value: "DELUXE_AC", label: "Deluxe A.C." },
+  { value: "EXECUTIVE_AC", label: "Executive A.C." },
+  { value: "FAMILY_ROOM", label: "Family Room" },
+  { value: "PREMIUM", label: "Premium" },
 ];
 
 export default function RoomsList({ rooms, hotelName }: RoomsListProps) {
@@ -247,7 +247,7 @@ export default function RoomsList({ rooms, hotelName }: RoomsListProps) {
         ) : (
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {visibleRooms.map((room) => (
-            <RoomCard key={room.id} room={room} hotelName={hotelName} />
+              <RoomCard key={room.id} room={room} hotelName={hotelName} />
             ))}
           </div>
         )}

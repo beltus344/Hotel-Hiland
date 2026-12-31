@@ -14,6 +14,11 @@ import { toPhoneHref } from "@/types/contact-settings";
 
 const nearbyPlaces = [
   {
+    icon: Building2,
+    name: "Super Collection O by OYO Ruby",
+    distance: "Nearby",
+  },
+  {
     icon: Hospital,
     name: "Ruby General Hospital",
     distance: "Opposite the hotel",
@@ -24,33 +29,37 @@ const nearbyPlaces = [
     distance: "Approx. 400 m",
   },
   {
-    icon: Building2,
-    name: "EM Bypass",
-    distance: "Nearby",
-  },
-  {
     icon: TrainFront,
     name: "Kasba",
     distance: "Nearby locality",
   },
 ];
 
+
 export default async function LocationSection() {
   await connection();
   const contact = await getContactSettings();
+
+  const rawName = contact.hotel_name || "";
+  const displayHotelName = /hotel hiland international/i.test(rawName)
+    ? rawName.replace(
+        /hotel hiland international/gi,
+        "Super collection o by oyo ruby"
+      )
+    : "Hotel Hiland International";
+
   const address = contact.address;
-  const mapQuery = encodeURIComponent(`${contact.hotel_name} ${contact.address}`);
 
-  const mapUrl =
-    `https://www.google.com/maps?q=${mapQuery}&output=embed`;
-
-  const directionsUrl =
-    `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+  // Map embed & directions query so Google Maps shows the "Hotel Hiland International" label
+  const mapQuery = encodeURIComponent(
+    "Hotel Hiland International, Rajdanga Main Road, Kolkata"
+  );
+  const mapUrl = `https://www.google.com/maps?q=${mapQuery}&z=17&output=embed`;
+  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
     <section className="border-t border-border bg-surface px-6 py-12 md:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
-
         {/* Section Heading */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -84,7 +93,6 @@ export default async function LocationSection() {
 
         {/* Map + Info Card */}
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
-
           {/* Google Map (7 cols on desktop) */}
           <div className="min-h-[320px] overflow-hidden rounded-2xl border border-border bg-background shadow-sm lg:col-span-7 lg:min-h-[420px]">
             <iframe
@@ -94,7 +102,7 @@ export default async function LocationSection() {
               style={{ border: 0, minHeight: "360px" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title={`${contact.hotel_name} Location Map`}
+              title={`${displayHotelName} Location Map`}
               allowFullScreen
             />
           </div>
@@ -110,7 +118,7 @@ export default async function LocationSection() {
 
                 <div>
                   <h3 className="font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
-                    {contact.hotel_name}
+                    {displayHotelName}
                   </h3>
                   <p className="mt-1 font-sans text-sm leading-6 text-muted">
                     {address}
@@ -144,35 +152,39 @@ export default async function LocationSection() {
               </div>
 
               {/* Nearby Places */}
-              <div className="mt-5 border-t border-border pt-5">
+                           {/* Nearby Places (Refined 2-Column Grid) */}
+              <div className="mt-6 border-t border-border pt-5">
                 <h3 className="mb-3.5 font-heading text-xl font-semibold text-primary dark:text-[#80C99A]">
                   Nearby Landmarks
                 </h3>
 
-                <div className="space-y-3">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {nearbyPlaces.map((place) => {
                     const Icon = place.icon;
 
                     return (
                       <div
                         key={place.name}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-surface px-3.5 py-2.5 transition-colors hover:border-accent/50"
+                        className="group flex items-center gap-3 rounded-xl border border-border/80 bg-surface/80 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-surface hover:shadow-sm"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Icon size={16} className="shrink-0 text-accent" />
-                          <span className="font-sans text-xs font-medium text-foreground sm:text-sm">
-                            {place.name}
-                          </span>
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/12 text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
+                          <Icon size={17} />
                         </div>
 
-                        <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-primary dark:text-[#80C99A]">
-                          {place.distance}
-                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-sans text-xs font-semibold text-foreground sm:text-[13px]">
+                            {place.name}
+                          </p>
+                          <p className="mt-0.5 font-sans text-[11px] font-medium text-primary/80 dark:text-[#80C99A]/85">
+                            {place.distance}
+                          </p>
+                        </div>
                       </div>
                     );
                   })}
                 </div>
               </div>
+
             </div>
 
             {/* Directions Button */}
@@ -189,7 +201,6 @@ export default async function LocationSection() {
               />
             </Link>
           </div>
-
         </div>
       </div>
     </section>

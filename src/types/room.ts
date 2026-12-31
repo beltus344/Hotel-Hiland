@@ -1,10 +1,10 @@
 export type RoomCategory = "AC" | "NON_AC";
 
 export type RoomType =
-  | "STANDARD"
-  | "DELUXE"
-  | "SUPER_DELUXE"
-  | "SUITE";
+  | "DELUXE_AC"
+  | "EXECUTIVE_AC"
+  | "FAMILY_ROOM"
+  | "PREMIUM";
 
 export type RoomView =
   | "GARDEN"

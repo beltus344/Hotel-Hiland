@@ -6,9 +6,8 @@ import type {
   UpdateRoomInput,
 } from "@/types/room";
 
-const supabase = createClient();
-
 export async function getAllRooms(): Promise<Room[]> {
+  const supabase = createClient();
   const { data, error } = await supabase
     .from("rooms")
     .select("*")
@@ -20,6 +19,7 @@ export async function getAllRooms(): Promise<Room[]> {
 }
 
 export async function getActiveRooms(): Promise<Room[]> {
+  const supabase = createClient();
   const { data, error } = await supabase
     .from("rooms")
     .select("*")
@@ -32,6 +32,7 @@ export async function getActiveRooms(): Promise<Room[]> {
 }
 
 export async function getRoomById(id: string): Promise<Room | null> {
+  const supabase = createClient();
   const { data, error } = await supabase
     .from("rooms")
     .select("*")
@@ -46,6 +47,7 @@ export async function getRoomById(id: string): Promise<Room | null> {
 export async function createRoom(
   room: CreateRoomInput
 ): Promise<Room> {
+  const supabase = createClient();
   const { data, error } = await supabase
     .from("rooms")
     .insert(room)
@@ -61,6 +63,7 @@ export async function updateRoom(
   id: string,
   updates: UpdateRoomInput
 ): Promise<Room> {
+  const supabase = createClient();
   const { data, error } = await supabase
     .from("rooms")
     .update({
@@ -77,6 +80,7 @@ export async function updateRoom(
 }
 
 export async function deleteRoom(id: string): Promise<void> {
+  const supabase = createClient();
   const { error } = await supabase
     .from("rooms")
     .delete()

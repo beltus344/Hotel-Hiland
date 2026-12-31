@@ -23,6 +23,7 @@ import {
 
 import RoomForm from "./RoomForm";
 import RoomEditForm from "./RoomEditForm";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 import {
   getAllRooms,
@@ -469,6 +470,7 @@ export default function RoomManager() {
                             {coverImage ? (
                               <Image
                                 src={coverImage}
+                                unoptimized={isPublicSupabaseImage(coverImage)}
                                 alt={`Room ${room.room_number}`}
                                 width={56}
                                 height={44}

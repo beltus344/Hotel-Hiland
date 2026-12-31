@@ -262,7 +262,6 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
                 alt={`${contactSettings.hotel_name} Assistant`}
                 width={128}
                 height={128}
-                quality={100}
                 unoptimized
                 priority
                 className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -290,7 +289,6 @@ export default function FloatingContact({ contactSettings }: { contactSettings: 
                     alt={`${contactSettings.hotel_name} Assistant`}
                     width={96}
                     height={96}
-                    quality={100}
                     unoptimized
                     className="h-full w-full object-cover object-top"
                   />

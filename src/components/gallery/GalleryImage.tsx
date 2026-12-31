@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 interface GalleryImageProps {
   src: string;
@@ -11,19 +12,6 @@ interface GalleryImageProps {
   preload?: boolean;
   fill?: boolean;
   quality?: number;
-}
-
-function isPublicSupabaseImage(src: string): boolean {
-  try {
-    const url = new URL(src);
-    return (
-      url.protocol === "https:" &&
-      url.hostname.endsWith(".supabase.co") &&
-      url.pathname.startsWith("/storage/v1/object/public/hotel-hiland/")
-    );
-  } catch {
-    return false;
-  }
 }
 
 export default function GalleryImage({
@@ -53,6 +41,7 @@ export default function GalleryImage({
       }
       fetchPriority={isPublicStorageImage && preload ? "high" : undefined}
       preload={isPublicStorageImage ? undefined : preload}
+      unoptimized={isPublicStorageImage}
       fill={fill}
       quality={quality}
       className={

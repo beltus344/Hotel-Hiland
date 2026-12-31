@@ -21,6 +21,7 @@ import {
 import type { Room } from "@/types/room";
 import type { ContactSettings } from "@/types/contact-settings";
 import { toWhatsAppHref } from "@/types/contact-settings";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 interface BookingModalProps {
   onClose: () => void;
@@ -532,6 +533,7 @@ export default function BookingModal({ onClose, contactSettings }: BookingModalP
                                   >
                                     <Image
                                       src={roomImage}
+                                      unoptimized={isPublicSupabaseImage(roomImage)}
                                       alt={`Hotel room ${room.room_number}`}
                                       width={176}
                                       height={192}

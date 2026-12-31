@@ -15,26 +15,26 @@ import { toPhoneHref } from "@/types/contact-settings";
 
 const rooms = [
   {
-    id: "single-room",
-    name: "Single Room",
-    category: "AC & Non-AC Available",
-    guests: "1 Guest",
-    bed: "Single Bed",
+    id: "premium-room",
+    name: "Premium Room",
+    category: "AC",
+    guests: "2 Guests",
+    bed: "Double Bed",
+    wifi: "Free Wi-Fi",
+    roomSize: "",
+    features: ["Free Wi-Fi", "AC"],
     image: "/images/room-single.jpeg",
-    description:
-      "A neat and comfortable room ideal for solo travelers visiting Kolkata for work, medical, or personal trips.",
-    features: ["AC / Non-AC Option", "Attached Washroom", "Free Wi-Fi", "Room Service"],
   },
   {
-    id: "double-bed-room",
-    name: "Double Bed Room",
-    category: "AC & Non-AC Available",
-    guests: "Up to 2 Guests",
+    id: "deluxe-room",
+    name: "Deluxe Room",
+    category: "AC",
+    guests: "2 Guests",
     bed: "Double Bed",
+    wifi: "Wi-Fi",
+    roomSize: "Room Size: 120 Sq. Ft.",
+    features: ["Wi-Fi", "AC", "Room Size: 120 Sq. Ft."],
     image: "/images/room-double.jpeg",
-    description:
-      "Clean and spacious room with a comfortable double bed—great for couples, families, and longer stays.",
-    features: ["AC / Non-AC Option", "Attached Washroom", "Free Wi-Fi", "Room Service"],
   },
 ];
 
@@ -115,9 +115,11 @@ export default async function FeaturedRooms() {
                       </span>
                     </div>
 
-                    <p className="mt-2 font-sans text-sm leading-6 text-muted">
-                      {room.description}
-                    </p>
+                    {room.roomSize && (
+                      <p className="mt-2 font-sans text-sm leading-6 text-muted">
+                        {room.roomSize}
+                      </p>
+                    )}
 
                     {/* Compact Info Row */}
                     <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border py-2.5 text-xs font-medium text-foreground/85">
@@ -131,11 +133,11 @@ export default async function FeaturedRooms() {
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Wifi size={14} className="text-accent" />
-                        Free Wi-Fi
+                        {room.wifi}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Wind size={14} className="text-accent" />
-                        AC / Non-AC
+                        AC
                       </span>
                     </div>
 

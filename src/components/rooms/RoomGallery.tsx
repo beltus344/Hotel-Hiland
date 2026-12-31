@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 import {
   ChevronLeft,
   ChevronRight,
@@ -81,6 +82,7 @@ export default function RoomGallery({
         <div className="group relative overflow-hidden rounded-2xl border border-[#E4E1D8] dark:border-[#34453A] bg-[#1A211C] shadow-md">
           <Image
             src={validImages[selectedImage]}
+            unoptimized={isPublicSupabaseImage(validImages[selectedImage])}
             alt={`${hotelName} Room ${roomNumber} - Photo ${selectedImage + 1}`}
             width={1200}
             height={480}
@@ -161,6 +163,7 @@ export default function RoomGallery({
                 >
                   <Image
                     src={image}
+                    unoptimized={isPublicSupabaseImage(image)}
                     alt={`Room ${roomNumber} thumbnail ${index + 1}`}
                     fill
                     sizes="(max-width: 640px) 96px, 112px"
@@ -216,6 +219,7 @@ export default function RoomGallery({
           {/* Large Image */}
           <Image
             src={validImages[selectedImage]}
+            unoptimized={isPublicSupabaseImage(validImages[selectedImage])}
             alt={`${hotelName} Room ${roomNumber} full view`}
             width={1200}
             height={800}

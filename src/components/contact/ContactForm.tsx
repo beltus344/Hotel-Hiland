@@ -12,8 +12,6 @@ const highlights = [
 ];
 
 export default function ContactForm() {
-  const supabase = createClient();
-
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -69,6 +67,7 @@ export default function ContactForm() {
 
     try {
       setLoading(true);
+      const supabase = createClient();
 
       const { error: insertError } = await supabase
         .from("contact_messages")

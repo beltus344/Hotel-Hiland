@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { io } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import {
   DEFAULT_CONTACT_SETTINGS,
@@ -7,6 +8,7 @@ import {
 
 export const getContactSettings = cache(async (): Promise<ContactSettings> => {
   try {
+    await io();
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("hotel_contact_settings")

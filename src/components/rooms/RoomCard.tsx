@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import type { Room } from "@/types/room";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 interface RoomCardProps {
   room: Room;
@@ -34,6 +35,7 @@ export default function RoomCard({ room, hotelName }: RoomCardProps) {
           <>
             <Image
               src={image}
+              unoptimized={isPublicSupabaseImage(image)}
               alt={`${hotelName} Room ${room.room_number}`}
               width={640}
               height={240}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { isPublicSupabaseImage } from "@/lib/public-storage-image";
 
 interface AboutForm {
   title: string;
@@ -276,7 +277,7 @@ export default function AboutEditor() {
                 alt="About preview"
                 width={640}
                 height={160}
-                unoptimized={Boolean(imagePreview)}
+                unoptimized={Boolean(imagePreview) || isPublicSupabaseImage(form.image)}
                 className="mt-3 h-40 w-full rounded-lg border border-[#E4E1D8] dark:border-[#34453A] object-cover"
               />
             )}
